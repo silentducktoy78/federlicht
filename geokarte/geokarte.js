@@ -153,43 +153,103 @@ const BASES = {
 };
 
 /* Zuschaltbare Fachebenen über echten Karten (WMS) */
+const BERGBAU_WMS = "https://geoportal.saarland.de/arcgis/services/Internet/Bergbau_Internet/MapServer/WMSServer";
+const HIST_WMS = "https://geoportal.saarland.de/owsproxy/00000000000000000000000000000000/ab93f249fdcf35edf2b1d581f136b9d2";
+const HIST_ATTR = 'Historische Karten: &copy; GeoBasis DE/LVGL-SL (<a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>)';
 const OVERLAYS = {
+  // Historische Karten (Landesamt für Vermessung, Saarland). Der Dienst kennt kein EPSG:3857,
+  // deshalb werden die Kacheln in Längen/Breiten (EPSG:4326) abgerufen.
+  hist_tranchot: {
+    name: "Tranchot-Karte (1803–1820)", group: "Historische Karten",
+    note: "Kartenaufnahme der Rheinlande durch Tranchot und v. Müffling, fast das ganze Saarland.",
+    url: HIST_WMS, layers: "0", version: "1.1.1", crs: "EPSG4326", transparent: true,
+    attr: HIST_ATTR, opacity: 1, z: 240,
+  },
+  hist_generalstab: {
+    name: "Preußische Generalstabskarte (1816–1847)", group: "Historische Karten",
+    note: "Maßstab 1:86.400 – Überblick, wenig Details.",
+    url: HIST_WMS, layers: "2", version: "1.1.1", crs: "EPSG4326", transparent: true,
+    attr: HIST_ATTR, opacity: 1, z: 241,
+  },
+  hist_urmtb: {
+    name: "Ur-Messtischblätter (Mitte 19. Jh.)", group: "Historische Karten",
+    note: "1:25.000 – Dörfer, Wälder, Wege sehr detailliert.",
+    url: HIST_WMS, layers: "3", version: "1.1.1", crs: "EPSG4326", transparent: true,
+    attr: HIST_ATTR, opacity: 1, z: 242,
+  },
   bergbau_sl: {
-    name: "Bergbau Saarland",
-    note: "Grubenfelder, Abbau, Halden, Absinkweiher, Schachtstandorte (Oberbergamt). Einzelne Stollen sind nicht öffentlich. Ab Zoom 14 nur vergrößert.",
-    url: "https://geoportal.saarland.de/arcgis/services/Internet/Bergbau_Internet/MapServer/WMSServer",
-    layers: [
-      "Bergwerkseigentum_Steinkohle_alles", "Grenzen_bergbaulicher_Einwirkungen",
-      "Abbauflaechen", "Abbaurichtung",
-      "Bergaufsicht_Saar", "Bergaufsicht_Saar_weitere_Betriebsflaechen",
-      "Bergaufsicht_Saar_Berghalden", "Bergaufsicht_Saar_Absinkweiher",
-      "Bergaufsicht_Saar_Wasserhaltung",
-      "Steinkohle", "Besucherbergwerke"
-    ].join(","),
+    name: "Bergbau Saarland", group: "Fachkarten",
+    note: "Oberbergamt. Einzelne Stollen sind nicht öffentlich. Ab Zoom 14 nur vergrößert.",
+    url: BERGBAU_WMS, version: "1.3.0", transparent: true,
     attr: 'Bergbau: &copy; <a href="https://geoportal.saarland.de/">GDI-SL</a>, Oberbergamt des Saarlandes (CC BY 4.0)',
     // Der Dienst zeichnet nur bis etwa 1:47.000 – darüber hinaus werden die Bilder von Zoom 13 vergrößert.
-    maxNativeZoom: 13,
-    opacity: 0.75,
+    maxNativeZoom: 13, opacity: 0.75, z: 250,
+    legend: [
+      ["Bergwerkseigentum_Steinkohle_alles", "Grubenfeld (Bergwerkseigentum Steinkohle)"],
+      ["Grenzen_bergbaulicher_Einwirkungen", "Grenze bergbaulicher Einwirkungen"],
+      ["Abbauflaechen", "Abbaufläche (tiefer Abbau)"],
+      ["Abbaurichtung", "Abbaurichtung"],
+      ["Bergaufsicht_Saar", "Betriebsfläche unter Bergaufsicht"],
+      ["Bergaufsicht_Saar_weitere_Betriebsflaechen", "Weitere Betriebsfläche"],
+      ["Bergaufsicht_Saar_Berghalden", "Bergehalde"],
+      ["Bergaufsicht_Saar_Absinkweiher", "Absinkweiher"],
+      ["Bergaufsicht_Saar_Wasserhaltung", "Wasserhaltung"],
+      ["Steinkohle", "Standort Steinkohle (Schacht/Anlage)"],
+      ["Besucherbergwerke", "Besucherbergwerk"],
+    ],
   },
 };
+for (const o of Object.values(OVERLAYS)) if (!o.layers && o.legend) o.layers = o.legend.map(l=>l[0]).join(",");
+const legendUrl = (o, layer) => `${o.url}?request=GetLegendGraphic&version=1.3.0&format=image/png&layer=${encodeURIComponent(layer)}`;
+
 let overlayLayers = {};
+let legendCtl = null;
+function ovlOpacity(m, id){ const v = m.overlayOpacity && m.overlayOpacity[id]; return v!=null ? v : OVERLAYS[id].opacity; }
 function applyOverlays(){
   const m = curMap();
   for (const l of Object.values(overlayLayers)) map.removeLayer(l);
   overlayLayers = {};
-  if (m.type !== "real") return;
-  if (!map.getPane("ovl")){ map.createPane("ovl"); map.getPane("ovl").style.zIndex = 250; } // über der Grundkarte, nicht ausgegraut
-  for (const [id, o] of Object.entries(OVERLAYS)){
-    if (!(m.overlays && m.overlays[id])) continue;
-    overlayLayers[id] = L.tileLayer.wms(o.url, {
-      layers: o.layers, format: "image/png", transparent: true, version: "1.3.0",
-      attribution: o.attr, opacity: o.opacity, maxNativeZoom: o.maxNativeZoom, maxZoom: (BASES[m.base]||BASES.osm).max, pane: "ovl",
-    }).addTo(map);
+  if (m.type === "real"){
+    for (const [id, o] of Object.entries(OVERLAYS)){
+      if (!(m.overlays && m.overlays[id])) continue;
+      const pane = "ovl-" + o.z;
+      if (!map.getPane(pane)){ map.createPane(pane); map.getPane(pane).style.zIndex = o.z; } // über der Grundkarte, nicht ausgegraut
+      const opts = {
+        layers: o.layers, format: "image/png", transparent: o.transparent, version: o.version,
+        attribution: o.attr, opacity: ovlOpacity(m, id), maxZoom: (BASES[m.base]||BASES.osm).max, pane,
+      };
+      if (o.maxNativeZoom) opts.maxNativeZoom = o.maxNativeZoom;
+      if (o.crs) opts.crs = L.CRS[o.crs];
+      overlayLayers[id] = L.tileLayer.wms(o.url, opts).addTo(map);
+    }
   }
+  renderLegend();
+}
+
+/* Legende unten rechts – nur für aktive Ebenen, die eine brauchen; ein- und ausklappbar */
+function renderLegend(){
+  if (!map) return;
+  const m = curMap();
+  const active = m.type==="real" ? Object.entries(OVERLAYS).filter(([id,o])=>o.legend && m.overlays && m.overlays[id]) : [];
+  if (!legendCtl){
+    legendCtl = L.control({position:"bottomright"});
+    legendCtl.onAdd = ()=>{ const d = L.DomUtil.create("div", "legend"); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); return d; };
+  }
+  if (!active.length){ legendCtl.remove(); return; }
+  if (!legendCtl._map) legendCtl.addTo(map);
+  const box = legendCtl.getContainer();
+  const open = data.settings.legend !== false;
+  box.classList.toggle("open", open);
+  box.innerHTML = open
+    ? `<div class="lg-head"><b>Legende</b><button class="lg-x" title="Legende ausblenden">✕</button></div>` +
+      active.map(([id,o])=>`<div class="lg-grp">${esc(o.name)}</div>` +
+        o.legend.map(([layer,label])=>`<div class="lg-row"><img src="${legendUrl(o,layer)}" alt="" loading="lazy">${esc(label)}</div>`).join("")).join("")
+    : `<button class="lg-open" title="Legende einblenden">Legende</button>`;
+  box.querySelector("button").onclick = ()=>{ data.settings.legend = !open; save(); renderLegend(); renderLists(); };
 }
 
 function buildMap(){
-  if (map){ map.remove(); map = null; }
+  if (map){ map.remove(); map = null; legendCtl = null; }
   const m = curMap();
   const opts = {zoomControl:true, doubleClickZoom:false, attributionControl:true};
   if (m.type === "fantasy"){
@@ -339,12 +399,29 @@ function renderLists(){
     document.getElementById("grayChk").onchange = e=>{ data.settings.gray = e.target.checked; save(); document.getElementById("mapwrap").classList.toggle("gray", e.target.checked); };
   }
   const oo = document.getElementById("overlayOpts");
-  oo.innerHTML = m.type!=="real" ? "" : Object.entries(OVERLAYS).map(([id,o])=>
-    `<label class="ovl"><input type="checkbox" data-ovl="${id}" ${m.overlays&&m.overlays[id]?"checked":""}><span>${esc(o.name)}<small>${esc(o.note)}</small></span></label>`).join("");
-  oo.querySelectorAll("input[data-ovl]").forEach(cb=>cb.onchange = e=>{
-    m.overlays = Object.assign({}, m.overlays, {[cb.dataset.ovl]: e.target.checked});
-    save(); applyOverlays();
-  });
+  if (m.type!=="real"){ oo.innerHTML = ""; }
+  else {
+    let html = "", grp = null;
+    for (const [id,o] of Object.entries(OVERLAYS)){
+      if (o.group!==grp){ grp = o.group; html += `<div class="ovl-grp">${esc(grp)}</div>`; }
+      const on = !!(m.overlays && m.overlays[id]);
+      html += `<label class="ovl"><input type="checkbox" data-ovl="${id}" ${on?"checked":""}><span>${esc(o.name)}<small>${esc(o.note)}</small></span></label>`;
+      if (on) html += `<div class="ovl-op"><span>Deckkraft</span><input type="range" min="0.2" max="1" step="0.05" value="${ovlOpacity(m,id)}" data-op="${id}" aria-label="Deckkraft ${esc(o.name)}"></div>`;
+    }
+    if (Object.entries(OVERLAYS).some(([id,o])=>o.legend && m.overlays && m.overlays[id]))
+      html += `<label class="ovl"><input type="checkbox" id="legendChk" ${data.settings.legend!==false?"checked":""}><span>Legende anzeigen</span></label>`;
+    oo.innerHTML = html;
+    oo.querySelectorAll("input[data-ovl]").forEach(cb=>cb.onchange = e=>{
+      m.overlays = Object.assign({}, m.overlays, {[cb.dataset.ovl]: e.target.checked});
+      save(); applyOverlays(); renderLists();
+    });
+    oo.querySelectorAll("input[data-op]").forEach(r=>{
+      r.oninput = e=>{ const l = overlayLayers[r.dataset.op]; l && l.setOpacity(+e.target.value); };
+      r.onchange = e=>{ m.overlayOpacity = Object.assign({}, m.overlayOpacity, {[r.dataset.op]: +e.target.value}); save(); };
+    });
+    const lc = document.getElementById("legendChk");
+    if (lc) lc.onchange = e=>{ data.settings.legend = e.target.checked; save(); renderLegend(); };
+  }
   if (m.type!=="real"){
     mo.innerHTML = `<button class="btn ghost small" id="imgBtn">Bild ${m.image?"ersetzen":"laden"}</button>
       <span class="hint" style="margin:0">${m.scale?`1 Einheit = ${fmtKm(m.scale.kmPerUnit)}`:"Maßstab fehlt"}</span>`;
