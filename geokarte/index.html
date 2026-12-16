@@ -75,6 +75,8 @@ dialog h3{margin:0 0 12px;font-weight:600}
 .choice label:has(input:checked){border-color:var(--ink);background:var(--soft)}
 .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .unplaced li{font-size:14px}
+/* Leaflet blendet Kacheln aufhellend (plus-lighter) – bei Zusatzebenen würde das die Grundkarte durchscheinen lassen */
+.leaflet-container [class*="leaflet-ovl-"] img.leaflet-tile{mix-blend-mode:normal}
 #overlayOpts{margin-top:8px}
 #overlayOpts:empty{display:none}
 .ovl{display:flex;gap:6px;align-items:flex-start;font:13px var(--sans);margin-top:4px;cursor:pointer}
