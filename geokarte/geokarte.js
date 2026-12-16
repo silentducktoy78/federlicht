@@ -151,9 +151,19 @@ let selected = null; // {type:'place'|'route'|'link', id}
 let draft = null;    // {kind:'route'|'measure'|'scale'|'link', points:[], from}
 let pendingRef = null; // Projekt-Ort, der beim nächsten Klick gesetzt wird
 
+const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende';
+const ESRI = (svc) => `https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/{z}/{y}/{x}`;
+/* Grundkarten (Katalog). Nur frei nutzbare Dienste, jeweils mit Quellenangabe. */
 const BASES = {
-  osm:  {name:"OpenStreetMap", url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png", attr:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende', max:19},
-  topo: {name:"OpenTopoMap (Gelände)", url:"https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", attr:'Kartendaten &copy; OpenStreetMap-Mitwirkende, SRTM · Darstellung &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)', max:17},
+  osm:  {name:"OpenStreetMap", note:"Standardkarte, weltweit.", url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png", attr:OSM_ATTR, max:19},
+  topo: {name:"OpenTopoMap (Gelände)", note:"Topografisch mit Höhenlinien und Schummerung.", url:"https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", attr:'Kartendaten &copy; OpenStreetMap-Mitwirkende, SRTM · Darstellung &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)', max:17},
+  osmde: {name:"OpenStreetMap Deutschland", note:"Deutscher Kartenstil, Beschriftung bevorzugt deutsch.", url:"https://tile.openstreetmap.de/{z}/{x}/{y}.png", attr:OSM_ATTR, max:19},
+  cyclosm: {name:"CyclOSM (Rad und Wege)", note:"Fahrradwege, Wege und Gelände hervorgehoben.", url:"https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png", attr:OSM_ATTR + ' · Stil <a href="https://www.cyclosm.org">CyclOSM</a>', max:20},
+  hot: {name:"Humanitarian (OSM France)", note:"Klarer Stil mit betonten Gebäuden und Wegen.", url:"https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", attr:OSM_ATTR + ' · Stil HOT, OSM France', max:19},
+  positron: {name:"Hell und schlicht (CARTO)", note:"Sehr zurückhaltend, gut als Hintergrund für eigene Orte.", url:"https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", attr:OSM_ATTR + ' · &copy; <a href="https://carto.com/attributions">CARTO</a>', max:20},
+  basemapde: {name:"basemap.de (amtlich, Deutschland)", note:"Amtliche Webkarte der Vermessungsverwaltungen, nur Deutschland.", url:"https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_farbe/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png", attr:'&copy; GeoBasis-DE / <a href="https://basemap.de">BKG</a> (CC BY 4.0)', max:18},
+  esri_img: {name:"Satellitenbild (Esri)", note:"Luft- und Satellitenbilder, weltweit.", url:ESRI("World_Imagery"), attr:'Bilder &copy; Esri, Maxar, Earthstar Geographics u. a.', max:19},
+  esri_topo: {name:"Esri Topografie", note:"Topografische Weltkarte mit Relief.", url:ESRI("World_Topo_Map"), attr:'&copy; Esri und Mitwirkende', max:19},
 };
 
 /* Zuschaltbare Fachebenen über echten Karten (WMS) */
@@ -203,21 +213,68 @@ const OVERLAYS = {
     ],
   },
 };
+const WMT = (k) => `https://tile.waymarkedtrails.org/${k}/{z}/{x}/{y}.png`;
+const WMT_ATTR = OSM_ATTR + ' · <a href="https://waymarkedtrails.org">Waymarked Trails</a> (CC BY-SA)';
+Object.assign(OVERLAYS, {
+  hillshade: { kind:"xyz", name:"Gelände-Schummerung", group:"Gelände", note:"Reliefschatten weltweit, wirkt über jeder Grundkarte.", url:ESRI("Elevation/World_Hillshade"), attr:'Relief &copy; Esri', opacity:0.45, z:230, blend:"multiply", max:19 },
+  hiking: { kind:"xyz", name:"Wanderwege", group:"Wege", note:"Markierte Wanderrouten.", url:WMT("hiking"), attr:WMT_ATTR, opacity:0.9, z:260, max:18 },
+  cycling: { kind:"xyz", name:"Radrouten", group:"Wege", note:"Ausgeschilderte Radwege und -routen.", url:WMT("cycling"), attr:WMT_ATTR, opacity:0.9, z:261, max:18 },
+  mtb: { kind:"xyz", name:"Mountainbike", group:"Wege", note:"MTB-Routen.", url:WMT("mtb"), attr:WMT_ATTR, opacity:0.9, z:262, max:18 },
+  riding: { kind:"xyz", name:"Reitwege", group:"Wege", note:"Reitrouten.", url:WMT("riding"), attr:WMT_ATTR, opacity:0.9, z:263, max:18 },
+  rail: { kind:"xyz", name:"Bahnstrecken (OpenRailwayMap)", group:"Verkehr", note:"Eisenbahn, Straßenbahn, auch stillgelegte Strecken.", url:"https://{s}.tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png", attr:'<a href="https://www.openrailwaymap.org">OpenRailwayMap</a> (CC BY-SA) · ' + OSM_ATTR, opacity:0.85, z:264, max:19 },
+  seamarks: { kind:"xyz", name:"Seezeichen (OpenSeaMap)", group:"Verkehr", note:"Leuchtfeuer, Tonnen, Häfen.", url:"https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", attr:'<a href="https://www.openseamap.org">OpenSeaMap</a> (CC BY-SA)', opacity:1, z:265, max:18 },
+  labels: { kind:"xyz", name:"Orte und Grenzen (Beschriftung)", group:"Beschriftung", note:"Ortsnamen und Grenzen, praktisch über dem Satellitenbild.", url:ESRI("Reference/World_Boundaries_and_Places"), attr:'&copy; Esri', opacity:1, z:270, max:19 },
+});
 for (const o of Object.values(OVERLAYS)) if (!o.layers && o.legend) o.layers = o.legend.map(l=>l[0]).join(",");
+
+/* ---------- Katalog: was im Menü erscheint, eigene Karten ---------- */
+const DEFAULT_BASES = ["osm","topo","esri_img"];
+const SAAR_OVERLAYS = ["hist_tranchot","hist_generalstab","hist_urmtb","bergbau_sl"];
+function catalog(){
+  if (!data.catalog){
+    const on = new Set(); for (const mm of data.maps) for (const [k,v] of Object.entries(mm.overlays||{})) if (v) on.add(k);
+    data.catalog = { bases: [...DEFAULT_BASES], overlays: [...new Set([...SAAR_OVERLAYS, ...on])], custom: [] };
+  }
+  data.catalog.bases = data.catalog.bases || [...DEFAULT_BASES];
+  data.catalog.overlays = data.catalog.overlays || [];
+  data.catalog.custom = data.catalog.custom || [];
+  return data.catalog;
+}
+// Alle Ebenen: eingebaute und eigene (eigene haben die id "c-…")
+function allOverlays(){
+  const res = Object.assign({}, OVERLAYS);
+  catalog().custom.forEach((c, i)=>{
+    res[c.id] = { kind:c.kind, name:c.name, group:"Eigene Karten", note: c.kind==="image" ? "Eigenes Bild" : c.kind==="wms" ? "WMS-Dienst" : "Kachel-Adresse",
+      url:c.url, layers:c.layers||"", version:"1.3.0", transparent:true, attr:c.attr||"", opacity:c.opacity ?? 0.8, z:280+i, max:19, image:c.image, bounds:c.bounds, custom:true };
+  });
+  return res;
+}
 const legendUrl = (o, layer) => `${o.url}?request=GetLegendGraphic&version=1.3.0&format=image/png&layer=${encodeURIComponent(layer)}`;
 
 let overlayLayers = {};
 let legendCtl = null;
-function ovlOpacity(m, id){ const v = m.overlayOpacity && m.overlayOpacity[id]; return v!=null ? v : OVERLAYS[id].opacity; }
+function ovlOpacity(m, id){ const v = m.overlayOpacity && m.overlayOpacity[id]; const o = allOverlays()[id]; return v!=null ? v : (o ? o.opacity : 1); }
+let alignCtl = null; // Eckpunkte zum Ausrichten eines eigenen Bildes
 function applyOverlays(){
   const m = curMap();
   for (const l of Object.values(overlayLayers)) map.removeLayer(l);
   overlayLayers = {};
+  if (alignCtl){ alignCtl.clearLayers(); }
   if (m.type === "real"){
-    for (const [id, o] of Object.entries(OVERLAYS)){
+    for (const [id, o] of Object.entries(allOverlays())){
       if (!(m.overlays && m.overlays[id])) continue;
       const pane = "ovl-" + o.z;
-      if (!map.getPane(pane)){ map.createPane(pane); map.getPane(pane).style.zIndex = o.z; } // über der Grundkarte, nicht ausgegraut
+      if (!map.getPane(pane)){ map.createPane(pane); map.getPane(pane).style.zIndex = o.z; if (o.blend) map.getPane(pane).style.mixBlendMode = o.blend; } // über der Grundkarte, nicht ausgegraut
+      if (o.kind === "xyz"){
+        overlayLayers[id] = L.tileLayer(o.url, { attribution:o.attr, opacity:ovlOpacity(m,id), maxZoom:(BASES[m.base]||BASES.osm).max, maxNativeZoom:o.max||19, pane }).addTo(map);
+        continue;
+      }
+      if (o.kind === "image"){
+        if (!o.image || !o.bounds) continue;
+        overlayLayers[id] = L.imageOverlay(o.image.src, o.bounds, { opacity:ovlOpacity(m,id), pane, attribution:o.attr||"" }).addTo(map);
+        if (aligning === id) showAlign(id);
+        continue;
+      }
       const opts = {
         layers: o.layers, format: "image/png", transparent: o.transparent, version: o.version,
         attribution: o.attr, opacity: ovlOpacity(m, id), maxZoom: (BASES[m.base]||BASES.osm).max, pane,
@@ -234,7 +291,7 @@ function applyOverlays(){
 function renderLegend(){
   if (!map) return;
   const m = curMap();
-  const active = m.type==="real" ? Object.entries(OVERLAYS).filter(([id,o])=>o.legend && m.overlays && m.overlays[id]) : [];
+  const active = m.type==="real" ? Object.entries(allOverlays()).filter(([id,o])=>o.legend && m.overlays && m.overlays[id]) : [];
   if (!legendCtl){
     legendCtl = L.control({position:"bottomright"});
     legendCtl.onAdd = ()=>{ const d = L.DomUtil.create("div", "legend"); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); return d; };
@@ -252,8 +309,97 @@ function renderLegend(){
   box.querySelector("button").onclick = ()=>{ data.settings.legend = !open; save(); renderLegend(); renderLists(); };
 }
 
+/* Eigenes Bild ausrichten: zwei ziehbare Ecken (Südwest, Nordost) */
+let aligning = null;
+function showAlign(id){
+  const c = catalog().custom.find(x=>x.id===id); const lay = overlayLayers[id];
+  if (!c || !lay) return;
+  if (!alignCtl || !alignCtl._map) alignCtl = L.layerGroup().addTo(map);
+  alignCtl.clearLayers();
+  const icon = L.divIcon({className:"align-h", iconSize:[16,16], iconAnchor:[8,8]});
+  const sw = L.marker(c.bounds[0], {draggable:true, icon, zIndexOffset:1000}).addTo(alignCtl);
+  const ne = L.marker(c.bounds[1], {draggable:true, icon, zIndexOffset:1000}).addTo(alignCtl);
+  const upd = ()=>{ const a = sw.getLatLng(), b = ne.getLatLng(); c.bounds = [[Math.min(a.lat,b.lat), Math.min(a.lng,b.lng)], [Math.max(a.lat,b.lat), Math.max(a.lng,b.lng)]]; lay.setBounds(c.bounds); };
+  sw.on("drag", upd); ne.on("drag", upd);
+  sw.on("dragend", save); ne.on("dragend", save);
+}
+
+/* Katalog-Fenster: Grundkarten und Ebenen fürs Menü auswählen, eigene Karten hinzufügen */
+function catalogDialog(){
+  let dlg = document.getElementById("dlgCatalog");
+  if (!dlg){ dlg = document.createElement("dialog"); dlg.id = "dlgCatalog"; document.body.appendChild(dlg); }
+  return dlg;
+}
+function openCatalog(){
+  const dlg = catalogDialog(); renderCatalog(); if (!dlg.open) dlg.showModal();
+}
+function renderCatalog(){
+  const dlg = catalogDialog(), cat = catalog(), m = curMap();
+  const row = (kind, id, o, on) => `<label class="ovl"><input type="checkbox" data-${kind}="${id}" ${on?"checked":""}><span>${esc(o.name)}<small>${esc(o.note||"")}</small></span>${o.custom?`<button type="button" class="btn ghost small" data-del="${id}" title="Eigene Karte entfernen">✕</button>`:""}</label>`;
+  let html = `<h3>Kartenkatalog</h3><p class="hint" style="margin-top:-6px">Was hier angehakt ist, erscheint im Kartenmenü. Die Auswahl gilt für dieses Projekt.</p><div class="cat-cols"><div>`;
+  html += `<div class="ovl-grp">Grundkarten</div>` + Object.entries(BASES).map(([id,b])=>row("base", id, b, cat.bases.includes(id))).join("");
+  html += `</div><div>`;
+  let grp = null;
+  for (const [id,o] of Object.entries(allOverlays())){
+    if (o.group!==grp){ grp = o.group; html += `<div class="ovl-grp">${esc(grp)}</div>`; }
+    html += row("cov", id, o, cat.overlays.includes(id));
+  }
+  html += `</div></div>
+    <div class="ovl-grp">Eigene Karte hinzufügen</div>
+    <div class="cat-add">
+      <select id="catKind"><option value="xyz">Kachel-Adresse (…/{z}/{x}/{y}.png)</option><option value="wms">WMS-Dienst</option><option value="image">Bild hochladen</option></select>
+      <input type="text" id="catName" placeholder="Name, z. B. Stadtplan 1890">
+      <input type="text" id="catUrl" placeholder="https://…/{z}/{x}/{y}.png">
+      <input type="text" id="catLayers" placeholder="WMS-Ebenen (layers), z. B. 0" hidden>
+      <input type="file" id="catFile" accept="image/*" hidden>
+      <input type="text" id="catAttr" placeholder="Quellenangabe (Urheber, Lizenz)">
+      <button type="button" class="btn" id="catAdd">Hinzufügen</button>
+    </div>
+    <p class="hint">Bitte nur Karten verwenden, deren Nutzung erlaubt ist, und die Quelle angeben. Ein Bild wird über den aktuellen Kartenausschnitt gelegt; danach mit „Ausrichten“ an die richtige Stelle ziehen.</p>
+    <div class="foot"><button type="button" class="btn primary" id="catClose">Fertig</button></div>`;
+  dlg.innerHTML = html;
+  const kind = dlg.querySelector("#catKind");
+  kind.onchange = ()=>{ const k = kind.value; dlg.querySelector("#catUrl").hidden = k==="image"; dlg.querySelector("#catLayers").hidden = k!=="wms"; dlg.querySelector("#catFile").hidden = k!=="image";
+    dlg.querySelector("#catUrl").placeholder = k==="wms" ? "https://…/wms (Adresse des Dienstes)" : "https://…/{z}/{x}/{y}.png"; };
+  dlg.querySelectorAll("input[data-base]").forEach(cb=>cb.onchange = ()=>{ const id = cb.dataset.base; cat.bases = cb.checked ? [...new Set([...cat.bases, id])] : cat.bases.filter(x=>x!==id); if (!cat.bases.length) cat.bases = ["osm"]; save(); renderLists(); });
+  dlg.querySelectorAll("input[data-cov]").forEach(cb=>cb.onchange = ()=>{ const id = cb.dataset.cov; cat.overlays = cb.checked ? [...new Set([...cat.overlays, id])] : cat.overlays.filter(x=>x!==id);
+    if (!cb.checked) for (const mm of data.maps) if (mm.overlays && mm.overlays[id]) mm.overlays = Object.assign({}, mm.overlays, {[id]:false});
+    save(); applyOverlays(); renderLists(); });
+  dlg.querySelectorAll("button[data-del]").forEach(b=>b.onclick = (e)=>{ e.preventDefault(); const id = b.dataset.del;
+    if (!confirmInline("del"+id, "Eigene Karte entfernen?")) return;
+    cat.custom = cat.custom.filter(x=>x.id!==id); cat.overlays = cat.overlays.filter(x=>x!==id);
+    for (const mm of data.maps) if (mm.overlays) delete mm.overlays[id];
+    if (aligning===id) aligning = null;
+    save(); applyOverlays(); renderLists(); renderCatalog(); });
+  dlg.querySelector("#catClose").onclick = ()=>dlg.close();
+  dlg.querySelector("#catAdd").onclick = async ()=>{
+    const k = kind.value, name = dlg.querySelector("#catName").value.trim(), url = dlg.querySelector("#catUrl").value.trim(), attr = dlg.querySelector("#catAttr").value.trim();
+    const c = { id: uid("c"), kind: k, name: name || "Eigene Karte", attr, opacity: 0.8 };
+    if (k==="image"){
+      const f = dlg.querySelector("#catFile").files[0]; if (!f){ status("Bitte eine Bilddatei wählen."); return; }
+      try{ c.image = await readImage(f); }catch(e){ status("Das Bild konnte nicht gelesen werden."); return; }
+      if (!name) c.name = f.name.replace(/\.[^.]+$/, "");
+      // in den aktuellen Ausschnitt legen, Seitenverhältnis des Bildes beibehalten
+      const b = map.getBounds(), ctr = b.getCenter(), pc = map.project(ctr), sz = map.getSize();
+      const w = sz.x * 0.6, hh = w * c.image.h / c.image.w, hgt = Math.min(hh, sz.y * 0.7), wid = hgt * c.image.w / c.image.h;
+      const sw = map.unproject([pc.x - wid/2, pc.y + hgt/2]), ne = map.unproject([pc.x + wid/2, pc.y - hgt/2]);
+      c.bounds = [[sw.lat, sw.lng], [ne.lat, ne.lng]];
+    } else {
+      if (!/^https:\/\//i.test(url)){ status("Bitte eine https-Adresse angeben."); return; }
+      if (k==="xyz" && !/\{z\}/.test(url)){ status("Die Kachel-Adresse braucht {z}, {x} und {y}."); return; }
+      c.url = url; if (k==="wms") c.layers = dlg.querySelector("#catLayers").value.trim();
+      if (k==="wms" && !c.layers){ status("Bitte die WMS-Ebenen (layers) angeben."); return; }
+    }
+    cat.custom.push(c); cat.overlays.push(c.id);
+    if (m.type==="real"){ m.overlays = Object.assign({}, m.overlays, {[c.id]: true}); if (k==="image") aligning = c.id; }
+    save(); applyOverlays(); renderLists(); renderCatalog();
+    status(k==="image" ? "Bild liegt auf der Karte. Mit den runden Ecken ausrichten." : `„${c.name}“ ist im Menü und eingeschaltet.`, 5000);
+    if (k==="image") dlg.close();
+  };
+}
+
 function buildMap(){
-  if (map){ map.remove(); map = null; legendCtl = null; }
+  if (map){ map.remove(); map = null; legendCtl = null; alignCtl = null; }
   const m = curMap();
   const opts = {zoomControl:true, doubleClickZoom:false, attributionControl:true};
   if (m.type === "fantasy"){
@@ -397,7 +543,8 @@ function renderLists(){
   for (const mm of data.maps){ const o = document.createElement("option"); o.value=mm.id; o.textContent = `${mm.name} · ${mm.type==="real"?"echte Welt":"Fantasy"}`; if (mm.id===data.activeMap) o.selected=true; sel.appendChild(o); }
   const mo = document.getElementById("mapOpts");
   if (m.type==="real"){
-    mo.innerHTML = `<select id="baseSel" style="flex:1">${Object.entries(BASES).map(([k,b])=>`<option value="${k}" ${m.base===k?"selected":""}>${b.name}</option>`).join("")}</select>
+    const shownBases = Object.entries(BASES).filter(([k])=>catalog().bases.includes(k) || k===m.base);
+    mo.innerHTML = `<select id="baseSel" style="flex:1">${shownBases.map(([k,b])=>`<option value="${k}" ${m.base===k?"selected":""}>${b.name}</option>`).join("")}</select>
       <label style="font:12px var(--sans);display:flex;gap:4px;align-items:center;white-space:nowrap"><input type="checkbox" id="grayChk" ${data.settings.gray?"checked":""}>Graustufen</label>`;
     document.getElementById("baseSel").onchange = e=>{ m.base = e.target.value; save(); buildMap(); };
     document.getElementById("grayChk").onchange = e=>{ data.settings.gray = e.target.checked; save(); document.getElementById("mapwrap").classList.toggle("gray", e.target.checked); };
@@ -406,13 +553,17 @@ function renderLists(){
   if (m.type!=="real"){ oo.innerHTML = ""; }
   else {
     let html = "", grp = null;
-    for (const [id,o] of Object.entries(OVERLAYS)){
+    const ALL = allOverlays(), picked = new Set(catalog().overlays);
+    const shown = Object.entries(ALL).filter(([id])=>picked.has(id) || (m.overlays && m.overlays[id]));
+    for (const [id,o] of shown){
       if (o.group!==grp){ grp = o.group; html += `<div class="ovl-grp">${esc(grp)}</div>`; }
       const on = !!(m.overlays && m.overlays[id]);
       html += `<label class="ovl"><input type="checkbox" data-ovl="${id}" ${on?"checked":""}><span>${esc(o.name)}<small>${esc(o.note)}</small></span></label>`;
       if (on) html += `<div class="ovl-op"><span>Deckkraft</span><input type="range" min="0.2" max="1" step="0.05" value="${ovlOpacity(m,id)}" data-op="${id}" aria-label="Deckkraft ${esc(o.name)}"></div>`;
+      if (on && o.kind==="image") html += `<div class="ovl-op"><button class="btn ghost small" data-align="${id}">${aligning===id?"Ausrichten beenden":"Ausrichten"}</button></div>`;
     }
-    if (Object.entries(OVERLAYS).some(([id,o])=>o.legend && m.overlays && m.overlays[id]))
+    html += `<button class="btn ghost small" id="catBtn" style="margin-top:8px">Kartenkatalog …</button>`;
+    if (Object.entries(ALL).some(([id,o])=>o.legend && m.overlays && m.overlays[id]))
       html += `<label class="ovl"><input type="checkbox" id="legendChk" ${data.settings.legend!==false?"checked":""}><span>Legende anzeigen</span></label>`;
     oo.innerHTML = html;
     oo.querySelectorAll("input[data-ovl]").forEach(cb=>cb.onchange = e=>{
@@ -423,6 +574,8 @@ function renderLists(){
       r.oninput = e=>{ const l = overlayLayers[r.dataset.op]; l && l.setOpacity(+e.target.value); };
       r.onchange = e=>{ m.overlayOpacity = Object.assign({}, m.overlayOpacity, {[r.dataset.op]: +e.target.value}); save(); };
     });
+    oo.querySelectorAll("button[data-align]").forEach(b=>b.onclick = ()=>{ aligning = aligning===b.dataset.align ? null : b.dataset.align; applyOverlays(); renderLists(); if (aligning) status("Die beiden runden Ecken ziehen, bis das Bild passt.", 5000); });
+    document.getElementById("catBtn").onclick = openCatalog;
     const lc = document.getElementById("legendChk");
     if (lc) lc.onchange = e=>{ data.settings.legend = e.target.checked; save(); renderLegend(); };
   }

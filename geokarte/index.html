@@ -86,6 +86,14 @@ dialog h3{margin:0 0 12px;font-weight:600}
 .ovl-grp{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#666;margin:10px 0 2px}
 .ovl-op{display:flex;gap:8px;align-items:center;font:11px var(--sans);color:#666;margin:2px 0 4px 22px}
 .ovl-op input{flex:1;accent-color:#111}
+#dlgCatalog{max-width:760px;color:var(--ink)}
+.cat-cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;max-height:52vh;overflow:auto;padding-right:4px}
+.cat-cols .ovl{justify-content:space-between}
+.cat-cols .ovl span{flex:1}
+.cat-add{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cat-add #catAdd{grid-column:2;justify-self:end}
+.align-h{background:#fff;border:2px solid #111;border-radius:50%;box-shadow:0 0 0 2px #fff8;cursor:move}
+@media (max-width:640px){.cat-cols,.cat-add{grid-template-columns:1fr}.cat-add #catAdd{grid-column:1}}
 .legend{background:var(--field)e;border:1px solid var(--line);border-radius:4px;font:12px var(--sans);max-width:260px;max-height:55vh;overflow:auto}
 .legend.open{padding:8px 10px}
 .legend .lg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}

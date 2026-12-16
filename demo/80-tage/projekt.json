@@ -23,6 +23,10 @@
           "text": "Einstieg kürzen? Die Aufzählung, was Fogg alles nicht ist, testweise halbieren",
           "done": false
         }
+      ],
+      "tension": 2,
+      "strands": [
+        "s-reise"
       ]
     },
     {
@@ -39,7 +43,11 @@
       "appearing": [
         "c-fogg"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 2,
+      "strands": [
+        "s-reise"
+      ]
     },
     {
       "id": "k-03",
@@ -67,6 +75,12 @@
           "text": "Reiseplan aus dem Morning Chronicle mit der Karte abgleichen",
           "done": false
         }
+      ],
+      "tension": 4,
+      "beat": "Auslöser",
+      "strands": [
+        "s-reise",
+        "s-wette"
       ]
     },
     {
@@ -86,7 +100,11 @@
         "i-bradshaw",
         "i-gas"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 5,
+      "strands": [
+        "s-reise"
+      ]
     },
     {
       "id": "k-05",
@@ -100,7 +118,12 @@
       "appearing": [
         "c-fogg"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 3,
+      "strands": [
+        "s-reise",
+        "s-wette"
+      ]
     },
     {
       "id": "k-06",
@@ -116,7 +139,12 @@
       "appearing": [
         "c-fogg"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 4,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-07",
@@ -132,7 +160,12 @@
         "c-fogg"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 5,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-08",
@@ -149,7 +182,11 @@
       "appearing": [
         "i-uhr"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 5,
+      "strands": [
+        "s-fix"
+      ]
     },
     {
       "id": "k-09",
@@ -165,7 +202,12 @@
         "c-fix"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 3,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-10",
@@ -181,7 +223,12 @@
         "c-fix"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 6,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-11",
@@ -200,7 +247,11 @@
       "appearing": [
         "i-tasche"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 5,
+      "strands": [
+        "s-reise"
+      ]
     },
     {
       "id": "k-12",
@@ -217,7 +268,11 @@
         "c-kiouni"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 6,
+      "strands": [
+        "s-reise"
+      ]
     },
     {
       "id": "k-13",
@@ -235,7 +290,13 @@
         "c-kiouni"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 8,
+      "beat": "Wendepunkt 1",
+      "strands": [
+        "s-reise",
+        "s-aouda"
+      ]
     },
     {
       "id": "k-14",
@@ -254,7 +315,11 @@
       "appearing": [
         "c-kiouni"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 4,
+      "strands": [
+        "s-reise"
+      ]
     },
     {
       "id": "k-15",
@@ -273,7 +338,12 @@
       "appearing": [
         "i-tasche"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 6,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-16",
@@ -290,7 +360,12 @@
         "c-aouda"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 5,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-17",
@@ -307,7 +382,12 @@
         "c-fix"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 6,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-18",
@@ -324,7 +404,12 @@
         "c-fix"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 6,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-19",
@@ -339,7 +424,12 @@
         "c-fix"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 7,
+      "strands": [
+        "s-fix",
+        "s-pp"
+      ]
     },
     {
       "id": "k-20",
@@ -356,7 +446,12 @@
         "c-bunsby"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 7,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-21",
@@ -373,7 +468,12 @@
         "c-bunsby"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 8,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-22",
@@ -389,7 +489,11 @@
       "appearing": [
         "i-uhr"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 5,
+      "strands": [
+        "s-pp"
+      ]
     },
     {
       "id": "k-23",
@@ -405,7 +509,14 @@
         "c-aouda"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 6,
+      "beat": "Mitte",
+      "strands": [
+        "s-reise",
+        "s-aouda",
+        "s-pp"
+      ]
     },
     {
       "id": "k-24",
@@ -424,7 +535,12 @@
       "appearing": [
         "i-uhr"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 4,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-25",
@@ -442,7 +558,12 @@
         "c-proctor"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 6,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-26",
@@ -459,7 +580,12 @@
         "c-fix"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 6,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-27",
@@ -473,7 +599,11 @@
         "c-passepartout"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 4,
+      "strands": [
+        "s-pp"
+      ]
     },
     {
       "id": "k-28",
@@ -490,7 +620,12 @@
         "c-fix"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 8,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-29",
@@ -508,7 +643,13 @@
         "c-aouda"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 9,
+      "beat": "Wendepunkt 2",
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-30",
@@ -525,7 +666,13 @@
         "c-fix"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 8,
+      "strands": [
+        "s-reise",
+        "s-fix",
+        "s-pp"
+      ]
     },
     {
       "id": "k-31",
@@ -542,7 +689,12 @@
         "c-passepartout"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 7,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-32",
@@ -560,7 +712,12 @@
         "c-speedy"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 7,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-33",
@@ -580,7 +737,12 @@
       "appearing": [
         "i-tasche"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 8,
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-34",
@@ -597,7 +759,13 @@
         "c-aouda"
       ],
       "appearing": [],
-      "todos": []
+      "todos": [],
+      "tension": 10,
+      "beat": "Tiefpunkt",
+      "strands": [
+        "s-reise",
+        "s-fix"
+      ]
     },
     {
       "id": "k-35",
@@ -615,7 +783,11 @@
       "appearing": [
         "i-gas"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 4,
+      "strands": [
+        "s-aouda"
+      ]
     },
     {
       "id": "k-36",
@@ -635,7 +807,11 @@
       "appearing": [
         "c-fogg"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 6,
+      "strands": [
+        "s-wette"
+      ]
     },
     {
       "id": "k-37",
@@ -658,7 +834,14 @@
       "appearing": [
         "i-uhr"
       ],
-      "todos": []
+      "todos": [],
+      "tension": 9,
+      "beat": "Höhepunkt",
+      "strands": [
+        "s-reise",
+        "s-aouda",
+        "s-wette"
+      ]
     }
   ],
   "entities": [
@@ -1065,5 +1248,144 @@
   "confirmed": [],
   "manualLinks": [],
   "stats": {},
-  "boardMode": "narrative"
+  "boardMode": "narrative",
+  "arc": {
+    "strands": [
+      {
+        "id": "s-reise",
+        "name": "Die Reise",
+        "color": "#b5a76e"
+      },
+      {
+        "id": "s-fix",
+        "name": "Fix’ Jagd",
+        "color": "#7fa7a3"
+      },
+      {
+        "id": "s-aouda",
+        "name": "Aouda",
+        "color": "#b48a8a"
+      },
+      {
+        "id": "s-wette",
+        "name": "Die Wette in London",
+        "color": "#8fa3b8"
+      },
+      {
+        "id": "s-pp",
+        "name": "Passepartout allein",
+        "color": "#9d90b3"
+      }
+    ],
+    "threads": [
+      {
+        "id": "f-wette",
+        "title": "Die Wette",
+        "kind": "promise",
+        "from": {
+          "chapterId": "k-03"
+        },
+        "to": {
+          "chapterId": "k-37"
+        },
+        "entityId": null,
+        "note": "20 000 Pfund: in 80 Tagen um die Erde. Eingelöst auf die Sekunde im Reformclub."
+      },
+      {
+        "id": "f-haftbefehl",
+        "title": "Der Haftbefehl",
+        "kind": "secret",
+        "from": {
+          "chapterId": "k-06"
+        },
+        "to": {
+          "chapterId": "k-34"
+        },
+        "entityId": "c-fix",
+        "note": "Fix wartet die ganze Reise auf den Haftbefehl und vollstreckt ihn erst in Liverpool."
+      },
+      {
+        "id": "f-plauderei",
+        "title": "Passepartout plaudert",
+        "kind": "hint",
+        "from": {
+          "chapterId": "k-08"
+        },
+        "to": {
+          "chapterId": "k-19"
+        },
+        "entityId": "c-passepartout",
+        "note": "Was Passepartout Fix in Suez erzählt, nutzt Fix in Hongkong gegen ihn."
+      },
+      {
+        "id": "f-pagode",
+        "title": "Schuhe in der Pagode",
+        "kind": "prop",
+        "from": {
+          "chapterId": "k-10"
+        },
+        "to": {
+          "chapterId": "k-15"
+        },
+        "entityId": null,
+        "note": "Der Vorfall in Bombay holt die Reisenden in Calcutta vor Gericht ein."
+      },
+      {
+        "id": "f-aouda",
+        "title": "Rettung → Antrag",
+        "kind": "promise",
+        "from": {
+          "chapterId": "k-13"
+        },
+        "to": {
+          "chapterId": "k-35"
+        },
+        "entityId": "c-aouda",
+        "note": ""
+      },
+      {
+        "id": "f-uhr",
+        "title": "Der gewonnene Tag",
+        "kind": "secret",
+        "from": {
+          "chapterId": "k-09"
+        },
+        "to": {
+          "chapterId": "k-37"
+        },
+        "entityId": "i-uhr",
+        "note": "Passepartout stellt seine Uhr nie um. Dass man ostwärts einen Tag gewinnt, merkt erst er in Kapitel 35."
+      }
+    ],
+    "rules": [
+      {
+        "id": "r-1",
+        "a": "c-fix",
+        "b": "c-passepartout",
+        "before": "k-19",
+        "why": "sonst kann Fix ihn in Hongkong nicht einweihen"
+      },
+      {
+        "id": "r-2",
+        "a": "c-fogg",
+        "b": "c-proctor",
+        "before": "k-29",
+        "why": "sonst hat das Duell im Zug keinen Grund"
+      },
+      {
+        "id": "r-3",
+        "a": "c-fogg",
+        "b": "c-aouda",
+        "before": "k-35",
+        "why": "damit der Heiratsantrag trägt"
+      },
+      {
+        "id": "r-4",
+        "a": "c-fix",
+        "b": "c-fogg",
+        "before": "k-34",
+        "why": "damit die Verhaftung in Liverpool sitzt"
+      }
+    ]
+  }
 }

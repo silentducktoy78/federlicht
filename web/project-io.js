@@ -13,8 +13,14 @@ und lädt Änderungen automatisch neu.
 - \`quellen.json\` – Verknüpfungen zwischen Skriptstellen und Quellendokumenten (siehe unten).
 - \`karten.json\` – freie Karten (Mindmaps/Systemkarten): \`[{id, name, items, edges, view}]\`.
   Item: \`{id, type: note|text|frame|image|chapter|entity, x, y, w, h, text, color, ref, file}\`, Kante: \`{id, from, to, label, arrow, dashed}\`.
-  Story-Arc-Notizen und -Pfeile stehen in projekt.json unter \`storyBoard\`.
+  Notizen und Pfeile des Orte-Boards stehen in projekt.json unter \`storyBoard\`.
+- Story Arc in projekt.json: je Kapitel optional \`tension\` (0–10), \`strands\` (Strang-ids), \`beat\` (Markierung wie „Wendepunkt“),
+  \`planned\` (true = noch nicht geschrieben). Unter \`arc\`: \`strands\` \`[{id, name, color}]\`,
+  \`threads\` (Fäden von der Vorbereitung zur Einlösung) \`[{id, title, kind: hint|prop|secret|promise, from: {chapterId, quote?}, to: {chapterId, quote?} | null, entityId, note}]\`
+  (\`to: null\` = noch offen; \`quote\` = optionale wörtliche Textstelle), \`rules\` (Voraussetzungen)
+  \`[{id, a, b, before, why}]\` = Figuren a und b müssen sich in einem Kapitel vor \`before\` begegnet sein.
 - \`geokarten.json\` – geografische Karten und Fantasy-Karten des Kartenmoduls: \`{version, settings, activeMap, maps:[{id, name, type: real|fantasy, base, center, zoom, image, scale, places, links, routes}]}\`.
+  Kartenkatalog unter \`catalog\`: \`{bases:[ids], overlays:[ids], custom:[{id, kind: xyz|wms|image, name, url, layers, attr, opacity, image, bounds}]}\` – was im Kartenmenü erscheint.
   Ort: \`{id, ref, name, lat, lng, color, note}\` (\`ref\` = Orts-id aus projekt.json), Weg: \`{id, name, points:[[lat,lng]…], mode, terrain, color, note}\`.
 - \`sitzungen.json\` – Schreibsitzungen: Wörter, konzeptionelle Edits, Bewertung, **Bug-Meldungen (\`bugs\`) und Funktionswünsche (\`wishes\`)**,
   ggf. Diagnoseprotokoll (\`diag\`). Bitte nur lesen, nicht verändern.

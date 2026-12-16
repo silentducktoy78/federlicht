@@ -9,19 +9,6 @@ Gesammelte Wünsche, die umgesetzt werden, wenn Zeit (und Claude-Kontingent) üb
 - Ziele und Motivationen einer Figur getrennt erfassen: **ausgesprochene** (was die Figur sagt bzw. andere wissen) und **verdeckte** (was sie wirklich antreibt, ggf. ihr selbst unbewusst).
 - In der Figurenansicht beide Spalten nebeneinander, damit Widersprüche sichtbar werden.
 
-### Story Arc als Spannungskurve (gewünscht 16.12.2026)
-
-- Story Arc als **Linie/Graph**: waagerecht die Abfolge, senkrecht die **Spannung**.
-- Szenen/Kapitel sind **Punkte auf der Kurve**, die sich verschieben lassen (zeitlich und in der Spannungshöhe); die Kurve ergibt sich aus den Punkten und zeigt den Spannungsbogen.
-- **Zeitangaben nur noch auf der Zeitachse** anzeigen, nicht mehr zusätzlich an den einzelnen Elementen.
-
-### Kartenkatalog mit Overlays (gewünscht 16.12.2026)
-
-- **Katalog-Popup** im Kartenmodul mit einer großen Auswahl an Detailkarten und Overlays, zum Beispiel Gelände-Schummerung, Höhenlinien, Wander- und Radwege, Bahnstrecken, Satellitenbild und historische Karten (frei nutzbare Quellen).
-- **Eigene Karten hinzufügen:** per Upload (Bilddatei, wird auf die Karte gelegt und ausgerichtet) oder per Link (Kachel-Adresse bzw. WMS-Dienst).
-- **Nur Ausgewähltes im Menü:** Was im Katalog angehakt ist, erscheint im Kartenmenü als Ein/Aus-Schalter. Alles andere bleibt aus dem Weg.
-- Die Auswahl wird pro Projekt in `geokarten.json` gespeichert.
-
 ### Synonyme im Editor (gewünscht 16.12.2026)
 
 - Alt+Klick auf ein Wort (und Eintrag im Rechtsklick-Menü) öffnet ein kleines Fenster mit Synonymen, nach Bedeutungen gruppiert.
@@ -62,3 +49,18 @@ Gesammelte Wünsche, die umgesetzt werden, wenn Zeit (und Claude-Kontingent) üb
 - Nebentätigkeitsanzeige beim Arbeitgeber (§ 3 Abs. 3 TVöD) um „Software Federlicht, freiwillige Zahlungen“ ergänzen.
 
 Quellen: [Addis Fortune, 16.03.2025: Straßenkaffee 25 Birr](https://addisfortune.news/brews-feel-heat-of-spiraling-prices) · [Wechselkurs EUR/ETB](https://www.exchange-rates.org/converter/eur-etb)
+
+## Erledigt
+
+### Story Arc als Spannungskurve (gewünscht 16.12.2026, umgesetzt 16.12.2026)
+
+- Story Arc als **Linie/Graph**: waagerecht die Abfolge, senkrecht die **Spannung**.
+- Szenen/Kapitel sind **Punkte auf der Kurve**, die sich verschieben lassen (zeitlich und in der Spannungshöhe); die Kurve ergibt sich aus den Punkten und zeigt den Spannungsbogen.
+- **Zeitangaben nur noch auf der Zeitachse** anzeigen, nicht mehr zusätzlich an den einzelnen Elementen.
+
+### Kartenkatalog mit Overlays (gewünscht 16.12.2026, umgesetzt 16.12.2026)
+
+- **Katalog-Popup** im Kartenmodul mit einer großen Auswahl an Detailkarten und Overlays, zum Beispiel Gelände-Schummerung, Höhenlinien, Wander- und Radwege, Bahnstrecken, Satellitenbild und historische Karten (frei nutzbare Quellen).
+- **Eigene Karten hinzufügen:** per Upload (Bilddatei, wird auf die Karte gelegt und ausgerichtet) oder per Link (Kachel-Adresse bzw. WMS-Dienst).
+- **Nur Ausgewähltes im Menü:** Was im Katalog angehakt ist, erscheint im Kartenmenü als Ein/Aus-Schalter. Alles andere bleibt aus dem Weg.
+- Die Auswahl wird pro Projekt in `geokarten.json` gespeichert.
