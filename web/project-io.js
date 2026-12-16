@@ -20,6 +20,7 @@ und lädt Änderungen automatisch neu.
   (\`to: null\` = noch offen; \`quote\` = optionale wörtliche Textstelle), \`rules\` (Voraussetzungen)
   \`[{id, a, b, before, why}]\` = Figuren a und b müssen sich in einem Kapitel vor \`before\` begegnet sein.
 - \`geokarten.json\` – geografische Karten und Fantasy-Karten des Kartenmoduls: \`{version, settings, activeMap, maps:[{id, name, type: real|fantasy, base, center, zoom, image, scale, places, links, routes}]}\`.
+  Kartenkatalog unter \`catalog\`: \`{bases:[ids], overlays:[ids], custom:[{id, kind: xyz|wms|image, name, url, layers, attr, opacity, image, bounds}]}\` – was im Kartenmenü erscheint.
   Ort: \`{id, ref, name, lat, lng, color, note}\` (\`ref\` = Orts-id aus projekt.json), Weg: \`{id, name, points:[[lat,lng]…], mode, terrain, color, note}\`.
 - \`sitzungen.json\` – Schreibsitzungen: Wörter, konzeptionelle Edits, Bewertung, **Bug-Meldungen (\`bugs\`) und Funktionswünsche (\`wishes\`)**,
   ggf. Diagnoseprotokoll (\`diag\`). Bitte nur lesen, nicht verändern.
