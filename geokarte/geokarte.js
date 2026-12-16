@@ -23,6 +23,10 @@ const MODES = [
   {id:"zug",       name:"Zug (Regionalbahn)",         kmh:50,  kind:"rail"},
   {id:"kahn",      name:"Ruderboot / Kahn",           kmh:4,   kind:"water"},
   {id:"segel",     name:"Segelschiff",                kmh:9,   kind:"water"},
+  {id:"dampfer",   name:"Dampfschiff (19. Jh.)",      kmh:20,  kind:"water"},
+  {id:"dampfzug",  name:"Dampfeisenbahn (19. Jh.)",   kmh:35,  kind:"rail"},
+  {id:"elefant",   name:"Elefant",                    kmh:5,   kind:"animal"},
+  {id:"schlitten", name:"Segelschlitten auf Schnee",  kmh:25,  kind:"wheel"},
 ];
 const TERRAIN = [
   // id, Name, Faktor auf die Geschwindigkeit, Zugänglichkeit

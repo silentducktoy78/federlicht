@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-src 'self' https://login.microsoftonline.com https://login.live.com; media-src 'self' blob:">
+<link rel="icon" href="icon.png">
+<title>Federlicht – Schreiben</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="vendor/textlayer.css">
+</head>
+<body>
+<div id="welcome" class="hidden">
+  <div class="box">
+    <h1 data-t="appName"></h1>
+    <p data-t="welcomeTitle" style="color:var(--text);font-size:16px;margin:0 0 6px"></p>
+    <p data-t="welcomeText"></p>
+    <div class="row" style="margin:18px 0 26px"><button id="wNew" data-t="newProject"></button><button id="wOpen" data-t="openProject"></button><button id="wDemo" title="Beispielprojekt mit Rundgang: Jules Verne, Reise um die Erde in 80 Tagen">Demo ansehen</button></div>
+    <div class="lbl" data-t="recent"></div>
+    <div class="recent" id="wRecent"></div>
+    <p class="small muted" style="margin-top:28px"><a href="./" class="muted">Über Federlicht</a> · <a href="datenschutz.html" class="muted">Datenschutz</a> · <a href="https://boraber-sail.org/impressum/" class="muted">Impressum</a></p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div id="topbar">
+    <button class="plain" id="bToc" title=""></button>
+    <div class="title" id="tTitle"></div>
+    <span id="tWords"></span>
+    <div id="goalbar" title=""><div></div></div>
+    <button class="plain" id="bDictate"></button>
+    <button class="plain" id="bRead"></button>
+    <button class="plain" id="bArc"></button>
+    <button class="plain" id="bGeo"></button>
+    <button class="plain" id="bStats"></button>
+    <button class="plain" id="bExport"></button>
+    <button class="plain" id="bOptions"></button>
+    <button class="plain" id="bSidebar"></button>
+  </div>
+  <div id="main">
+    <div id="editorArea"><div id="artBg"></div><div id="editorWrap"><div id="editor" contenteditable="true" spellcheck="true"></div></div></div>
+    <aside id="sidebar">
+      <div id="tabs"></div>
+      <div id="sbody"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="board" class="hidden"></div>
+<div id="geo" class="hidden"><div class="geo-head"><b data-t="geoTitle"></b><span class="muted small" id="geoInfo"></span><button class="plain" id="geoClose"></button></div><div class="geo-body"></div></div>
+<div id="modal" class="hidden"></div>
+<div id="ctx" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+<div id="tip" class="hidden"></div>
+<script src="config.js"></script>
+<script type="module" src="web/api.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

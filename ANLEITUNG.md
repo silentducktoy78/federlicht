@@ -1,6 +1,6 @@
 # Federlicht mit OneDrive verbinden
 
-Federlicht läuft im Browser unter **https://silentducktoy78.github.io/federlicht/**.
+Federlicht läuft im Browser unter **https://silentducktoy78.github.io/federlicht/app.html** (Startseite: https://silentducktoy78.github.io/federlicht/).
 Projekte können in einem Ordner auf dem Rechner liegen oder direkt im OneDrive.
 Für OneDrive braucht Federlicht einmalig eine kostenlose App-Registrierung bei Microsoft.
 Das dauert etwa zehn Minuten und muss nur einmal gemacht werden, für alle Personen, die Federlicht nutzen.

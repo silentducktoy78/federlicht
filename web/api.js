@@ -4,6 +4,7 @@ import { h, openModal, closeModal, dialog, toast } from '../ui.js';
 import { ensureProject, loadProject as readProject, kindOf } from './project-io.js';
 import { localSupported, pickLocalFolder, openLocal, NeedsPermission } from './backend-local.js';
 import * as od from './backend-onedrive.js';
+import { isDemo, openDemo, resetDemo, demoName } from './backend-demo.js';
 
 const SETTINGS_KEY = 'federlicht-settings';
 let fs = null, dir = null;
@@ -84,6 +85,7 @@ document.addEventListener('visibilitychange', () => {
 // ---------- Projekt öffnen ----------
 function rememberDir(d) { dir = d; }
 async function openFs(d) {
+  if (isDemo(d)) return openDemo(d);
   if (d.startsWith('local:')) {
     try { return await openLocal(d); }
     catch (e) {
@@ -303,6 +305,7 @@ async function openExternal(rel) {
 }
 async function reveal(rel) {
   if (!fs) return;
+  if (fs.kind === 'demo') { toast('Das Demo-Projekt liegt nur in diesem Browser. Für einen echten Ordner: Optionen → Projekt wechseln → Neues Projekt.'); return; }
   if (fs.kind === 'local') { toast('Im Browser kann der Ordner nicht im Explorer geöffnet werden. Er liegt in „' + fs.name + (rel ? '/' + rel : '') + '“.'); return; }
   const w = window.open('about:blank', '_blank');
   try { if (rel) await fs.mkdir(rel); const url = await fs.webUrl(rel); if (url) w.location = url; else w.close(); } catch (e) { w.close(); toast(e.message); }
@@ -357,6 +360,7 @@ function setSettings(s) {
 }
 
 function describeDir(d) {
+  if (isDemo(d)) return { name: 'Demo: Reise um die Erde in 80 Tagen', where: 'Beispielprojekt · Änderungen nur in diesem Browser' };
   if (d.startsWith('local:')) { const name = d.slice(6).split('/').slice(1).join('/'); return { name, where: 'auf diesem Rechner' }; }
   if (d.startsWith('od:')) { const p = od.parseDir(d); return { name: p.display.split('/').pop() || 'OneDrive', where: 'OneDrive · ' + p.display }; }
   return { name: d.split(/[\\/]/).pop(), where: d };
@@ -399,5 +403,9 @@ window.api = {
   describeDir, optionsExtra, pendingWrites,
   readProjectText: (rel) => fs ? fs.readText(rel) : Promise.resolve(null),
   writeProjectText: (rel, text) => enqueue(rel, text),
-  projectName: () => fs ? fs.name : ''
+  projectName: () => fs ? fs.name : '',
+  // Demo-Projekt
+  demoDir: 'demo:80-tage',
+  isDemo: () => !!fs && fs.kind === 'demo',
+  resetDemo: async (d) => { queue.clear(); lastWritten.clear(); resetDemo(demoName(d)); }
 };

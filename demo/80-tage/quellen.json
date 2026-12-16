@@ -1,0 +1,80 @@
+[
+  {
+    "id": "q-demo-1",
+    "chapterId": "k-01",
+    "quote": "Saville-Row",
+    "file": "",
+    "page": null,
+    "sourceQuote": "",
+    "rect": null,
+    "kind": "wort",
+    "note": "Savile Row, Straße im Londoner Stadtteil Mayfair, heute bekannt für ihre Maßschneider.",
+    "author": "claude",
+    "created": "2026-12-16T18:00:00Z"
+  },
+  {
+    "id": "q-demo-2",
+    "chapterId": "k-01",
+    "quote": "Whistspiel",
+    "file": "",
+    "page": null,
+    "sourceQuote": "",
+    "rect": null,
+    "kind": "wort",
+    "note": "Whist: englisches Kartenspiel für vier Personen in zwei Partnerschaften, ein Vorläufer des Bridge.",
+    "author": "claude",
+    "created": "2026-12-16T18:00:00Z"
+  },
+  {
+    "id": "q-demo-3",
+    "chapterId": "k-01",
+    "quote": "Gebr. Baring",
+    "file": "",
+    "page": null,
+    "sourceQuote": "",
+    "rect": null,
+    "kind": "wort",
+    "note": "Barings: Londoner Privatbank (gegründet 1762), damals eines der bedeutendsten Bankhäuser der Welt.",
+    "author": "claude",
+    "created": "2026-12-16T18:00:00Z"
+  },
+  {
+    "id": "q-demo-4",
+    "chapterId": "k-03",
+    "quote": "Robbers",
+    "file": "",
+    "page": null,
+    "sourceQuote": "",
+    "rect": null,
+    "kind": "wort",
+    "note": "Robber: beim Whist eine Folge von meist drei Partien.",
+    "author": "claude",
+    "created": "2026-12-16T18:00:00Z"
+  },
+  {
+    "id": "q-demo-5",
+    "chapterId": "k-03",
+    "quote": "Packetboot",
+    "file": "",
+    "page": null,
+    "sourceQuote": "",
+    "rect": null,
+    "kind": "wort",
+    "note": "Paketboot: Postdampfer im Linienverkehr, der Briefe, Fracht und Passagiere beförderte.",
+    "author": "claude",
+    "created": "2026-12-16T18:00:00Z"
+  },
+  {
+    "id": "q-demo-6",
+    "chapterId": "k-02",
+    "quote": "Madame Tussaud",
+    "file": "",
+    "page": null,
+    "sourceQuote": "",
+    "rect": null,
+    "kind": "wort",
+    "note": "Wachsfigurenkabinett in London, 1835 von Marie Tussaud eröffnet.",
+    "author": "claude",
+    "created": "2026-12-16T18:00:00Z"
+  }
+]

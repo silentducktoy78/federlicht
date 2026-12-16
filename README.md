@@ -2,7 +2,9 @@
 
 Ablenkungsarme Schreib-App für Romanprojekte, als Browser-App. Version 2.0 (Browser), hervorgegangen aus der Windows-Version 1.2.
 
-**Starten:** https://silentducktoy78.github.io/federlicht/
+**Startseite:** https://silentducktoy78.github.io/federlicht/  
+**App:** https://silentducktoy78.github.io/federlicht/app.html  
+**Demo mit Rundgang:** https://silentducktoy78.github.io/federlicht/app.html?demo
 
 - Projekte liegen als normale Dateien (Markdown und JSON) in einem Ordner, entweder **auf dem Rechner** (Edge/Chrome)
   oder direkt **im OneDrive / SharePoint** über die Microsoft-Anmeldung (private Konten, Microsoft 365 Family, Firmen- und Schulkonten).
@@ -14,12 +16,16 @@ Ablenkungsarme Schreib-App für Romanprojekte, als Browser-App. Version 2.0 (Bro
 
 ## Aufbau
 
-Reines HTML/JavaScript ohne Build-Schritt. `index.html` lädt `web/api.js` (Speicher, Anmeldung, Dateien) und `app.js` (die App).
+Reines HTML/JavaScript ohne Build-Schritt. `index.html` ist die Startseite, `app.html` lädt `web/api.js` (Speicher, Anmeldung, Dateien) und `app.js` (die App).
 
 | Pfad | Inhalt |
 |---|---|
 | `web/backend-local.js` | Ordner auf dem Rechner (File System Access API) |
 | `web/backend-onedrive.js` | OneDrive/SharePoint über Microsoft Graph und MSAL |
+| `web/backend-demo.js` | Demo-Projekt aus `demo/`, Änderungen nur im Browser (localStorage) |
+| `tour.js` | Geführter Rundgang |
+| `demo/80-tage/` | Demo-Projekt „Reise um die Erde in 80 Tagen“ (gemeinfrei, Kap. 1–3 im Volltext) |
+| `img/` | Kohlezeichnung für die Startseite, Vorschaubild |
 | `web/api.js` | Browser-Ersatz für die frühere Electron-Brücke |
 | `geokarte/` | Kartenmodul (Leaflet) |
 | `vendor/` | MSAL (MIT), docx (MIT), pdf.js (Apache-2.0), mammoth (BSD-2) |

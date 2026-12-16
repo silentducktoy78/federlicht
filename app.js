@@ -4,7 +4,8 @@ import { state, on, emit, normalizeProject, ensureFolders, setEditHook, chapter,
 import { $, h, icon, toast, openModal, closeModal, dialog, modalOpen, hideCtx } from './ui.js';
 import { stop as stopReading, toggleRead, readerActive } from './reader.js';
 import { initEditor, ensureCaret, diag, getDiag, setTextHook, loadChapter, refreshHighlights, setEditorApi, jumpToPara, jumpToComment, editorFocus, updateSpeechHighlights, jumpToQuote } from './editor.js';
-import { renderSidebar, setSidebarApi, showBibleEntity, focusComment, currentTab } from './sidebar.js';
+import { renderSidebar, setSidebarApi, showBibleEntity, focusComment, currentTab, showTab } from './sidebar.js';
+import { startTour, setTourApi, endTour } from './tour.js';
 import { openEntity, setPopupApi } from './popup.js';
 import { openBoard, closeBoard, renderBoard, setBoardApi, boardOpen, boardEscape, boardShowEntity } from './board.js';
 import { setSourcesApi, invalidateSources, coverUrl } from './sources.js';
@@ -54,15 +55,47 @@ async function openProject(dir) {
   if (!d || d.date !== today) s.daily[dir] = { date: today, baseline: totalWords() };
   saveSettings();
   $('#welcome').classList.add('hidden'); $('#app').classList.remove('hidden');
+  updateDemoBar();
   const last = s.lastChapter && s.lastChapter[dir];
   openChapter(chapter(last) ? last : state.project.chapters[0].id);
 }
 function showWelcome() {
-  $('#app').classList.add('hidden'); closeBoard(); $('#welcome').classList.remove('hidden');
+  $('#app').classList.add('hidden'); closeBoard(); $('#welcome').classList.remove('hidden'); endTour(true); updateDemoBar();
   const r = $('#wRecent'); r.innerHTML = '';
   for (const d of state.settings.recent || []) { const i = window.api.describeDir ? window.api.describeDir(d) : { name: d.split(/[\\/]/).pop(), where: d }; r.append(h('div', { onclick: () => openProject(d), title: i.where }, i.name, h('span', { class: 'muted small' }, '  ' + i.where))); }
 }
 async function chooseAndOpen(mode) { const d = await window.api.chooseProject(mode); if (d) openProject(d); }
+
+// ---------- Demo-Projekt ----------
+const isDemoOpen = () => !!(window.api.isDemo && window.api.isDemo() && state.dir);
+async function openDemo({ tour = true } = {}) {
+  if (!window.api.demoDir) return;
+  await openProject(window.api.demoDir);
+  if (tour && isDemoOpen()) setTimeout(() => startTour(), 400);
+}
+function updateDemoBar() {
+  let bar = $('#demobar');
+  if (!isDemoOpen()) { if (bar) bar.classList.add('hidden'); return; }
+  if (!bar) {
+    bar = h('div', { id: 'demobar' },
+      h('span', { class: 'tag' }, 'Demo'),
+      h('span', { class: 'muted' }, 'Änderungen bleiben nur in diesem Browser'),
+      h('button', { class: 'plain', onclick: () => startTour() }, 'Rundgang'),
+      h('button', { class: 'plain', onclick: resetDemoProject }, 'Zurücksetzen'),
+      h('button', { onclick: () => { flushAll(); endSession(); state.dir = null; chooseAndOpen('new'); } }, 'Eigenes Projekt'));
+    document.body.append(bar);
+  }
+  bar.classList.remove('hidden');
+}
+async function resetDemoProject() {
+  if (!confirm('Alle Änderungen am Demo-Projekt verwerfen und den Ausgangszustand wiederherstellen?')) return;
+  flushAll(); endSession(); closeGeo(); closeBoard();
+  const dir = state.dir; state.dir = null;
+  await window.api.resetDemo(dir);
+  if (state.settings.lastChapter) delete state.settings.lastChapter[dir];
+  await openProject(dir);
+  toast('Demo zurückgesetzt');
+}
 
 // Erstes Konzeptart-Bild des Kapitels (sonst des übergeordneten Kapitels) als Hintergrund
 let artReq = 0;
@@ -203,6 +236,8 @@ async function init() {
   });
 
   $('#wNew').onclick = () => chooseAndOpen('new'); $('#wOpen').onclick = () => chooseAndOpen('open');
+  if ($('#wDemo')) $('#wDemo').onclick = () => openDemo();
+  setTourApi({ showTab, ensureSidebar: () => { if (!state.settings.sidebar) toggleSidebar(); }, newProject: () => { flushAll(); endSession(); state.dir = null; chooseAndOpen('new'); } });
   $('#bSidebar').onclick = toggleSidebar;
   $('#bToc').onclick = () => { if (!state.settings.sidebar) toggleSidebar(); import('./sidebar.js').then(m => m.showTab('toc')); };
   $('#bArc').onclick = () => openBoard();
@@ -243,7 +278,12 @@ async function init() {
   setDiagSource(getDiag);
   $('#bStats').onclick = openStats;
 
-  if (state.settings.lastProject) await openProject(state.settings.lastProject); else showWelcome();
+  // Aufruf von der Startseite: app.html?demo öffnet das Beispielprojekt mit Rundgang
+  const params = new URLSearchParams(location.search);
+  if (params.has('demo')) {
+    history.replaceState(null, '', location.pathname);
+    await openDemo({ tour: params.get('tour') !== '0' });
+  } else if (state.settings.lastProject) await openProject(state.settings.lastProject); else showWelcome();
 }
 function toggleSidebar() { state.settings.sidebar = !state.settings.sidebar; saveSettings(); applySettings(); if (state.settings.sidebar) renderSidebar(); }
 
