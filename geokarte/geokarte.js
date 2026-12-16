@@ -237,7 +237,7 @@ function renderLayers(){
   }
   for (const p of m.places){
     const isSel = selected && selected.type==="place" && selected.id===p.id;
-    const mk = L.marker([p.lat,p.lng], {icon:pinIcon(p,isSel), draggable: tool==="select", keyboard:false, riseOnHover:true}).addTo(layers.places);
+    const mk = L.marker([p.lat,p.lng], {icon:pinIcon(p,isSel), draggable: tool==="select" || tool==="place", keyboard:false, riseOnHover:true}).addTo(layers.places);
     mk.bindTooltip(p.name, {permanent:true, direction:"right", offset:[8,-10], className:"lbl"});
     mk.on("click", e=>{ L.DomEvent.stop(e); onPlaceClick(p); });
     mk.on("dragend", e=>{ const ll = e.target.getLatLng(); p.lat=ll.lat; p.lng=ll.lng; save(); renderAll(); });
@@ -404,7 +404,7 @@ function select(type, id){ selected = {type, id}; renderAll(); }
 /* ---------- Werkzeuge ---------- */
 const HINTS = {
   select: "Orte und Wegpunkte ziehen, anklicken zum Bearbeiten. Esc hebt die Auswahl auf.",
-  place:  "Auf die Karte klicken, um einen Ort zu setzen.",
+  place:  "Auf die Karte klicken, um einen Ort zu setzen. Gesetzte Orte lassen sich ziehen.",
   link:   "Zwei Orte nacheinander anklicken, um sie zu verknüpfen.",
   route:  "Punkte setzen; Klick auf einen Ort rastet dort ein. Doppelklick oder Enter beendet den Weg, Rücktaste nimmt den letzten Punkt zurück.",
   measure:"Pins setzen – die Länge und eine Reisezeit-Schätzung erscheinen oben rechts.",
