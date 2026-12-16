@@ -8,11 +8,15 @@ import { CanvasView } from './canvas.js';
 import { routeFiles, fileDrop } from './dnd.js';
 import { entityView } from './popup.js';
 import { openGeo, closeGeo } from './web/geo-host.js';
+import { drawArc, arcModeSeg, arcEscape, arcHighlight, setArcApi } from './arc.js';
 
 let api = {};
-export function setBoardApi(a) { api = a; }
-// cur.kind: 'story' | 'timeline' | 'bible' | 'atlas' | 'map' (freies Board, cur.id)
-let cv = null, cur = { kind: 'story' }, highlightId = null, detailId = null, geoMounted = false, bibleQ = '';
+export function setBoardApi(a) {
+  api = a;
+  setArcApi({ openChapter: (id) => { closeBoard(); api.openChapter(id); }, openEntity: (id) => openDetail(id) });
+}
+// cur.kind: 'arc' (Story Arc) | 'story' (Orte-Board) | 'timeline' | 'bible' | 'atlas' | 'map' (freies Board, cur.id)
+let cv = null, cur = { kind: 'arc' }, highlightId = null, detailId = null, geoMounted = false, bibleQ = '';
 export function boardOpen() { return !$('#board').classList.contains('hidden'); }
 const isCanvasKind = () => cur.kind === 'story' || cur.kind === 'map';
 
@@ -102,7 +106,7 @@ export function openBoard({ highlight = null, map = null, kind = null } = {}) {
   if (map) cur = { kind: 'map', id: map };
   else if (kind) cur = { kind };
   // „Im Story Arc zeigen“: auf einem offenen freien Board dort ablegen, sonst in den Story Arc
-  if (highlight && !(wasOpen && cur.kind === 'map')) cur = { kind: 'story' };
+  if (highlight && !(wasOpen && cur.kind === 'map')) { cur = { kind: 'arc' }; if (entity(highlight) && entity(highlight).type === 'character') arcHighlight(highlight); }
   $('#board').classList.remove('hidden');
   build();
   if (highlight) {
@@ -137,9 +141,10 @@ export function renderBoard() {
   if (isCanvasKind() && cv) { drawTray(); cv.render(); }
   else if (cur.kind === 'timeline') drawTimeline();
   else if (cur.kind === 'bible') drawBible();
+  else if (cur.kind === 'arc') drawArc($('#board .bpage.arc'));
 }
 // Esc: zuerst den Detailbereich schließen; true = erledigt
-export function boardEscape() { if (detailId) { closeDetail(); return true; } return false; }
+export function boardEscape() { if (detailId) { closeDetail(); return true; } if (cur.kind === 'arc' && arcEscape()) return true; return false; }
 export function boardShowEntity(id) { openDetail(id); }
 
 function build() {
@@ -161,6 +166,7 @@ function build() {
     drawSide(); drawHead();
     if (cur.kind === 'timeline') drawTimeline();
     else if (cur.kind === 'bible') drawBible();
+    else if (cur.kind === 'arc') drawArc(host);
     else if (cur.kind === 'atlas') { openGeo(host); geoMounted = true; }
     return;
   }
@@ -197,7 +203,7 @@ function drawSide() {
   const side = $('#board .bside'); if (!side) return; side.innerHTML = '';
   const item = (kind, ic, label, extra = {}) => h('div', { class: 'bs-item' + (cur.kind === kind && (!extra.id || cur.id === extra.id) ? ' on' : ''), onclick: () => go(kind, extra.id), oncontextmenu: extra.ctx }, h('span', { html: icon(ic) }), h('span', { class: 'n' }, label));
   side.append(h('div', { class: 'lbl', style: { marginTop: '2px' } }, t('concept')),
-    item('story', 'arc', t('arc')), item('timeline', 'timeline', t('timeline')), item('bible', 'people', t('bibleView')), item('atlas', 'map', t('atlas')));
+    item('arc', 'arc', t('arc')), item('timeline', 'timeline', t('timeline')), item('bible', 'people', t('bibleView')), item('atlas', 'map', t('atlas')), item('story', 'board', t('placeBoard')));
   side.append(h('div', { class: 'lbl' }, t('boards')));
   for (const m of state.maps) side.append(item('map', 'board', m.name, { id: m.id, ctx: (e) => { e.preventDefault(); mapMenu(e, m); } }));
   side.append(h('button', { class: 'plain', style: { marginTop: '4px' }, onclick: newMap }, '+ ' + t('newMap')),
@@ -223,8 +229,9 @@ function drawHead() {
     return;
   }
   if (cur.kind === 'atlas') { head.append(h('h2', {}, t('atlas')), h('span', { style: { flex: 1 } }), closeBtn()); return; }
+  if (cur.kind === 'arc') { head.append(h('h2', {}, t('arc')), arcModeSeg(() => { drawHead(); drawArc($('#board .bpage.arc')); }), h('span', { class: 'legend' }, t('arcHeadHint')), h('span', { style: { flex: 1 } }), closeBtn()); return; }
   const isStory = cur.kind === 'story'; const m = curMap();
-  head.append(h('h2', {}, isStory ? t('arc') : m.name));
+  head.append(h('h2', {}, isStory ? t('placeBoard') : m.name));
   if (isStory) head.append(h('div', { class: 'seg' },
     h('button', { class: mode() === 'narrative' ? 'on' : '', onclick: () => { state.project.boardMode = 'narrative'; saveMeta(false); build(); } }, t('narrative')),
     h('button', { class: mode() === 'chrono' ? 'on' : '', onclick: () => { state.project.boardMode = 'chrono'; saveMeta(false); build(); } }, t('chronological'))));
@@ -397,7 +404,7 @@ function labelOf(it) {
 function snapshot() {
   const items = cv.all().map(it => ({ id: it.id, type: it.type, x: Math.round(it.x), y: Math.round(it.y), w: it.w, h: it.h, text: it.text, color: it.color, fs: it.fs, file: it.file,
     ref: it.type === 'marker' ? it.entityId : it.ref, refType: it.type === 'chapter' ? 'chapter' : (it.type === 'entity' || it.type === 'marker') ? 'entity' : undefined, label: labelOf(it) }));
-  return { format: 'federlicht-karte', version: 1, name: cur.kind === 'story' ? `${t('arc')} (${mode() === 'chrono' ? t('chronological') : t('narrative')})` : curMap().name, exported: new Date().toISOString(), items, edges: cv.edges().map(e => ({ ...e })) };
+  return { format: 'federlicht-karte', version: 1, name: cur.kind === 'story' ? `${t('placeBoard')} (${mode() === 'chrono' ? t('chronological') : t('narrative')})` : curMap().name, exported: new Date().toISOString(), items, edges: cv.edges().map(e => ({ ...e })) };
 }
 async function exportJson() {
   const s = snapshot(); const p = await window.api.saveExport({ kind: 'json', name: safeName(s.name) + '.json', content: JSON.stringify(s, null, 2) });

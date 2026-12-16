@@ -2,6 +2,7 @@
 import { t } from './i18n.js';
 import { state, emit, saveText, mdToHtml, editorToMd, entity, entityRegex, paraKey, setPassageStatus, saveMeta, newEntity, addComment, commentTags, chapter } from './store.js';
 import { $, h, showCtx, prependCtx, pickEntity, toast, prompt } from './ui.js';
+import { threadFromText } from './arc.js';
 import { openViewer, openLinkInfo, kindLabel } from './sources.js';
 
 const ed = () => $('#editor');
@@ -363,6 +364,8 @@ export function initEditor() {
       items.push({ label: t('ctxSpeech') + '  (Strg+R)', run: () => markSpeech() });
       items.push({ label: t('ctxComment') + '  (Strg+K)', run: () => commentSelection() });
       items.push({ label: t('ctxLinkSource') + '  (Strg+L)', run: () => linkSelection() });
+      items.push({ label: t('ctxThreadFrom'), run: () => threadFromText('from', state.currentId, selText) });
+      items.push({ label: t('ctxThreadTo'), run: () => threadFromText('to', state.currentId, selText) });
       items.push({ header: t('ctxNewAs') + ' „' + selText.slice(0, 24) + '“' });
       for (const ty of ['character', 'location', 'item']) items.push({ label: '+ ' + t(ty === 'location' ? 'place' : ty), run: () => { const en = newEntity(ty, selText); refreshHighlights(); emit('meta'); api.openEntity(en.id); } });
       items.push({ label: t('ctxAlias'), run: async () => {
