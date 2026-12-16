@@ -18,11 +18,29 @@ Gesammelte Wünsche, die umgesetzt werden, wenn Zeit (und Claude-Kontingent) üb
 - **Kaffeetasse:** kleine, stilisierte Tasse oben links in der oberen Leiste, passend zu den übrigen Strich-Icons.
 - **Pause:** Ein Klick pausiert den Sitzungs-Timer (Schreibsitzungen in `sitzungen.json`). Die Pause zählt nicht als Schreibzeit und beendet die Sitzung nicht.
 - **Pausen-Timer:** Während der Pause zeigt ein Timer, seit wann und wie lange die Pause schon läuft. Noch ein Klick (oder „Weiterschreiben“) beendet die Pause.
-- **Dankeschön-Kaffee:** Im Pausenfenster stehen drei PayPal.me-Links als kleine Spende an den Entwickler:
-  1. **Straßenkaffee wie in Äthiopien** – Ein Becher Straßenkaffee kostet in Addis Abeba etwa 25 Birr (Stand März 2025), bei 183 Birr pro Euro (16.12.2026) also rund 0,14 €. Vorschlag: auf **0,20 €** aufrunden, weil PayPal kleinere Beträge kaum sinnvoll verarbeitet.
-  2. **Deutscher Filterkaffee** – **2,50 €**
-  3. **Venti Fancy-Ass Latte** – **8,50 €**, benannt nach dem beliebtesten Starbucks-Getränk (Vorschlag: Venti Caramel Macchiato).
-- Linkformat: `https://www.paypal.me/<NAME>/<BETRAG>EUR`.
-- **Noch offen:** der PayPal.me-Name des Entwicklers.
+- **Dankeschön-Kaffee:** Im Pausenfenster drei Trinkgeld-Stufen, jede mit kleinem Strich-Piktogramm, wahlweise über PayPal oder Wero:
+  1. **Straßenkaffee wie in Äthiopien** – **1,00 €**
+  2. **Deutscher Filterkaffee** – **2,90 €**
+  3. **Großer Karamell-Macchiato mit Pistazie on top** – **8,99 €** (bewusst ohne Markennamen)
+- **Wording:** „Trinkgeld“ bzw. „Kaffee ausgeben“, nicht „Spende“ (steuerlich keine Spende).
+- **Pflichten vor dem Freischalten:** Link auf das SAIL-Impressum und eine kurze Datenschutzseite in Federlicht.
+- **Wartet auf:** die beiden Aufgaben „PayPal einrichten“ und „Wero einrichten“ (unten).
+
+### Aufgabe für Bo: PayPal einrichten (angelegt 16.12.2026)
+
+- PayPal-**Geschäftskonto** (oder Privatkonto umstellen); PayPal.me-Link als **geschäftlich** anlegen, nicht „Freunde und Familie“.
+- Gebühren prüfen: Standard 2,49 % + 0,35 € je Zahlung (vom 1-€-Kaffee kommen etwa 0,63 € an). Kleinbetragstarif 4,99 % + 0,09 € muss beantragt werden und gilt dann für **alle** geschäftlichen Zahlungen auf dem Konto – Wirkung auf SAIL-Rechnungen bedenken.
+- Danach Claude den PayPal.me-Namen geben. Linkformat: `https://www.paypal.me/<NAME>/<BETRAG>EUR`.
+
+### Aufgabe für Bo: Wero einrichten (angelegt 16.12.2026)
+
+- Privates Wero ist nur für Zahlungen unter Privatleuten gedacht; für Trinkgeld **Wero-PRO** nutzen (je nach Bank etwa 0,55–0,77 % vom Umsatz).
+- In der Banking-App prüfen, ob die eigene Bank Wero-PRO schon anbietet.
+- Wero hat keinen festen Web-Link wie PayPal.me: den eigenen Wero-PRO-**QR-Code als Bild** exportieren und Claude geben; Federlicht zeigt ihn im Pausenfenster.
+
+### Begleitend (Steuer, Arbeitgeber)
+
+- Trinkgelder als Betriebseinnahmen verbuchen, getrennt von den SAIL-Fortbildungen (eigene Spalte „Federlicht“); mit Steuerberatung/Finanzamt klären, ob für Federlicht ein Gewerbe nötig ist.
+- Nebentätigkeitsanzeige beim Arbeitgeber (§ 3 Abs. 3 TVöD) um „Software Federlicht, freiwillige Zahlungen“ ergänzen.
 
 Quellen: [Addis Fortune, 16.03.2025: Straßenkaffee 25 Birr](https://addisfortune.news/brews-feel-heat-of-spiraling-prices) · [Wechselkurs EUR/ETB](https://www.exchange-rates.org/converter/eur-etb)
