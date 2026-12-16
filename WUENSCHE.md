@@ -4,6 +4,13 @@ Gesammelte Wünsche, die umgesetzt werden, wenn Zeit (und Claude-Kontingent) üb
 
 ## Offen
 
+### Kartenkatalog mit Overlays (gewünscht 16.12.2026)
+
+- **Katalog-Popup** im Kartenmodul mit einer großen Auswahl an Detailkarten und Overlays, zum Beispiel Gelände-Schummerung, Höhenlinien, Wander- und Radwege, Bahnstrecken, Satellitenbild und historische Karten (frei nutzbare Quellen).
+- **Eigene Karten hinzufügen:** per Upload (Bilddatei, wird auf die Karte gelegt und ausgerichtet) oder per Link (Kachel-Adresse bzw. WMS-Dienst).
+- **Nur Ausgewähltes im Menü:** Was im Katalog angehakt ist, erscheint im Kartenmenü als Ein/Aus-Schalter. Alles andere bleibt aus dem Weg.
+- Die Auswahl wird pro Projekt in `geokarten.json` gespeichert.
+
 ### Synonyme im Editor (gewünscht 16.12.2026)
 
 - Alt+Klick auf ein Wort (und Eintrag im Rechtsklick-Menü) öffnet ein kleines Fenster mit Synonymen, nach Bedeutungen gruppiert.
