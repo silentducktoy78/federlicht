@@ -6,7 +6,7 @@ import { stop as stopReading, toggleRead, readerActive } from './reader.js';
 import { initEditor, ensureCaret, diag, getDiag, setTextHook, loadChapter, refreshHighlights, setEditorApi, jumpToPara, jumpToComment, editorFocus, updateSpeechHighlights, jumpToQuote } from './editor.js';
 import { renderSidebar, setSidebarApi, showBibleEntity, focusComment, currentTab } from './sidebar.js';
 import { openEntity, setPopupApi } from './popup.js';
-import { openBoard, closeBoard, renderBoard, setBoardApi, boardOpen } from './board.js';
+import { openBoard, closeBoard, renderBoard, setBoardApi, boardOpen, boardEscape, boardShowEntity } from './board.js';
 import { setSourcesApi, invalidateSources, coverUrl } from './sources.js';
 import { openGeo, closeGeo, setGeoApi, geoOpen } from './web/geo-host.js';
 import { startSessions, endSession, countText, countEdit, syncWordCount, closeDialog, openStats, setDiagSource } from './session.js';
@@ -33,7 +33,7 @@ function applySettings() {
   $('#sidebar').classList.toggle('hidden', !s.sidebar);
   updateSpeechHighlights();
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
-  const tb = { bToc: ['toc', 'chapters'], bDictate: ['mic', 'dictate'], bRead: ['speaker', 'ttsRead'], bStats: ['trophy', 'stats'], bArc: ['arc', 'arc'], bGeo: ['map', 'geoTitle'], bExport: ['export', 'exportT'], bOptions: ['options', 'options'], bSidebar: ['sidebar', 'sidebar'] };
+  const tb = { bToc: ['toc', 'chapters'], bDictate: ['mic', 'dictate'], bRead: ['speaker', 'ttsRead'], bStats: ['trophy', 'stats'], bArc: ['arc', 'conceptHint'], bGeo: ['map', 'geoTitle'], bExport: ['export', 'exportT'], bOptions: ['options', 'options'], bSidebar: ['sidebar', 'sidebar'] };
   for (const [id, [ic, tt]] of Object.entries(tb)) { const b = $('#' + id); b.innerHTML = icon(ic); b.title = t(tt); }
 }
 
@@ -179,7 +179,7 @@ function onExternal({ files, data }) {
 async function init() {
   await loadSettings(); applySettings();
   const shared = {
-    openEntity: (id) => openEntity(id),
+    openEntity: (id) => boardOpen() ? boardShowEntity(id) : openEntity(id),
     openChapter: (id) => { if (boardOpen()) closeBoard(); openChapter(id); },
     openBoard: (o) => openBoard(o || {}),
     gotoPara, gotoComment,
@@ -206,7 +206,7 @@ async function init() {
   $('#bSidebar').onclick = toggleSidebar;
   $('#bToc').onclick = () => { if (!state.settings.sidebar) toggleSidebar(); import('./sidebar.js').then(m => m.showTab('toc')); };
   $('#bArc').onclick = () => openBoard();
-  $('#bGeo').onclick = () => openGeo();
+  $('#bGeo').onclick = () => openBoard({ kind: 'atlas' });
   // Browser: beim Verlassen/Verstecken sofort speichern
   document.addEventListener('visibilitychange', () => { if (document.hidden && state.dir) flushAll(); });
   window.addEventListener('pagehide', () => { if (state.dir) { flushAll(); endSession(); } });
@@ -226,7 +226,7 @@ async function init() {
     else if (e.key === 'F3') { e.preventDefault(); boardOpen() ? closeBoard() : openBoard(); }
     else if (mod && e.altKey && e.key.toLowerCase() === 'f') { e.preventDefault(); state.settings.focus = !state.settings.focus; saveSettings(); applySettings(); }
     else if (mod && e.key === ',') { e.preventDefault(); openOptions(); }
-    else if (e.key === 'Escape') { if (modalOpen()) closeModal(); else if (readerActive()) stopReading(); else if (boardOpen()) closeBoard(); else if (geoOpen()) closeGeo(); hideCtx(); }
+    else if (e.key === 'Escape') { if (modalOpen()) closeModal(); else if (readerActive()) stopReading(); else if (boardOpen()) { if (!boardEscape()) closeBoard(); } else if (geoOpen()) closeGeo(); hideCtx(); }
   });
   window.api.onExternalChange(onExternal);
   if (window.api.onSourcesChange) window.api.onSourcesChange(() => { invalidateSources(); emit('sources'); });

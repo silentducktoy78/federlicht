@@ -182,7 +182,7 @@ function renderComments(b) {
   // Durchgehen
   b.append(h('div', { class: 'row', style: { margin: '10px 0' } },
     h('button', { html: icon('prev'), title: 'vorheriger', onclick: () => step(-1) }),
-    h('span', { class: 'muted small', style: { flex: 1, textAlign: 'center' } }, list.length ? `${cf.cursor >= 0 ? cf.cursor + 1 : '–'} / ${list.length}` : t('noComments')),
+    h('span', { class: 'muted small', style: { flex: 1, textAlign: 'center' } }, list.length ? (cf.cursor >= 0 ? `${cf.cursor + 1} / ${list.length}` : (list.length === 1 ? t('noteOne') : t('notesCount').replace('{n}', list.length))) : t('noComments')),
     h('button', { html: icon('next'), title: 'nächster', onclick: () => step(1) })));
   function step(d) { if (!list.length) return; cf.cursor = (cf.cursor + d + list.length) % list.length; const c = list[cf.cursor]; api.gotoComment(c); renderSidebar(); }
 

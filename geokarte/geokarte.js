@@ -750,10 +750,14 @@ document.addEventListener("keydown", e=>{
 
 /* ---------- Start ---------- */
 (async ()=>{
+  try{ if (bridge && bridge.theme && bridge.theme()==="dark") document.body.classList.add("dark"); }catch(e){}
   data = await loadData();
   // Projekt-Orte aus den Startdaten ableiten, falls keine Brücke vorhanden
   if (bridge && bridge.loadProject){ try{ const pj = await bridge.loadProject(); projectLocations = (pj.entities||[]).filter(x=>x.type==="location").map(x=>({id:x.id,name:x.name,color:x.color})); }catch(e){} }
 
   buildMap();
   setTool("select");
+  // Ladehinweis erst ausblenden, wenn die ersten Kacheln da sind (höchstens 4 s warten)
+  const hideLoading = ()=>{ const l = document.getElementById("loading"); if (l) l.hidden = true; };
+  if (baseLayer && baseLayer.once){ baseLayer.once("load", hideLoading); setTimeout(hideLoading, 4000); } else hideLoading();
 })();

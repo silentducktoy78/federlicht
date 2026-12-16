@@ -1,15 +1,20 @@
-// Board: Story Arc (Erzählreihenfolge / Chronologie) und freie Karten – auf einer unendlichen Zeichenfläche
+// Konzeptionsbereich: Story Arc, Zeitleiste, Bibel, Karten (Kartenmodul) und freie Boards –
+// mit Leiste links und Detailbereich rechts
 import { t } from './i18n.js';
-import { state, emit, saveMeta, saveMaps, chapter, entity, entitiesOf, chapterNumber, chapterLabel, newChapter, newEntity, moveChapterTo, normalizeChrono, uid, safeName } from './store.js';
+import { state, emit, saveMeta, saveMaps, chapter, entity, entitiesOf, chapterNumber, chapterLabel, newChapter, newEntity, moveChapterTo, normalizeChrono, uid, safeName, passagesFor, usedInChapters } from './store.js';
 import { $, h, icon, showCtx, prompt, confirmBox, toast, pickEntity } from './ui.js';
 import { coverUrl, fileUrl, invalidateSources, openLightbox } from './sources.js';
 import { CanvasView } from './canvas.js';
-import { routeFiles } from './dnd.js';
+import { routeFiles, fileDrop } from './dnd.js';
+import { entityView } from './popup.js';
+import { openGeo, closeGeo } from './web/geo-host.js';
 
 let api = {};
 export function setBoardApi(a) { api = a; }
-let cv = null, cur = { kind: 'story' }, highlightId = null;
+// cur.kind: 'story' | 'timeline' | 'bible' | 'atlas' | 'map' (freies Board, cur.id)
+let cv = null, cur = { kind: 'story' }, highlightId = null, detailId = null, geoMounted = false, bibleQ = '';
 export function boardOpen() { return !$('#board').classList.contains('hidden'); }
+const isCanvasKind = () => cur.kind === 'story' || cur.kind === 'map';
 
 const COLW = 240, CARDW = 208, CARDH = 168, LANEH = 236, PAD = 16;
 const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map(s => s[0]).join('').toUpperCase();
@@ -44,7 +49,7 @@ function storyLayout() {
     items.push({ id: 'mk:' + m.id, type: 'marker', ref: m.id, entityId: e.id, x: ci * COLW + PAD + off.x, y: li * LANEH + PAD + (hasCard ? CARDH + 10 : 0) + off.y, w, h: 24, draggable: true, connectable: true, flash: highlightId === e.id });
     off.x += w + 6; cellX[key] = off;
   }
-  const lanes = locs.map((l, i) => ({ id: l ? l.id : 'none', y: i * LANEH, h: LANEH, label: l ? l.name : t('unassigned'), color: l ? l.color : null, onClick: () => l && api.openEntity(l.id), onCtx: (e) => l && laneMenu(e, l) }));
+  const lanes = locs.map((l, i) => ({ id: l ? l.id : 'none', y: i * LANEH, h: LANEH, label: l ? l.name : t('unassigned'), color: l ? l.color : null, onClick: () => l && openDetail(l.id), onCtx: (e) => l && laneMenu(e, l) }));
   const columnsL = cols.map((c, i) => { const n = chapterNumber(c.id) || '–'; return { x: i * COLW, w: COLW, title: c.title, label: mode() === 'chrono' ? `${c.chronoLabel || '#' + c.chrono} · ${n}` : `${n}${c.chronoLabel ? ' · ' + c.chronoLabel : ''}` }; });
   return { items, lanes, columns: columnsL, colW: COLW };
 }
@@ -60,7 +65,7 @@ function token(e, { ring = false, chapterId = null, key = null } = {}) {
   return h('span', { class: 'tok' + (ring ? ' ring' : '') + (highlightId === e.id ? ' flash' : ''), title: e.name + (ring ? ` (${t('appearing')})` : ''), draggable: 'true',
     style: { background: e.color, '--c': e.color },
     ondragstart: (ev) => { ev.stopPropagation(); ev.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'tok', entityId: e.id, chapterId, key })); },
-    onclick: (ev) => { ev.stopPropagation(); api.openEntity(e.id); } }, initials(e.name));
+    onclick: (ev) => { ev.stopPropagation(); openDetail(e.id); } }, initials(e.name));
 }
 function renderCard(it, el) {
   if (it.type === 'chapter') {
@@ -72,8 +77,8 @@ function renderCard(it, el) {
     for (const id of c.present) { const e = entity(id); if (e) who.append(token(e, { chapterId: c.id, key: 'present' })); }
     for (const id of c.appearing) { const e = entity(id); if (e) who.append(token(e, { ring: true, chapterId: c.id, key: 'appearing' })); }
     const open = c.todos.filter(x => !x.done).length;
-    el.append(cover, h('div', { class: 't' }, `${chapterNumber(c.id) ? chapterNumber(c.id) + ' ' : ''}${c.title || ''}`),
-      c.summary ? h('div', { class: 's' }, c.summary) : null, open ? h('div', { class: 's' }, `☐ ${open}`) : null, who.childNodes.length ? who : null);
+    el.append(...[cover, h('div', { class: 't' }, `${chapterNumber(c.id) ? chapterNumber(c.id) + ' ' : ''}${c.title || ''}`),
+      c.summary ? h('div', { class: 's' }, c.summary) : null, open ? h('div', { class: 's' }, `☐ ${open}`) : null, who.childNodes.length ? who : null].filter(Boolean));
   } else if (it.type === 'marker') {
     const e = entity(it.entityId); if (!e) return; el.style.setProperty('--c', e.color);
     el.append(h('span', { class: 'tok', style: { background: e.color, width: '16px', height: '16px', fontSize: '9px' } }, initials(e.name)), h('span', { class: 'mn' }, e.name));
@@ -82,7 +87,7 @@ function renderCard(it, el) {
     if (!e) { el.append(h('div', { class: 'muted small' }, it.label || '?')); return; }
     el.style.setProperty('--c', e.color);
     const cover = h('img', { class: 'cover hidden' }); coverUrl(e).then(u => { if (u) { cover.src = u; cover.classList.remove('hidden'); } });
-    el.append(cover, h('div', { class: 'et' }, t(e.type === 'location' ? 'place' : e.type)), h('div', { class: 't' }, e.name), e.description ? h('div', { class: 's' }, e.description) : null);
+    el.append(...[cover, h('div', { class: 'et' }, t(e.type === 'location' ? 'place' : e.type)), h('div', { class: 't' }, e.name), e.description ? h('div', { class: 's' }, e.description) : null].filter(Boolean));
   } else if (it.type === 'image') {
     const img = h('img', { draggable: 'false' }); el.append(img);
     const name = (it.file || '').split('/').pop();
@@ -91,22 +96,73 @@ function renderCard(it, el) {
 }
 
 // ---------- Aufbau ----------
-export function openBoard({ highlight = null, map = null } = {}) {
+export function openBoard({ highlight = null, map = null, kind = null } = {}) {
+  const wasOpen = boardOpen();
   highlightId = highlight;
   if (map) cur = { kind: 'map', id: map };
+  else if (kind) cur = { kind };
+  // „Im Story Arc zeigen“: auf einem offenen freien Board dort ablegen, sonst in den Story Arc
+  if (highlight && !(wasOpen && cur.kind === 'map')) cur = { kind: 'story' };
   $('#board').classList.remove('hidden');
   build();
-  if (highlight) setTimeout(() => { highlightId = null; if (cv) cv.render(); }, 3500);
+  if (highlight) {
+    const e = entity(highlight);
+    if (cur.kind === 'map' && e) {
+      const m = curMap();
+      const have = m.items.find(i => i.type === 'entity' && i.ref === e.id);
+      if (!have) {
+        const r = cv.host.getBoundingClientRect(); const p = cv.toWorld(r.left + r.width / 2, r.top + r.height / 2);
+        let x = p.x - 90, y = p.y - 60;
+        const hits = () => cv.all().some(o => o.type !== 'frame' && x < o.x + o.w + 20 && x + 180 + 20 > o.x && y < o.y + o.h + 20 && y + 120 + 20 > o.y);
+        for (let k = 0; k < 40 && hits(); k++) { x += 40; y += (k % 2 ? 30 : -10); }
+        cv.addItem({ type: 'entity', ref: e.id, label: e.name, x, y, w: 180, h: 120 });
+        toast(t('placedOnBoard').replace('{n}', e.name));
+      } else { cv.sel = new Set([have.id]); cv.render(); }
+    } else if (cur.kind === 'story' && e) {
+      const inArc = state.project.chapters.some(c => c.present.includes(e.id) || c.appearing.includes(e.id) || c.locationId === e.id) || state.project.markers.some(m => m.entityId === e.id);
+      if (!inArc) toast(t('notInArc').replace('{n}', e.name));
+    }
+    setTimeout(() => { highlightId = null; if (cv) cv.render(); drawTray(); }, 3500);
+  }
 }
-export function closeBoard() { if (cv) { cv.destroy(); cv = null; } $('#board').classList.add('hidden'); }
-export function renderBoard() { if (!boardOpen() || !cv) return; drawSide(); drawTray(); cv.render(); }
+export function closeBoard() {
+  if (cv) { cv.destroy(); cv = null; }
+  if (geoMounted) { closeGeo(); geoMounted = false; }
+  if (detailId) closeDetail();
+  $('#board').classList.add('hidden');
+}
+export function renderBoard() {
+  if (!boardOpen()) return;
+  drawSide();
+  if (isCanvasKind() && cv) { drawTray(); cv.render(); }
+  else if (cur.kind === 'timeline') drawTimeline();
+  else if (cur.kind === 'bible') drawBible();
+}
+// Esc: zuerst den Detailbereich schließen; true = erledigt
+export function boardEscape() { if (detailId) { closeDetail(); return true; } return false; }
+export function boardShowEntity(id) { openDetail(id); }
 
 function build() {
   if (cv) { cv.destroy(); cv = null; }
+  if (geoMounted && cur.kind !== 'atlas') { closeGeo(); geoMounted = false; }
   if (cur.kind === 'map' && !curMap()) cur = { kind: 'story' };
-  const B = $('#board'); B.innerHTML = '';
-  const side = h('aside', { class: 'bside' }); const head = h('div', { class: 'bhead' }); const tray = h('div', { class: 'tray' }); const host = h('div', { class: 'bcanvas' });
-  B.append(h('div', { class: 'bwrap' }, side, h('div', { class: 'bmain' }, head, tray, host)));
+  const B = $('#board');
+  if (cur.kind === 'atlas' && geoMounted && B.querySelector('.bwrap')) { drawSide(); drawHead(); return; }
+  B.innerHTML = '';
+  const side = h('aside', { class: 'bside' }); const head = h('div', { class: 'bhead' }); const tray = h('div', { class: 'tray' });
+  const host = h('div', { class: isCanvasKind() ? 'bcanvas' : 'bpage ' + cur.kind });
+  const detail = h('aside', { class: 'bdetail hidden' });
+  B.append(h('div', { class: 'bwrap' }, side, h('div', { class: 'bmain' }, head, tray, host), detail));
+  B.dataset.kind = cur.kind;
+  if (detailId) drawDetail();
+  if (!isCanvasKind()) {
+    tray.classList.add('hidden');
+    drawSide(); drawHead();
+    if (cur.kind === 'timeline') drawTimeline();
+    else if (cur.kind === 'bible') drawBible();
+    else if (cur.kind === 'atlas') { openGeo(host); geoMounted = true; }
+    return;
+  }
   const isStory = cur.kind === 'story';
   const doc = isStory ? storyDoc()[mode()] : curMap();
   cv = new CanvasView(host, {
@@ -118,10 +174,11 @@ function build() {
     onChange: () => { isStory ? saveMeta(null, 'board') : saveMaps(null); },
     onView: () => { isStory ? saveMeta(false) : saveMaps(false); },
     onTool: () => drawHead(),
+    onSelect: (it) => { if (!detailId) return; const id = it.type === 'entity' ? it.ref : it.type === 'marker' ? it.entityId : null; if (id && id !== detailId) openDetail(id); },
     onOpen: (it) => {
       if (it.type === 'chapter') { closeBoard(); api.openChapter(it.ref); }
-      else if (it.type === 'entity') api.openEntity(it.ref);
-      else if (it.type === 'marker') api.openEntity(it.entityId);
+      else if (it.type === 'entity') openDetail(it.ref);
+      else if (it.type === 'marker') openDetail(it.entityId);
       else if (it.type === 'image') openLightbox([{ rel: it.file, name: (it.file || '').split('/').pop(), mtime: 0 }], 0, it.file.replace(/\/[^/]+$/, ''));
     },
     onDropVirtual: (it, p, tgt) => isStory ? dropVirtual(it, p, tgt) : null,
@@ -134,25 +191,44 @@ function build() {
   if (!doc.view) setTimeout(() => cv && cv.fit(), 30);
 }
 
+function go(kind, id) { cur = id ? { kind, id } : { kind }; build(); }
 function drawSide() {
   const side = $('#board .bside'); if (!side) return; side.innerHTML = '';
-  side.append(h('div', { class: 'bs-item' + (cur.kind === 'story' ? ' on' : ''), onclick: () => { cur = { kind: 'story' }; build(); } }, h('span', { html: icon('arc') }), t('arc')));
-  side.append(h('div', { class: 'lbl' }, t('maps')));
-  for (const m of state.maps) side.append(h('div', { class: 'bs-item' + (cur.kind === 'map' && cur.id === m.id ? ' on' : ''), onclick: () => { cur = { kind: 'map', id: m.id }; build(); },
-    oncontextmenu: (e) => { e.preventDefault(); mapMenu(e, m); } }, h('span', { html: icon('map') }), m.name));
+  const item = (kind, ic, label, extra = {}) => h('div', { class: 'bs-item' + (cur.kind === kind && (!extra.id || cur.id === extra.id) ? ' on' : ''), onclick: () => go(kind, extra.id), oncontextmenu: extra.ctx }, h('span', { html: icon(ic) }), h('span', { class: 'n' }, label));
+  side.append(h('div', { class: 'lbl', style: { marginTop: '2px' } }, t('concept')),
+    item('story', 'arc', t('arc')), item('timeline', 'timeline', t('timeline')), item('bible', 'people', t('bibleView')), item('atlas', 'map', t('atlas')));
+  side.append(h('div', { class: 'lbl' }, t('boards')));
+  for (const m of state.maps) side.append(item('map', 'board', m.name, { id: m.id, ctx: (e) => { e.preventDefault(); mapMenu(e, m); } }));
   side.append(h('button', { class: 'plain', style: { marginTop: '4px' }, onclick: newMap }, '+ ' + t('newMap')),
     h('button', { class: 'plain', onclick: importMap }, t('importJson')));
 }
 function toolBtn(name, ic, title) { return h('button', { class: 'plain tool' + (cv && cv.tool === name ? ' on' : ''), title, html: icon(ic), onclick: () => { cv.setTool(cv.tool === name ? 'select' : name); } }); }
+function orderSeg() {
+  return h('div', { class: 'seg' },
+    h('button', { class: mode() === 'narrative' ? 'on' : '', onclick: () => { state.project.boardMode = 'narrative'; saveMeta(false); build(); } }, t('narrative')),
+    h('button', { class: mode() === 'chrono' ? 'on' : '', onclick: () => { state.project.boardMode = 'chrono'; saveMeta(false); build(); } }, t('chronological')));
+}
+const closeBtn = () => h('button', { class: 'plain', html: icon('close'), title: t('close') + ' (Esc)', onclick: closeBoard });
 function drawHead() {
   const head = $('#board .bhead'); if (!head) return; head.innerHTML = '';
+  if (cur.kind === 'timeline') {
+    head.append(h('h2', {}, t('timeline')), orderSeg(), h('span', { class: 'legend' }, '● ' + t('tlPresent') + '   ○ ' + t('tlAppearing') + '   · ' + t('tlMention') + '   —   ' + t('tlClick')), h('span', { style: { flex: 1 } }), closeBtn());
+    return;
+  }
+  if (cur.kind === 'bible') {
+    const q = h('input', { class: 'bq', placeholder: t('bibleSearch'), value: bibleQ, oninput: (e) => { bibleQ = e.target.value; drawBible(); } });
+    const add = (type, label) => h('button', { onclick: async () => { const n = await prompt(label, '', t('namePh')); if (n) { const e = newEntity(type, n); emit('meta'); openDetail(e.id); } } }, t('newOf').replace('{n}', label));
+    head.append(h('h2', {}, t('bibleView')), q, add('character', t('character')), add('location', t('place')), add('item', t('item')), h('span', { style: { flex: 1 } }), closeBtn());
+    return;
+  }
+  if (cur.kind === 'atlas') { head.append(h('h2', {}, t('atlas')), h('span', { style: { flex: 1 } }), closeBtn()); return; }
   const isStory = cur.kind === 'story'; const m = curMap();
   head.append(h('h2', {}, isStory ? t('arc') : m.name));
   if (isStory) head.append(h('div', { class: 'seg' },
     h('button', { class: mode() === 'narrative' ? 'on' : '', onclick: () => { state.project.boardMode = 'narrative'; saveMeta(false); build(); } }, t('narrative')),
     h('button', { class: mode() === 'chrono' ? 'on' : '', onclick: () => { state.project.boardMode = 'chrono'; saveMeta(false); build(); } }, t('chronological'))));
   head.append(h('div', { class: 'tools' },
-    toolBtn('select', 'hand', t('toolSelect')), toolBtn('note', 'note', t('note') + ' (N)'), toolBtn('text', 'text', t('textItem') + ' (T)'), toolBtn('frame', 'frame', t('frame') + ' (R)'),
+    toolBtn('select', 'hand', t('toolSelect')), toolBtn('connect', 'link', t('toolConnect')), toolBtn('note', 'note', t('note') + ' (N)'), toolBtn('text', 'text', t('textItem') + ' (T)'), toolBtn('frame', 'frame', t('frame') + ' (R)'),
     h('button', { class: 'plain tool', title: t('addImage'), html: icon('image'), onclick: addImageDialog }),
     h('span', { class: 'sep' }),
     h('button', { class: 'plain tool', title: t('undo') + ' (Strg+Z)', html: icon('undo'), onclick: () => cv.undo() }),
@@ -161,13 +237,13 @@ function drawHead() {
   head.append(h('span', { style: { flex: 1 } }));
   if (isStory) head.append(h('button', { onclick: async () => { const n = await prompt(t('place'), '', t('namePh')); if (n) { newEntity('location', n); emit('meta'); } } }, t('addLocation')));
   head.append(h('button', { onclick: (e) => showCtx(e.clientX, e.clientY + 10, [{ label: t('exportJson'), run: () => exportJson() }, { label: t('exportCsv'), run: () => exportCsv() }]) }, t('exportT') + ' ▾'));
-  head.append(h('button', { class: 'plain', html: icon('close'), title: t('close') + ' (Esc)', onclick: closeBoard }));
+  head.append(closeBtn());
 }
 function drawTray() {
   const tray = $('#board .tray'); if (!tray) return; tray.innerHTML = '';
   const chip = (e, kind = 'ent') => h('span', { class: 'chip' + (highlightId === e.id ? ' flash' : ''), draggable: 'true',
     ondragstart: (ev) => ev.dataTransfer.setData('text/plain', JSON.stringify({ kind, entityId: e.id, chapterId: e.id })),
-    onclick: () => kind === 'chap' ? (closeBoard(), api.openChapter(e.id)) : api.openEntity(e.id) }, h('span', { class: 'dot', style: { background: e.color || 'var(--muted)' } }), e.name || chapterLabel(e.id));
+    onclick: () => kind === 'chap' ? (closeBoard(), api.openChapter(e.id)) : openDetail(e.id) }, h('span', { class: 'dot', style: { background: e.color || 'var(--muted)' } }), e.name || chapterLabel(e.id));
   const group = (label, list, kind) => { if (!list.length) return; tray.append(h('span', { class: 'legend' }, label + ':')); for (const e of list) tray.append(chip(e, kind)); };
   group(t('characters'), entitiesOf('character'));
   tray.append(h('span', { class: 'chip dashed', onclick: async () => { const n = await prompt(t('character'), '', t('namePh')); if (n) { newEntity('character', n); emit('meta'); } } }, t('addPerson')));
@@ -248,8 +324,8 @@ function itemMenu(it, m) {
       ...(!c.parent ? [{ label: t('addSection'), run: () => { newChapter({ parent: c.id, locationId: c.locationId }); cv.render(); emit('struct'); } }] : []),
       { label: t('rename'), run: async () => { const n = await prompt(t('rename'), c.title); if (n) { c.title = n; saveMeta(null, 'kapitel'); emit('title'); cv.render(); } } });
   }
-  if (it.type === 'marker') m.push({ label: t('open'), run: () => api.openEntity(it.entityId) }, { label: t('removeMarker'), run: () => { state.project.markers = state.project.markers.filter(x => x.id !== it.ref); saveMeta(null, 'board'); cv.render(); } });
-  if (it.type === 'entity') m.unshift({ label: t('open'), run: () => api.openEntity(it.ref) });
+  if (it.type === 'marker') m.push({ label: t('open'), run: () => openDetail(it.entityId) }, { label: t('removeMarker'), run: () => { state.project.markers = state.project.markers.filter(x => x.id !== it.ref); saveMeta(null, 'board'); cv.render(); } });
+  if (it.type === 'entity') m.unshift({ label: t('open'), run: () => openDetail(it.ref) });
   if (it.type === 'image') m.unshift({ label: t('open'), run: () => window.api.srcOpenExternal(it.file) });
 }
 function emptyMenu(p, m) {
@@ -268,7 +344,7 @@ function emptyMenu(p, m) {
 function laneMenu(ev, loc) {
   const p = state.project; const i = p.locationsOrder.indexOf(loc.id);
   const mv = (d) => { const j = i + d; if (j < 0 || j >= p.locationsOrder.length) return; [p.locationsOrder[i], p.locationsOrder[j]] = [p.locationsOrder[j], p.locationsOrder[i]]; saveMeta(null, 'board'); cv.render(); };
-  showCtx(ev.clientX, ev.clientY, [{ label: t('open'), run: () => api.openEntity(loc.id) }, { label: t('moveUp'), run: () => mv(-1) }, { label: t('moveDown'), run: () => mv(1) }]);
+  showCtx(ev.clientX, ev.clientY, [{ label: t('open'), run: () => openDetail(loc.id) }, { label: t('moveUp'), run: () => mv(-1) }, { label: t('moveDown'), run: () => mv(1) }]);
 }
 
 // ---------- Karten verwalten ----------
@@ -325,4 +401,120 @@ async function importMap() {
   const edges = (d.edges || []).filter(e => idMap[e.from] && idMap[e.to]).map(e => ({ ...e, id: uid('e'), from: idMap[e.from], to: idMap[e.to] }));
   const m = { id: uid('map'), name: d.name || t('importedMap'), items, edges, view: null };
   state.maps.push(m); saveMaps(null); cur = { kind: 'map', id: m.id }; build(); toast(t('imported'));
+}
+
+// ---------- Detailbereich rechts ----------
+function openDetail(id) { if (!entity(id)) return; detailId = id; drawDetail(); }
+function closeDetail() {
+  detailId = null; saveMeta(false);
+  const d = $('#board .bdetail'); if (d) { d.classList.add('hidden'); d.innerHTML = ''; }
+  emit('meta');
+}
+function drawDetail() {
+  const d = $('#board .bdetail'); if (!d) return;
+  const v = entityView(detailId, {
+    board: true, close: () => closeDetail(),
+    boardLabel: cur.kind === 'map' ? t('putOnBoard') : t('showOnBoard'),
+    showOnBoard: (id) => openBoard({ highlight: id })
+  });
+  if (!v) { closeDetail(); return; }
+  d.innerHTML = '';
+  d.append(h('header', {}, v.title, h('button', { class: 'plain', html: icon('close'), title: t('close') + ' (Esc)', onclick: closeDetail })),
+    h('div', { class: 'body' }, v.body), h('div', { class: 'foot' }, v.foot));
+  fileDrop(d, () => v.e);
+  d.classList.remove('hidden');
+}
+
+// ---------- Zeitleiste: Kapitel als Spalten, eine Zeile je Figur / Gegenstand ----------
+function drawTimeline() {
+  const host = $('#board .bpage.timeline'); if (!host) return;
+  const keep = host.firstElementChild ? [host.firstElementChild.scrollLeft, host.firstElementChild.scrollTop] : null;
+  host.innerHTML = '';
+  const cols = columns();
+  if (!cols.length) { host.append(h('div', { class: 'muted', style: { padding: '30px' } }, t('tlEmpty'))); return; }
+  const grid = h('div', { class: 'tl', style: { gridTemplateColumns: `190px repeat(${cols.length}, minmax(112px, 1fr))` } });
+  const changed = () => { saveMeta(null, 'kapitel'); emit('meta'); };
+  const rowHead = (label, opts = {}) => h('div', { class: 'tl-rh' + (opts.cls ? ' ' + opts.cls : ''), onclick: opts.onclick, title: opts.title || '' },
+    opts.color ? h('span', { class: 'bar', style: { background: opts.color } }) : null, h('span', { class: 'n' }, label), opts.count != null ? h('span', { class: 'c' }, opts.count) : null);
+  const cell = (c, kids, opts = {}) => h('div', { class: 'tl-c' + (c.id === state.currentId ? ' cur' : '') + (opts.cls ? ' ' + opts.cls : ''), title: opts.title || '', onclick: opts.onclick, style: opts.style }, kids);
+  // Kopf: Kapitel
+  grid.append(h('div', { class: 'tl-corner' }, t('chapter')));
+  for (const c of cols) {
+    const loc = entity(c.locationId);
+    grid.append(h('div', { class: 'tl-ch' + (c.id === state.currentId ? ' cur' : '') + (c.parent ? ' sub' : ''), title: c.summary || c.title || '', style: { '--c': loc ? loc.color : 'var(--line)' },
+      onclick: () => { closeBoard(); api.openChapter(c.id); } },
+      h('div', { class: 'num' }, chapterNumber(c.id) || '–'), h('div', { class: 't' }, c.title || t('untitled'))));
+  }
+  // Ort
+  grid.append(rowHead(t('location'), { cls: 'meta' }));
+  for (const c of cols) {
+    const loc = entity(c.locationId);
+    grid.append(cell(c, loc ? h('span', { class: 'tl-loc', style: { '--c': loc.color } }, loc.name) : h('span', { class: 'faint' }, '—'), { cls: 'meta', onclick: (ev) => {
+      const items = [{ label: t('noLocation'), run: () => { c.locationId = null; changed(); } }, ...entitiesOf('location').map(l => ({ label: l.name, color: l.color, run: () => { c.locationId = l.id; changed(); } }))];
+      showCtx(ev.clientX, ev.clientY, items);
+    } }));
+  }
+  // Zeitpunkt
+  grid.append(rowHead(t('tlTime'), { cls: 'meta' }));
+  for (const c of cols) grid.append(cell(c, c.chronoLabel ? h('span', {}, c.chronoLabel) : h('span', { class: 'faint' }, '—'), { cls: 'meta', onclick: async () => {
+    const v = await prompt(t('chrono'), c.chronoLabel || '', t('chronoPh')); if (v !== null) { c.chronoLabel = v; changed(); } } }));
+  // Figuren und Gegenstände
+  const mentions = {};
+  for (const type of ['character', 'item']) {
+    const list = entitiesOf(type); if (!list.length) continue;
+    grid.append(h('div', { class: 'tl-sec', style: { gridColumn: `1 / span ${cols.length + 1}` } }, t(type === 'character' ? 'characters' : 'items')));
+    for (const e of list) {
+      const per = mentions[e.id] = {}; for (const p of passagesFor(e.id)) per[p.chapterId] = (per[p.chapterId] || 0) + 1;
+      const n = cols.filter(c => c.present.includes(e.id) || c.appearing.includes(e.id)).length;
+      grid.append(rowHead(e.name, { color: e.color, count: n || '', onclick: () => openDetail(e.id), title: e.description || '' }));
+      for (const c of cols) {
+        const st = c.present.includes(e.id) ? 'present' : c.appearing.includes(e.id) ? 'appearing' : null;
+        const mc = per[c.id] || 0;
+        const mark = st === 'present' ? h('span', { class: 'tl-dot', style: { background: e.color } }) : st === 'appearing' ? h('span', { class: 'tl-dot ring', style: { borderColor: e.color } }) : mc ? h('span', { class: 'tl-mention', style: { background: e.color } }) : null;
+        grid.append(cell(c, [mark, mc ? h('span', { class: 'tl-n' }, mc) : null], {
+          cls: 'ent' + (highlightId === e.id ? ' flash' : ''),
+          title: `${e.name} · ${chapterLabel(c.id)}${st ? ' · ' + t(st === 'present' ? 'tlPresent' : 'tlAppearing') : ''}${mc ? ` · ${mc} ¶` : ''}`,
+          onclick: () => {
+            c.present = c.present.filter(x => x !== e.id); c.appearing = c.appearing.filter(x => x !== e.id);
+            if (!st) c.present.push(e.id); else if (st === 'present') c.appearing.push(e.id);
+            changed();
+          }
+        }));
+      }
+    }
+  }
+  // Offene Ziele
+  grid.append(h('div', { class: 'tl-sec', style: { gridColumn: `1 / span ${cols.length + 1}` } }, t('todos')));
+  grid.append(rowHead(t('tlGoals'), { cls: 'meta' }));
+  for (const c of cols) {
+    const open = c.todos.filter(x => !x.done);
+    grid.append(cell(c, open.length ? h('span', {}, `☐ ${open.length}`) : (c.todos.length ? h('span', { class: 'faint' }, '✓') : h('span', { class: 'faint' }, '—')),
+      { cls: 'meta', title: open.map(x => '☐ ' + x.text).join('\n'), onclick: () => { closeBoard(); api.openChapter(c.id); } }));
+  }
+  const wrap = h('div', { class: 'tl-scroll' }, grid);
+  host.append(wrap);
+  if (keep) { wrap.scrollLeft = keep[0]; wrap.scrollTop = keep[1]; }
+}
+
+// ---------- Bibel als ganze Ansicht ----------
+function drawBible() {
+  const host = $('#board .bpage.bible'); if (!host) return;
+  host.innerHTML = '';
+  const q = bibleQ.trim().toLowerCase();
+  const match = (e) => !q || e.name.toLowerCase().includes(q) || (e.aliases || []).some(a => a.toLowerCase().includes(q)) || (e.description || '').toLowerCase().includes(q);
+  for (const [type, label] of [['character', 'characters'], ['location', 'locations'], ['item', 'items']]) {
+    const list = entitiesOf(type).filter(match); if (!list.length) continue;
+    const grid = h('div', { class: 'bgrid' });
+    for (const e of list) {
+      const n = usedInChapters(e.id).length;
+      const cover = h('img', { class: 'cover hidden' }); coverUrl(e).then(u => { if (u) { cover.src = u; cover.classList.remove('hidden'); } });
+      grid.append(h('div', { class: 'bcard' + (detailId === e.id ? ' on' : ''), style: { '--c': e.color }, draggable: 'true',
+        ondragstart: (ev) => ev.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'ent', entityId: e.id })),
+        onclick: () => { openDetail(e.id); drawBible(); } },
+        cover, h('div', { class: 't' }, e.name), e.description ? h('div', { class: 's' }, e.description) : h('div', { class: 's faint' }, '—'),
+        h('div', { class: 'c' }, n ? t('chCount').replace('{n}', n) : '')));
+    }
+    host.append(h('div', { class: 'lbl' }, `${t(label)} (${list.length})`), grid);
+  }
+  if (!host.childNodes.length) host.append(h('div', { class: 'muted', style: { padding: '30px' } }, '–'));
 }

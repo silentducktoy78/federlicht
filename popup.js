@@ -8,8 +8,11 @@ import { fileDrop } from './dnd.js';
 let api = {};
 export function setPopupApi(a) { api = a; }
 
-export function openEntity(id) {
-  const e = entity(id); if (!e) return;
+// Baut die Detailansicht; ctx.close() schließt den Behälter (Fenster oder Detailbereich),
+// ctx.board: true, wenn sie im Konzeptionsbereich steckt; ctx.showOnBoard(id) / ctx.boardLabel optional
+export function entityView(id, ctx) {
+  const e = entity(id); if (!e) return null;
+  const closeModal = ctx.close;
   const changed = () => { saveMeta(null, 'bibel'); emit('meta'); };
   const nameIn = h('input', { class: 'h', value: e.name, oninput: (ev) => { e.name = ev.target.value; saveMeta('name:' + e.id, 'bibel'); }, onchange: changed });
   const typeSel = h('select', { onchange: (ev) => {
@@ -61,12 +64,17 @@ export function openEntity(id) {
   ];
   const foot = [
     h('button', { class: 'danger', style: { marginRight: 'auto' }, onclick: async () => { if (await confirmBox(t('deleteEntityQ'), t('delete'))) { deleteEntity(e.id); closeModal(); emit('meta'); } } }, t('delete')),
-    h('button', { onclick: () => { closeModal(); api.showInBible(e.id); } }, t('passages')),
-    h('button', { onclick: () => { closeModal(); api.openBoard({ highlight: e.id }); } }, t('showOnBoard') + ' ↗')
+    ctx.board ? null : h('button', { onclick: () => { closeModal(); api.showInBible(e.id); } }, t('passages')),
+    h('button', { onclick: () => { if (ctx.showOnBoard) ctx.showOnBoard(e.id); else { closeModal(); api.openBoard({ highlight: e.id }); } } }, (ctx.boardLabel || t('showOnBoard')) + ' ↗')
   ];
   const cover = h('img', { class: 'hidden', style: { width: '44px', height: '44px', objectFit: 'cover', borderRadius: '50%', flex: 'none', border: '2px solid ' + e.color } });
   coverUrl(e).then(u => { if (u) { cover.src = u; cover.classList.remove('hidden'); dot.classList.add('hidden'); } });
   const dot = h('span', { style: { width: '12px', height: '12px', borderRadius: '50%', background: e.color, flex: 'none' } });
   const title = h('div', { class: 'row', style: { flex: 1 } }, cover, dot, nameIn);
-  openModal(fileDrop(dialog({ title, body, foot }), () => e), { onClose: () => { saveMeta(false); emit('meta'); } });
+  return { e, title, body, foot };
+}
+
+export function openEntity(id) {
+  const v = entityView(id, { close: closeModal }); if (!v) return;
+  openModal(fileDrop(dialog({ title: v.title, body: v.body, foot: v.foot }), () => v.e), { onClose: () => { saveMeta(false); emit('meta'); } });
 }

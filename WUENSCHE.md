@@ -4,6 +4,15 @@ Gesammelte Wünsche, die umgesetzt werden, wenn Zeit (und Claude-Kontingent) üb
 
 ## Offen
 
+### Synonyme im Editor (gewünscht 16.12.2026)
+
+- Alt+Klick auf ein Wort (und Eintrag im Rechtsklick-Menü) öffnet ein kleines Fenster mit Synonymen, nach Bedeutungen gruppiert.
+- Umfangreich, auch seltene Wörter; Marken *gehoben* / *umgangssprachlich* aus OpenThesaurus (`level`), Filter danach.
+- Klick ersetzt das Wort (Strg+Z rückgängig), Umschalt+Klick zeigt die Synonyme des Synonyms.
+- Links unten: DWDS, Duden, Wiktionary, OpenThesaurus. Quellenhinweis „OpenThesaurus“ fest im Fenster (Nutzungsbedingung).
+- Quelle: `https://www.openthesaurus.de/synonyme/search?q=…&format=application/json&baseform=true&supersynsets=true&subsynsets=true` – von GitHub Pages aus abrufbar (getestet 16.12.2026), höchstens 60 Abfragen/Minute, daher zwischenspeichern.
+- Grenzen: Synonyme kommen in der Grundform (Endung anpassen); echte Häufigkeit („selten“) liefert OpenThesaurus nicht.
+
 ### Kaffeepause mit Dankeschön-Kaffee (gewünscht 16.12.2026)
 
 - **Kaffeetasse:** kleine, stilisierte Tasse oben links in der oberen Leiste, passend zu den übrigen Strich-Icons.

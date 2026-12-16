@@ -105,7 +105,7 @@ export class CanvasView {
     else if (it.type === 'text') { el.style.fontSize = (it.fs || 22) + 'px'; el.append(h('div', { class: 'cv-text' }, it.text || '')); }
     else if (it.type === 'frame') { el.style.setProperty('--nc', it.color || '#8a877e'); el.append(h('div', { class: 'cv-ftitle' }, it.text || t('frame'))); }
     else if (this.o.renderCard) this.o.renderCard(it, el);
-    if (this.isFree(it) || it.connectable) el.append(h('div', { class: 'cv-conn', title: t('connectHint') }));
+    if (this.isFree(it) || it.connectable) for (const side of ['r', 'l', 't', 'b']) el.append(h('div', { class: 'cv-conn ' + side, title: t('connectHint') }));
     if (this.isFree(it) && this.sel.size === 1 && this.sel.has(it.id)) el.append(h('div', { class: 'cv-resize' }));
     return el;
   }
@@ -142,7 +142,7 @@ export class CanvasView {
       if (e.button !== 0) return;
       const itEl = e.target.closest('.cv-item'); const it = itEl && this.byId(itEl.dataset.id);
       const edgeId = (e.target.dataset && e.target.dataset.edge) || (e.target.closest('.cv-elabel') && e.target.closest('.cv-elabel').dataset.edge);
-      if (e.target.closest('.cv-conn') && it) { drag = { mode: 'conn', from: it.id }; host.setPointerCapture(e.pointerId); return; }
+      if (it && (e.target.closest('.cv-conn') || (this.tool === 'connect' && it.type !== 'frame'))) { drag = { mode: 'conn', from: it.id }; host.setPointerCapture(e.pointerId); return; }
       if (e.target.closest('.cv-resize') && it) { this.snap(); drag = { mode: 'resize', it, sx: p.x, sy: p.y, w: it.w, h: it.h }; host.setPointerCapture(e.pointerId); return; }
       if (edgeId) { this.selEdge = edgeId; this.sel.clear(); this.render(); return; }
       if (it) {
@@ -150,7 +150,7 @@ export class CanvasView {
         if (e.shiftKey) { this.sel.has(it.id) ? this.sel.delete(it.id) : this.sel.add(it.id); }
         else if (!this.sel.has(it.id)) this.sel = new Set([it.id]);
         this.selEdge = null;
-        if ([...this.sel].join() + '|' + this.selEdge !== before) this.render();
+        if ([...this.sel].join() + '|' + this.selEdge !== before) { this.render(); if (this.o.onSelect && this.sel.size === 1) this.o.onSelect(it); }
         if (!this.isFree(it)) { if (it.draggable) { drag = { mode: 'vmove', it, sx: p.x, sy: p.y, el: this.els.get(it.id) }; host.setPointerCapture(e.pointerId); } return; }
         const moving = [...this.sel].map(id => this.byId(id)).filter(i => this.isFree(i));
         for (const f of moving.filter(i => i.type === 'frame')) for (const o of this.doc.items) { if (o !== f && !moving.includes(o) && o.x >= f.x && o.y >= f.y && o.x + o.w <= f.x + f.w && o.y + o.h <= f.y + f.h) moving.push(o); }
@@ -208,6 +208,7 @@ export class CanvasView {
           const edge = { id: uidc('e'), from: d.from, to: tgt.id, label: '', arrow: true };
           const store = this.o.edgeTarget ? this.o.edgeTarget(d.from, tgt.id) : this.doc.edges;
           store.push(edge); this.selEdge = edge.id; this.sel.clear(); this.changed();
+          this.labelMenu(edge, e.clientX, e.clientY, true);
         } else this.drawEdges();
       } else if (d.mode === 'marquee') {
         this.marquee.classList.add('hidden');
@@ -223,9 +224,11 @@ export class CanvasView {
       else { this.view.x -= e.deltaX || e.deltaY; this.applyView(); }
     }, { passive: false });
     host.addEventListener('dblclick', (e) => {
-      const itEl = e.target.closest('.cv-item'); const it = itEl && this.byId(itEl.dataset.id);
-      const edgeEl = e.target.dataset && e.target.dataset.edge ? e.target : e.target.closest('.cv-elabel');
+      if (isTyping(e.target)) return;
+      const under = document.elementsFromPoint(e.clientX, e.clientY).filter(x => host.contains(x));
+      const edgeEl = under.find(x => (x.dataset && x.dataset.edge));
       if (edgeEl) { this.editEdge(edgeEl.dataset.edge); return; }
+      const it = this.targetAt(e.clientX, e.clientY);
       if (it) { if (['note', 'text'].includes(it.type)) this.editText(it); else if (it.type === 'frame') this.editFrame(it); else if (this.o.onOpen) this.o.onOpen(it); return; }
       const p = this.toWorld(e.clientX, e.clientY);
       const n = this.addItem({ type: 'note', x: p.x - 90, y: p.y - 70, w: 180, h: 140, color: NOTE_COLORS[0], text: '' }); setTimeout(() => this.editText(n), 30);
@@ -286,6 +289,7 @@ export class CanvasView {
       else if (!mod && e.key.toLowerCase() === 'n') this.setTool('note');
       else if (!mod && e.key.toLowerCase() === 't') this.setTool('text');
       else if (!mod && e.key.toLowerCase() === 'r') this.setTool('frame');
+      else if (!mod && e.key.toLowerCase() === 'v') this.setTool(this.tool === 'connect' ? 'select' : 'connect');
       else if (e.key === 'Escape' && (this.sel.size || this.tool !== 'select')) { e.stopPropagation(); this.sel.clear(); this.selEdge = null; this.setTool('select'); this.render(); }
     };
     document.addEventListener('keydown', this._key, true); document.addEventListener('keyup', this._key, true);
@@ -309,10 +313,22 @@ export class CanvasView {
     const v = await prompt(t('edgeLabel'), e.label || '', t('edgeLabelPh')); if (v === null) return;
     this.snap(); e.label = v; this.changed();
   }
+  setEdgeLabel(e, v) { this.snap(); e.label = v; this.changed(); }
+  labelMenu(e, x, y, fresh = false) {
+    const m = [{ header: t('edgeLabel') }];
+    for (const p of t('edgePresets').split('|')) m.push({ label: p, run: () => this.setEdgeLabel(e, p) });
+    m.push({ label: t('edgeCustom'), run: () => this.editEdge(e.id) });
+    if (fresh) m.push({ label: t('edgeNoLabel'), run: () => {} });
+    m.push('-', { header: t('edgeStyle') },
+      { label: e.arrow === false ? t('arrowOn') : t('arrowOff'), run: () => { this.snap(); e.arrow = e.arrow === false; this.changed(); } },
+      { label: e.dashed ? t('solid') : t('dashed'), run: () => { this.snap(); e.dashed = !e.dashed; this.changed(); } });
+    showCtx(x, y, m);
+  }
   edgeMenu(id, ev) {
     const e = this.edges().find(x => x.id === id); if (!e) return; this.selEdge = id; this.sel.clear(); this.render();
     showCtx(ev.clientX, ev.clientY, [
-      { label: t('edgeLabel') + '…', run: () => this.editEdge(id) },
+      { label: t('edgeLabel') + ' ▸', run: () => setTimeout(() => this.labelMenu(e, ev.clientX, ev.clientY), 0) },
+      { label: t('edgeCustom'), run: () => this.editEdge(id) },
       { label: e.arrow === false ? t('arrowOn') : t('arrowOff'), run: () => { this.snap(); e.arrow = e.arrow === false; this.changed(); } },
       { label: e.dashed ? t('solid') : t('dashed'), run: () => { this.snap(); e.dashed = !e.dashed; this.changed(); } },
       { label: t('reverse'), run: () => { this.snap(); [e.from, e.to] = [e.to, e.from]; this.changed(); } },

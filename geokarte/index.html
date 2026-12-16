@@ -6,9 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Federlicht – Kartenmodul</title>
 <link rel="stylesheet" href="leaflet/leaflet.css">
+<link rel="stylesheet" href="../fonts.css">
 <style>
 :root{
-  --ink:#111; --paper:#fbfaf7; --mid:#6b6b6b; --line:#d9d6cf; --soft:#efede8; --accent:#111;
+  --ink:#111; --paper:#fbfaf7; --mid:#6b6b6b; --line:#d9d6cf; --soft:#efede8; --accent:#111; --field:#fff; --onink:#fff;
   --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans: "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 }
@@ -23,24 +24,24 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sec h2{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin:0 0 10px}
 .row{display:flex;gap:6px;align-items:center}
 .row+.row{margin-top:6px}
-select,input[type=text],input[type=number],textarea{border:1px solid var(--line);background:#fff;border-radius:3px;padding:5px 7px;width:100%}
+select,input[type=text],input[type=number],textarea{border:1px solid var(--line);background:var(--field);border-radius:3px;padding:5px 7px;width:100%}
 textarea{min-height:60px;resize:vertical}
-.btn{border:1px solid var(--ink);background:#fff;border-radius:3px;padding:5px 9px;cursor:pointer;white-space:nowrap;font-family:var(--sans);font-size:13px}
+.btn{border:1px solid var(--ink);background:var(--field);border-radius:3px;padding:5px 9px;cursor:pointer;white-space:nowrap;font-family:var(--sans);font-size:13px}
 .btn:hover{background:var(--soft)}
-.btn.primary{background:var(--ink);color:#fff}
+.btn.primary{background:var(--ink);color:var(--onink)}
 .btn.ghost{border-color:var(--line)}
 .btn.small{padding:2px 7px;font-size:12px}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.tool{border:1px solid var(--line);background:#fff;border-radius:3px;padding:7px 4px;cursor:pointer;font:13px var(--sans);text-align:center}
+.tool{border:1px solid var(--line);background:var(--field);border-radius:3px;padding:7px 4px;cursor:pointer;font:13px var(--sans);text-align:center}
 .tool kbd{display:block;font:10px var(--sans);color:var(--mid);margin-top:2px}
-.tool.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tool.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
 .tool.on kbd{color:#bbb}
 .tool[disabled]{opacity:.35;cursor:not-allowed}
 .hint{font:12px/1.45 var(--sans);color:var(--mid);margin-top:8px}
 ul.list{list-style:none;margin:0;padding:0}
 ul.list li{display:flex;align-items:center;gap:8px;padding:5px 4px;border-radius:3px;cursor:pointer;font-size:15px}
 ul.list li:hover{background:var(--soft)}
-ul.list li.sel{background:var(--ink);color:#fff}
+ul.list li.sel{background:var(--ink);color:var(--onink)}
 ul.list li .meta{margin-left:auto;font:12px var(--sans);color:var(--mid)}
 ul.list li.sel .meta{color:#ccc}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid #0003}
@@ -57,13 +58,13 @@ table.cmp tr.cur td{font-weight:700}
 #map{position:absolute;inset:0;background:#e9e7e2}
 .gray .leaflet-tile-pane{filter:grayscale(1) contrast(1.05)}
 #toggle{position:absolute;top:10px;left:10px;z-index:1000}
-#status{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:1000;background:var(--ink);color:#fff;font:13px var(--sans);padding:7px 12px;border-radius:4px;display:none;max-width:80%;text-align:center}
-#measurebox{position:absolute;right:12px;top:12px;z-index:1000;background:#fff;border:1px solid var(--ink);border-radius:4px;padding:10px 12px;min-width:240px;display:none;font-size:14px}
+#status{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:1000;background:var(--ink);color:var(--onink);font:13px var(--sans);padding:7px 12px;border-radius:4px;display:none;max-width:80%;text-align:center}
+#measurebox{position:absolute;right:12px;top:12px;z-index:1000;background:var(--field);border:1px solid var(--ink);border-radius:4px;padding:10px 12px;min-width:240px;display:none;font-size:14px}
 #measurebox .big{font-size:22px}
 .pin{background:none;border:none}
 .pin .p{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 0 0 1px #000a,0 2px 4px #0005;margin:2px}
 .pin.sel .p{box-shadow:0 0 0 3px #000,0 2px 4px #0005}
-.leaflet-tooltip.lbl{background:#fffd;border:1px solid #0002;box-shadow:none;font:13px var(--serif);padding:1px 5px}
+.leaflet-tooltip.lbl{background:var(--field)d;border:1px solid #0002;box-shadow:none;font:13px var(--serif);padding:1px 5px}
 .leaflet-tooltip.lbl:before{display:none}
 .vtx{width:9px;height:9px;background:#fff;border:2px solid #000;border-radius:50%}
 dialog{border:1px solid var(--ink);border-radius:6px;padding:20px;max-width:460px;width:92%;background:var(--paper)}
@@ -85,7 +86,7 @@ dialog h3{margin:0 0 12px;font-weight:600}
 .ovl-grp{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#666;margin:10px 0 2px}
 .ovl-op{display:flex;gap:8px;align-items:center;font:11px var(--sans);color:#666;margin:2px 0 4px 22px}
 .ovl-op input{flex:1;accent-color:#111}
-.legend{background:#fffe;border:1px solid var(--line);border-radius:4px;font:12px var(--sans);max-width:260px;max-height:55vh;overflow:auto}
+.legend{background:var(--field)e;border:1px solid var(--line);border-radius:4px;font:12px var(--sans);max-width:260px;max-height:55vh;overflow:auto}
 .legend.open{padding:8px 10px}
 .legend .lg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .legend .lg-grp{font-weight:600;margin:6px 0 2px}
@@ -94,7 +95,18 @@ dialog h3{margin:0 0 12px;font-weight:600}
 .legend button{border:none;background:none;cursor:pointer;font:12px var(--sans);color:var(--ink)}
 .legend .lg-open{padding:5px 10px}
 .legend .lg-x{padding:0 2px}
-.scalebar{position:absolute;left:12px;bottom:12px;z-index:1000;background:#fffe;border:1px solid var(--line);font:12px var(--sans);padding:3px 8px;border-radius:3px;display:none}
+.scalebar{position:absolute;left:12px;bottom:12px;z-index:1000;background:var(--field)e;border:1px solid var(--line);font:12px var(--sans);padding:3px 8px;border-radius:3px;display:none}
+/* Dunkle Darstellung passend zu Federlicht (nur Bedienleiste; die Karte selbst bleibt unverändert) */
+body.dark{--ink:#d9d6cc;--paper:#21211f;--mid:#8a877e;--line:#34332f;--soft:#2c2c29;--field:#282825;--onink:#1c1c1a;
+  --serif:'Literata',Georgia,serif;--sans:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif}
+body.dark ul.list li.sel .meta,body.dark .tool.on kbd{color:#55534c}
+body.dark .ovl small,body.dark .ovl-grp,body.dark .ovl-op{color:var(--mid)}
+body.dark .estimate .warn{color:#d9a07a}
+body.dark #map{background:#2a2a27}
+body.dark select,body.dark input[type=text],body.dark input[type=number]{font:13px var(--sans)}
+body.dark input[type=checkbox],body.dark input[type=range]{accent-color:#d9d6cc}
+#loading{position:absolute;inset:0;z-index:1001;display:flex;align-items:center;justify-content:center;font:14px var(--sans);color:var(--mid);background:var(--paper)}
+#loading[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -164,6 +176,7 @@ dialog h3{margin:0 0 12px;font-weight:600}
   <main id="mapwrap">
     <button class="btn" id="toggle" title="Seitenleiste ein/aus (F2)">☰</button>
     <div id="map"></div>
+    <div id="loading">Karte wird geladen …</div>
     <div id="measurebox"></div>
     <div id="status"></div>
     <div class="scalebar" id="fantasyScale"></div>
