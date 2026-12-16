@@ -1,0 +1,321 @@
+// Unendliche Zeichenfläche (Miro-ähnlich): Karten, Notizen, Text, Rahmen, Bilder, Pfeile
+import { h, showCtx, prompt } from './ui.js';
+import { t } from './i18n.js';
+
+export const NOTE_COLORS = ['#c9bf8f', '#a9bfa2', '#a3b4c6', '#c2a3a3', '#b3a8c4', '#9fbfba', '#c4ad94', '#9a9a92'];
+const uidc = (p) => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const isTyping = (el) => el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
+
+export class CanvasView {
+  // opts: doc {items, edges, view}, shared (zusätzliche Kantenliste), layout(), renderCard(item, el), onChange(), onOpen(item),
+  //       onDropVirtual(item, pt, target), onDropData(data, pt, target), onDropFiles(paths, pt, target, ev), onCtxItem(item, menu), onCtxEmpty(pt, menu), edgeTarget(a, b)
+  constructor(host, opts) {
+    this.host = host; this.o = opts; this.doc = opts.doc;
+    this.doc.items = this.doc.items || []; this.doc.edges = this.doc.edges || [];
+    this.view = this.doc.view || { x: 200, y: 80, z: 1 };
+    this.sel = new Set(); this.selEdge = null; this.tool = 'select';
+    this.undoStack = []; this.redoStack = []; this.virtual = []; this.lanes = []; this.columns = [];
+    host.classList.add('cv-host'); host.tabIndex = 0; host.innerHTML = '';
+    this.world = h('div', { class: 'cv-world' });
+    this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.svg.setAttribute('class', 'cv-edges');
+    this.svg.innerHTML = '<defs><marker id="cvArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>';
+    this.laneLabels = h('div', { class: 'cv-lanelabels' }); this.colLabels = h('div', { class: 'cv-collabels' });
+    this.marquee = h('div', { class: 'cv-marquee hidden' }); this.zoomEl = h('div', { class: 'cv-zoom' });
+    host.append(this.world, this.colLabels, this.laneLabels, this.marquee, this.zoomEl);
+    this._bind(); this.render();
+  }
+  // ---------- Hilfen ----------
+  all() { return [...this.virtual, ...this.doc.items]; }
+  byId(id) { return this.all().find(i => i.id === id); }
+  isFree(it) { return !!it && this.doc.items.includes(it); }
+  edges() { return [...this.doc.edges, ...(this.o.shared || [])]; }
+  toWorld(cx, cy) { const r = this.host.getBoundingClientRect(); return { x: (cx - r.left - this.view.x) / this.view.z, y: (cy - r.top - this.view.y) / this.view.z }; }
+  snap() { this.undoStack.push(JSON.stringify({ d: { items: this.doc.items, edges: this.doc.edges }, s: this.o.shared || [] })); if (this.undoStack.length > 60) this.undoStack.shift(); this.redoStack = []; }
+  restore(json) { const { d, s } = JSON.parse(json); this.doc.items = d.items; this.doc.edges = d.edges; if (this.o.shared) this.o.shared.splice(0, this.o.shared.length, ...s); this.sel.clear(); this.selEdge = null; this.changed(); }
+  undo() { if (!this.undoStack.length) return; this.redoStack.push(JSON.stringify({ d: { items: this.doc.items, edges: this.doc.edges }, s: this.o.shared || [] })); this.restore(this.undoStack.pop()); }
+  redo() { if (!this.redoStack.length) return; this.undoStack.push(JSON.stringify({ d: { items: this.doc.items, edges: this.doc.edges }, s: this.o.shared || [] })); this.restore(this.redoStack.pop()); }
+  changed(opts = {}) { this.doc.view = this.view; this.render(); if (!opts.silent && this.o.onChange) this.o.onChange(); }
+  saveView() { this.doc.view = { ...this.view }; if (this.o.onView) this.o.onView(); }
+
+  addItem(it) { this.snap(); const item = { id: uidc('it'), w: 180, h: 120, ...it }; this.doc.items.push(item); this.sel = new Set([item.id]); this.changed(); return item; }
+  removeSelection() {
+    const ids = [...this.sel].filter(id => this.isFree(this.byId(id)));
+    if (!ids.length && !this.selEdge) return;
+    this.snap();
+    if (this.selEdge) { this.doc.edges = this.doc.edges.filter(e => e.id !== this.selEdge); if (this.o.shared) { const i = this.o.shared.findIndex(e => e.id === this.selEdge); if (i >= 0) this.o.shared.splice(i, 1); } }
+    this.doc.items = this.doc.items.filter(i => !ids.includes(i.id));
+    this.doc.edges = this.doc.edges.filter(e => !ids.includes(e.from) && !ids.includes(e.to));
+    this.sel.clear(); this.selEdge = null; this.changed();
+  }
+  duplicate() {
+    const its = [...this.sel].map(id => this.byId(id)).filter(i => this.isFree(i)); if (!its.length) return;
+    this.snap(); const ns = new Set();
+    for (const i of its) { const c = { ...JSON.parse(JSON.stringify(i)), id: uidc('it'), x: i.x + 30, y: i.y + 30 }; this.doc.items.push(c); ns.add(c.id); }
+    this.sel = ns; this.changed();
+  }
+  setTool(tl) { this.tool = tl; this.host.dataset.tool = tl; if (this.o.onTool) this.o.onTool(tl); }
+  fit() {
+    const its = this.all(); const r = this.host.getBoundingClientRect();
+    if (!its.length && !this.lanes.length) { this.view = { x: r.width / 2, y: r.height / 2, z: 1 }; this.applyView(); return; }
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (const i of its) { x1 = Math.min(x1, i.x); y1 = Math.min(y1, i.y); x2 = Math.max(x2, i.x + i.w); y2 = Math.max(y2, i.y + i.h); }
+    for (const l of this.lanes) { y1 = Math.min(y1, l.y); y2 = Math.max(y2, l.y + l.h); }
+    const left = this.lanes.length ? 170 : 40, top = this.columns.length ? 40 : 40;
+    const z = Math.max(0.15, Math.min(1.2, Math.min((r.width - left - 40) / (x2 - x1 + 1), (r.height - top - 40) / (y2 - y1 + 1))));
+    this.view = { x: left - x1 * z + 10, y: top - y1 * z + 10, z }; this.applyView(); this.saveView();
+  }
+  zoomAt(f, cx, cy) {
+    const r = this.host.getBoundingClientRect(); const px = cx - r.left, py = cy - r.top;
+    const z = Math.max(0.15, Math.min(2.5, this.view.z * f)); const k = z / this.view.z;
+    this.view = { x: px - (px - this.view.x) * k, y: py - (py - this.view.y) * k, z }; this.applyView();
+    clearTimeout(this._vt); this._vt = setTimeout(() => this.saveView(), 400);
+  }
+
+  // ---------- Darstellung ----------
+  applyView() {
+    const v = this.view;
+    this.world.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.z})`;
+    this.zoomEl.textContent = Math.round(v.z * 100) + ' %';
+    this.laneLabels.innerHTML = ''; this.colLabels.innerHTML = '';
+    for (const l of this.lanes) this.laneLabels.append(h('div', { class: 'cv-ll', style: { top: (l.y * v.z + v.y) + 'px', height: (l.h * v.z) + 'px' }, onclick: () => l.onClick && l.onClick(), oncontextmenu: (e) => { e.preventDefault(); l.onCtx && l.onCtx(e); } },
+      h('span', { class: 'bar', style: { background: l.color || 'var(--faint)' } }), h('span', {}, l.label)));
+    for (const c of this.columns) this.colLabels.append(h('div', { class: 'cv-cl', title: c.title || '', style: { left: (c.x * v.z + v.x) + 'px', width: (c.w * v.z) + 'px' } }, c.label));
+    this.colLabels.classList.toggle('hidden', !this.columns.length); this.laneLabels.classList.toggle('hidden', !this.lanes.length);
+  }
+  render() {
+    const L = this.o.layout ? this.o.layout() : null;
+    this.virtual = L ? L.items : []; this.lanes = L ? L.lanes : []; this.columns = L ? L.columns : [];
+    this.world.innerHTML = '';
+    if (this.lanes.length) {
+      const width = Math.max(...this.columns.map(c => c.x + c.w), 600) + 600;
+      for (const l of this.lanes) this.world.append(h('div', { class: 'cv-lane', style: { top: l.y + 'px', height: l.h + 'px', width: width + 400 + 'px', left: '-400px', '--lc': l.color || 'transparent', '--colw': (L.colW || 230) + 'px' } }));
+    }
+    const its = this.all();
+    const order = [...its.filter(i => i.type === 'frame'), ...its.filter(i => i.type !== 'frame')];
+    this.els = new Map();
+    for (const it of order) { const el = this.itemEl(it); this.els.set(it.id, el); this.world.append(el); }
+    this.world.append(this.svg);
+    this.drawEdges();
+    this.applyView();
+  }
+  itemEl(it) {
+    const el = h('div', { class: `cv-item cv-${it.type}` + (this.sel.has(it.id) ? ' sel' : '') + (it.flash ? ' flash' : ''), 'data-id': it.id,
+      style: { left: it.x + 'px', top: it.y + 'px', width: it.w + 'px', height: it.h + 'px' } });
+    if (it.type === 'note') { el.style.setProperty('--nc', it.color || NOTE_COLORS[0]); el.append(h('div', { class: 'cv-text' }, it.text || '')); }
+    else if (it.type === 'text') { el.style.fontSize = (it.fs || 22) + 'px'; el.append(h('div', { class: 'cv-text' }, it.text || '')); }
+    else if (it.type === 'frame') { el.style.setProperty('--nc', it.color || '#8a877e'); el.append(h('div', { class: 'cv-ftitle' }, it.text || t('frame'))); }
+    else if (this.o.renderCard) this.o.renderCard(it, el);
+    if (this.isFree(it) || it.connectable) el.append(h('div', { class: 'cv-conn', title: t('connectHint') }));
+    if (this.isFree(it) && this.sel.size === 1 && this.sel.has(it.id)) el.append(h('div', { class: 'cv-resize' }));
+    return el;
+  }
+  rectOf(id) { const it = this.byId(id); if (!it) return null; const el = this.els && this.els.get(id); return { x: it.x, y: it.y, w: el ? el.offsetWidth || it.w : it.w, h: el ? el.offsetHeight || it.h : it.h }; }
+  drawEdges(temp = null) {
+    [...this.svg.querySelectorAll('g')].forEach(g => g.remove());
+    this.world.querySelectorAll('.cv-elabel').forEach(x => x.remove());
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const clip = (r, tx, ty) => { const cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = tx - cx, dy = ty - cy; if (!dx && !dy) return [cx, cy]; const s = Math.min(Math.abs((r.w / 2) / (dx || 1e-9)), Math.abs((r.h / 2) / (dy || 1e-9))); return [cx + dx * Math.min(s, 1), cy + dy * Math.min(s, 1)]; };
+    for (const e of this.edges()) {
+      const a = this.rectOf(e.from), b = this.rectOf(e.to); if (!a || !b) continue;
+      const [x1, y1] = clip(a, b.x + b.w / 2, b.y + b.h / 2), [x2, y2] = clip(b, a.x + a.w / 2, a.y + a.h / 2);
+      const d = `M${x1},${y1} L${x2},${y2}`;
+      const vis = document.createElementNS('http://www.w3.org/2000/svg', 'path'); vis.setAttribute('d', d); vis.setAttribute('class', 'vis' + (this.selEdge === e.id ? ' sel' : '') + (e.dashed ? ' dashed' : ''));
+      if (e.arrow !== false) vis.setAttribute('marker-end', 'url(#cvArrow)');
+      const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path'); hit.setAttribute('d', d); hit.setAttribute('class', 'hit'); hit.dataset.edge = e.id;
+      g.append(vis, hit);
+      if (e.label) this.world.append(h('div', { class: 'cv-elabel' + (this.selEdge === e.id ? ' sel' : ''), 'data-edge': e.id, style: { left: (x1 + x2) / 2 + 'px', top: (y1 + y2) / 2 + 'px' } }, e.label));
+    }
+    if (temp) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', `M${temp[0]},${temp[1]} L${temp[2]},${temp[3]}`); p.setAttribute('class', 'vis temp'); g.append(p); }
+    this.svg.append(g);
+  }
+
+  // ---------- Bedienung ----------
+  _bind() {
+    const host = this.host;
+    let drag = null;
+    host.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.cv-lanelabels, .cv-collabels, .cv-zoom') || isTyping(e.target)) return;
+      if (e.target.closest('[draggable="true"]') && !e.target.closest('.cv-conn')) return; // HTML-Drag (Figuren-Token)
+      host.focus({ preventScroll: true });
+      const p = this.toWorld(e.clientX, e.clientY);
+      if (e.button === 1 || (e.button === 0 && this.spaceDown)) { drag = { mode: 'pan', sx: e.clientX, sy: e.clientY, v: { ...this.view } }; host.setPointerCapture(e.pointerId); return; }
+      if (e.button !== 0) return;
+      const itEl = e.target.closest('.cv-item'); const it = itEl && this.byId(itEl.dataset.id);
+      const edgeId = (e.target.dataset && e.target.dataset.edge) || (e.target.closest('.cv-elabel') && e.target.closest('.cv-elabel').dataset.edge);
+      if (e.target.closest('.cv-conn') && it) { drag = { mode: 'conn', from: it.id }; host.setPointerCapture(e.pointerId); return; }
+      if (e.target.closest('.cv-resize') && it) { this.snap(); drag = { mode: 'resize', it, sx: p.x, sy: p.y, w: it.w, h: it.h }; host.setPointerCapture(e.pointerId); return; }
+      if (edgeId) { this.selEdge = edgeId; this.sel.clear(); this.render(); return; }
+      if (it) {
+        const before = [...this.sel].join() + '|' + this.selEdge;
+        if (e.shiftKey) { this.sel.has(it.id) ? this.sel.delete(it.id) : this.sel.add(it.id); }
+        else if (!this.sel.has(it.id)) this.sel = new Set([it.id]);
+        this.selEdge = null;
+        if ([...this.sel].join() + '|' + this.selEdge !== before) this.render();
+        if (!this.isFree(it)) { if (it.draggable) { drag = { mode: 'vmove', it, sx: p.x, sy: p.y, el: this.els.get(it.id) }; host.setPointerCapture(e.pointerId); } return; }
+        const moving = [...this.sel].map(id => this.byId(id)).filter(i => this.isFree(i));
+        for (const f of moving.filter(i => i.type === 'frame')) for (const o of this.doc.items) { if (o !== f && !moving.includes(o) && o.x >= f.x && o.y >= f.y && o.x + o.w <= f.x + f.w && o.y + o.h <= f.y + f.h) moving.push(o); }
+        drag = { mode: 'move', sx: p.x, sy: p.y, items: moving.map(i => [i, i.x, i.y]), moved: false };
+        host.setPointerCapture(e.pointerId); return;
+      }
+      // leere Fläche
+      if (['note', 'text', 'frame'].includes(this.tool)) {
+        const base = { note: { w: 180, h: 140, color: NOTE_COLORS[0], text: '' }, text: { w: 260, h: 60, text: t('textItem') }, frame: { w: 520, h: 360, text: t('frame') } }[this.tool];
+        const n = this.addItem({ type: this.tool, x: p.x, y: p.y, ...base }); this.setTool('select');
+        if (n.type !== 'frame') setTimeout(() => this.editText(n), 30);
+        return;
+      }
+      this.selEdge = null;
+      if (e.shiftKey) { drag = { mode: 'marquee', sx: e.clientX, sy: e.clientY, p0: p }; }
+      else { if (this.sel.size) { this.sel.clear(); this.render(); } drag = { mode: 'pan', sx: e.clientX, sy: e.clientY, v: { ...this.view } }; }
+      host.setPointerCapture(e.pointerId);
+    });
+    host.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const p = this.toWorld(e.clientX, e.clientY);
+      if (drag.mode === 'pan') { this.view = { ...drag.v, x: drag.v.x + e.clientX - drag.sx, y: drag.v.y + e.clientY - drag.sy }; this.applyView(); }
+      else if (drag.mode === 'move') {
+        const dx = p.x - drag.sx, dy = p.y - drag.sy;
+        if (!drag.moved && Math.hypot(dx, dy) * this.view.z < 3) return;
+        if (!drag.moved) { this.snap(); drag.moved = true; }
+        for (const [i, x0, y0] of drag.items) { i.x = Math.round(x0 + dx); i.y = Math.round(y0 + dy); const el = this.els.get(i.id); if (el) { el.style.left = i.x + 'px'; el.style.top = i.y + 'px'; } }
+        this.drawEdges();
+      } else if (drag.mode === 'vmove') {
+        drag.el.style.transform = `translate(${p.x - drag.sx}px, ${p.y - drag.sy}px)`; drag.el.classList.add('dragging'); drag.moved = true;
+      } else if (drag.mode === 'resize') {
+        drag.it.w = Math.max(60, Math.round(drag.w + p.x - drag.sx)); drag.it.h = Math.max(30, Math.round(drag.h + p.y - drag.sy));
+        const el = this.els.get(drag.it.id); el.style.width = drag.it.w + 'px'; el.style.height = drag.it.h + 'px'; this.drawEdges();
+      } else if (drag.mode === 'conn') {
+        const r = this.rectOf(drag.from); this.drawEdges([r.x + r.w / 2, r.y + r.h / 2, p.x, p.y]);
+      } else if (drag.mode === 'marquee') {
+        const x = Math.min(e.clientX, drag.sx), y = Math.min(e.clientY, drag.sy), r = this.host.getBoundingClientRect();
+        Object.assign(this.marquee.style, { left: x - r.left + 'px', top: y - r.top + 'px', width: Math.abs(e.clientX - drag.sx) + 'px', height: Math.abs(e.clientY - drag.sy) + 'px' });
+        this.marquee.classList.remove('hidden'); drag.p1 = p;
+      }
+    });
+    const end = (e) => {
+      if (!drag) return; const d = drag; drag = null;
+      const p = this.toWorld(e.clientX, e.clientY);
+      if (d.mode === 'pan') this.saveView();
+      else if (d.mode === 'move') { if (d.moved) this.changed(); }
+      else if (d.mode === 'resize') this.changed();
+      else if (d.mode === 'vmove') {
+        d.el.style.transform = ''; d.el.classList.remove('dragging');
+        if (d.moved && this.o.onDropVirtual) { const tgt = this.targetAt(e.clientX, e.clientY, d.it.id); this.o.onDropVirtual(d.it, p, tgt); }
+      } else if (d.mode === 'conn') {
+        const tgt = this.targetAt(e.clientX, e.clientY, d.from);
+        if (tgt && tgt.id !== d.from) {
+          this.snap();
+          const edge = { id: uidc('e'), from: d.from, to: tgt.id, label: '', arrow: true };
+          const store = this.o.edgeTarget ? this.o.edgeTarget(d.from, tgt.id) : this.doc.edges;
+          store.push(edge); this.selEdge = edge.id; this.sel.clear(); this.changed();
+        } else this.drawEdges();
+      } else if (d.mode === 'marquee') {
+        this.marquee.classList.add('hidden');
+        if (d.p1) { const x1 = Math.min(d.p0.x, d.p1.x), x2 = Math.max(d.p0.x, d.p1.x), y1 = Math.min(d.p0.y, d.p1.y), y2 = Math.max(d.p0.y, d.p1.y);
+          this.sel = new Set(this.doc.items.filter(i => i.x >= x1 && i.y >= y1 && i.x + i.w <= x2 && i.y + i.h <= y2).map(i => i.id)); this.render(); }
+      }
+    };
+    host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
+    host.addEventListener('wheel', (e) => {
+      if (isTyping(e.target)) return;
+      e.preventDefault();
+      if (e.ctrlKey || !e.shiftKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX) && !e.altKey) this.zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
+      else { this.view.x -= e.deltaX || e.deltaY; this.applyView(); }
+    }, { passive: false });
+    host.addEventListener('dblclick', (e) => {
+      const itEl = e.target.closest('.cv-item'); const it = itEl && this.byId(itEl.dataset.id);
+      const edgeEl = e.target.dataset && e.target.dataset.edge ? e.target : e.target.closest('.cv-elabel');
+      if (edgeEl) { this.editEdge(edgeEl.dataset.edge); return; }
+      if (it) { if (['note', 'text'].includes(it.type)) this.editText(it); else if (it.type === 'frame') this.editFrame(it); else if (this.o.onOpen) this.o.onOpen(it); return; }
+      const p = this.toWorld(e.clientX, e.clientY);
+      const n = this.addItem({ type: 'note', x: p.x - 90, y: p.y - 70, w: 180, h: 140, color: NOTE_COLORS[0], text: '' }); setTimeout(() => this.editText(n), 30);
+    });
+    host.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      const p = this.toWorld(e.clientX, e.clientY);
+      const edgeId = (e.target.dataset && e.target.dataset.edge) || (e.target.closest('.cv-elabel') && e.target.closest('.cv-elabel').dataset.edge);
+      if (edgeId) return this.edgeMenu(edgeId, e);
+      const itEl = e.target.closest('.cv-item'); const it = itEl && this.byId(itEl.dataset.id);
+      if (it) {
+        if (!this.sel.has(it.id)) { this.sel = new Set([it.id]); this.render(); }
+        const m = [];
+        if (it.type === 'note' || it.type === 'text') m.push({ label: t('editText'), run: () => this.editText(it) });
+        if (it.type === 'frame') m.push({ label: t('rename'), run: () => this.editFrame(it) });
+        if (it.type === 'text') m.push({ label: t('bigger'), run: () => { this.snap(); it.fs = Math.min(72, (it.fs || 22) + 4); this.changed(); } }, { label: t('smaller'), run: () => { this.snap(); it.fs = Math.max(12, (it.fs || 22) - 4); this.changed(); } });
+        if (it.type === 'note' || it.type === 'frame') { m.push({ header: t('color') }); for (const c of NOTE_COLORS) m.push({ label: '', color: c, cls: 'swatch', run: () => { this.snap(); for (const id of this.sel) { const x = this.byId(id); if (x && (x.type === 'note' || x.type === 'frame')) x.color = c; } this.changed(); } }); }
+        if (this.o.onCtxItem) this.o.onCtxItem(it, m);
+        if (this.isFree(it)) {
+          m.push('-', { label: t('duplicate') + '  (Strg+D)', run: () => this.duplicate() },
+            { label: t('toFront'), run: () => { this.snap(); this.doc.items = [...this.doc.items.filter(x => x !== it), it]; this.changed(); } },
+            { label: t('toBack'), run: () => { this.snap(); this.doc.items = [it, ...this.doc.items.filter(x => x !== it)]; this.changed(); } },
+            { label: t('delete') + '  (Entf)', run: () => this.removeSelection() });
+        }
+        if (m.length) showCtx(e.clientX, e.clientY, m);
+        return;
+      }
+      const m = [
+        { label: '+ ' + t('note'), run: () => { const n = this.addItem({ type: 'note', x: p.x, y: p.y, w: 180, h: 140, color: NOTE_COLORS[0], text: '' }); setTimeout(() => this.editText(n), 30); } },
+        { label: '+ ' + t('textItem'), run: () => { const n = this.addItem({ type: 'text', x: p.x, y: p.y, w: 260, h: 60, text: t('textItem') }); setTimeout(() => this.editText(n), 30); } },
+        { label: '+ ' + t('frame'), run: () => this.addItem({ type: 'frame', x: p.x, y: p.y, w: 520, h: 360, text: t('frame') }) }];
+      if (this.o.onCtxEmpty) this.o.onCtxEmpty(p, m);
+      m.push('-', { label: t('fitView'), run: () => this.fit() });
+      showCtx(e.clientX, e.clientY, m);
+    });
+    // Ablegen per HTML-Drag (Figuren aus der Ablage, Dateien aus dem Explorer)
+    host.addEventListener('dragover', (e) => { e.preventDefault(); const it = this.targetAt(e.clientX, e.clientY); this.host.querySelectorAll('.cv-item.dropt').forEach(x => x.classList.remove('dropt')); if (it && this.els.get(it.id)) this.els.get(it.id).classList.add('dropt'); });
+    host.addEventListener('dragleave', () => this.host.querySelectorAll('.cv-item.dropt').forEach(x => x.classList.remove('dropt')));
+    host.addEventListener('drop', (e) => {
+      e.preventDefault(); this.host.querySelectorAll('.cv-item.dropt').forEach(x => x.classList.remove('dropt'));
+      const p = this.toWorld(e.clientX, e.clientY); const tgt = this.targetAt(e.clientX, e.clientY);
+      if (e.dataTransfer.files && e.dataTransfer.files.length) { const paths = [...e.dataTransfer.files].map(f => window.api.pathForFile(f)).filter(Boolean); if (paths.length && this.o.onDropFiles) this.o.onDropFiles(paths, p, tgt, e); return; }
+      let data = null; try { data = JSON.parse(e.dataTransfer.getData('text/plain')); } catch {}
+      if (data && this.o.onDropData) this.o.onDropData(data, p, tgt);
+    });
+    this._key = (e) => {
+      if (!this.host.isConnected || this.host.offsetParent === null || isTyping(document.activeElement) || document.querySelector('#modal:not(.hidden)')) return;
+      const mod = e.ctrlKey || e.metaKey;
+      if (e.key === ' ') { this.spaceDown = e.type === 'keydown'; if (e.type === 'keydown') e.preventDefault(); return; }
+      if (e.type !== 'keydown') return;
+      if ((e.key === 'Delete' || e.key === 'Backspace') && (this.sel.size || this.selEdge)) { e.preventDefault(); this.removeSelection(); }
+      else if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? this.redo() : this.undo(); }
+      else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); this.redo(); }
+      else if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); this.duplicate(); }
+      else if (mod && e.key === '0') { e.preventDefault(); this.fit(); }
+      else if (mod && (e.key === '+' || e.key === '=')) { e.preventDefault(); const r = host.getBoundingClientRect(); this.zoomAt(1.2, r.left + r.width / 2, r.top + r.height / 2); }
+      else if (mod && e.key === '-') { e.preventDefault(); const r = host.getBoundingClientRect(); this.zoomAt(1 / 1.2, r.left + r.width / 2, r.top + r.height / 2); }
+      else if (!mod && e.key.toLowerCase() === 'n') this.setTool('note');
+      else if (!mod && e.key.toLowerCase() === 't') this.setTool('text');
+      else if (!mod && e.key.toLowerCase() === 'r') this.setTool('frame');
+      else if (e.key === 'Escape' && (this.sel.size || this.tool !== 'select')) { e.stopPropagation(); this.sel.clear(); this.selEdge = null; this.setTool('select'); this.render(); }
+    };
+    document.addEventListener('keydown', this._key, true); document.addEventListener('keyup', this._key, true);
+  }
+  destroy() { document.removeEventListener('keydown', this._key, true); document.removeEventListener('keyup', this._key, true); }
+  targetAt(cx, cy, excludeId = null) {
+    for (const el of document.elementsFromPoint(cx, cy)) { const ie = el.closest && el.closest('.cv-item'); if (ie && ie.dataset.id !== excludeId && this.host.contains(ie) && !ie.classList.contains('cv-frame')) return this.byId(ie.dataset.id); }
+    for (const el of document.elementsFromPoint(cx, cy)) { const ie = el.closest && el.closest('.cv-frame'); if (ie && ie.dataset.id !== excludeId && this.host.contains(ie)) return this.byId(ie.dataset.id); }
+    return null;
+  }
+  editText(it) {
+    const el = this.els.get(it.id); if (!el) return; const tx = el.querySelector('.cv-text'); if (!tx) return;
+    this.snap(); tx.contentEditable = 'true'; tx.focus();
+    const r = document.createRange(); r.selectNodeContents(tx); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    tx.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) tx.blur(); };
+    tx.onblur = () => { tx.contentEditable = 'false'; const v = tx.innerText.replace(/\n$/, ''); if (v !== it.text) { it.text = v; this.changed(); } else this.undoStack.pop(); };
+  }
+  async editFrame(it) { const v = await prompt(t('frame'), it.text || ''); if (v != null) { this.snap(); it.text = v; this.changed(); } }
+  async editEdge(id) {
+    const e = this.edges().find(x => x.id === id); if (!e) return;
+    const v = await prompt(t('edgeLabel'), e.label || '', t('edgeLabelPh')); if (v === null) return;
+    this.snap(); e.label = v; this.changed();
+  }
+  edgeMenu(id, ev) {
+    const e = this.edges().find(x => x.id === id); if (!e) return; this.selEdge = id; this.sel.clear(); this.render();
+    showCtx(ev.clientX, ev.clientY, [
+      { label: t('edgeLabel') + '…', run: () => this.editEdge(id) },
+      { label: e.arrow === false ? t('arrowOn') : t('arrowOff'), run: () => { this.snap(); e.arrow = e.arrow === false; this.changed(); } },
+      { label: e.dashed ? t('solid') : t('dashed'), run: () => { this.snap(); e.dashed = !e.dashed; this.changed(); } },
+      { label: t('reverse'), run: () => { this.snap(); [e.from, e.to] = [e.to, e.from]; this.changed(); } },
+      '-', { label: t('delete'), run: () => this.removeSelection() }]);
+  }
+}
