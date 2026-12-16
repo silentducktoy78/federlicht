@@ -152,11 +152,12 @@ function build() {
   const side = h('aside', { class: 'bside' }); const head = h('div', { class: 'bhead' }); const tray = h('div', { class: 'tray' });
   const host = h('div', { class: isCanvasKind() ? 'bcanvas' : 'bpage ' + cur.kind });
   const detail = h('aside', { class: 'bdetail hidden' });
-  B.append(h('div', { class: 'bwrap' }, side, h('div', { class: 'bmain' }, head, tray, host), detail));
+  const grip = trayGrip(tray);
+  B.append(h('div', { class: 'bwrap' }, side, h('div', { class: 'bmain' }, head, tray, grip, host), detail));
   B.dataset.kind = cur.kind;
   if (detailId) drawDetail();
   if (!isCanvasKind()) {
-    tray.classList.add('hidden');
+    tray.classList.add('hidden'); grip.classList.add('hidden');
     drawSide(); drawHead();
     if (cur.kind === 'timeline') drawTimeline();
     else if (cur.kind === 'bible') drawBible();
@@ -238,6 +239,31 @@ function drawHead() {
   if (isStory) head.append(h('button', { onclick: async () => { const n = await prompt(t('place'), '', t('namePh')); if (n) { newEntity('location', n); emit('meta'); } } }, t('addLocation')));
   head.append(h('button', { onclick: (e) => showCtx(e.clientX, e.clientY + 10, [{ label: t('exportJson'), run: () => exportJson() }, { label: t('exportCsv'), run: () => exportCsv() }]) }, t('exportT') + ' ▾'));
   head.append(closeBtn());
+}
+// ---------- Leiste oben: Höhe per Ziehgriff ----------
+const TRAY_KEY = 'federlicht.trayHeight', TRAY_MIN = 34, TRAY_DEF = 68;
+function trayLimit(tray) { const main = tray.closest('.bmain'); return Math.max(TRAY_MIN, (main ? main.clientHeight : innerHeight) * 0.7); }
+function setTrayH(tray, px, save = true) {
+  const v = Math.round(Math.min(trayLimit(tray), Math.max(TRAY_MIN, px)));
+  tray.style.maxHeight = v + 'px';
+  if (save) try { localStorage.setItem(TRAY_KEY, String(v)); } catch (_) {}
+}
+function trayGrip(tray) {
+  let saved = TRAY_DEF; try { saved = +localStorage.getItem(TRAY_KEY) || TRAY_DEF; } catch (_) {}
+  requestAnimationFrame(() => setTrayH(tray, saved, false));
+  const g = h('div', { class: 'tray-grip', title: 'Ziehen: Leiste größer/kleiner · Doppelklick: alles zeigen / Standard' });
+  g.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('on');
+    const y0 = e.clientY, h0 = tray.getBoundingClientRect().height;
+    const move = (ev) => setTrayH(tray, h0 + ev.clientY - y0);
+    const up = () => { g.classList.remove('on'); g.removeEventListener('pointermove', move); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); };
+    g.addEventListener('pointermove', move); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+  });
+  g.addEventListener('dblclick', () => {
+    const now = tray.getBoundingClientRect().height, full = tray.scrollHeight + 2;
+    setTrayH(tray, now >= Math.min(full, trayLimit(tray)) - 4 ? TRAY_DEF : full);
+  });
+  return g;
 }
 function drawTray() {
   const tray = $('#board .tray'); if (!tray) return; tray.innerHTML = '';

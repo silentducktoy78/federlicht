@@ -271,7 +271,11 @@ body:not(.light) .cv-note { background: color-mix(in srgb, var(--nc) 70%, #2a2a2
 #ctx .mi.swatch { display: inline-flex; padding: 5px; } #ctx .mi.swatch .dot { width: 16px; height: 16px; }
 .cv-host, .cv-item { user-select: none; -webkit-user-select: none; }
 .cv-item .cv-text[contenteditable=true] { user-select: text; -webkit-user-select: text; cursor: text; }
-#board .tray { max-height: 68px; overflow-y: auto; }
+#board .tray { max-height: 68px; overflow-y: auto; border-bottom: 0; flex: none; }
+.tray-grip { flex: none; height: 9px; cursor: ns-resize; border-bottom: 1px solid var(--line); position: relative; touch-action: none; }
+.tray-grip::after { content: ''; position: absolute; left: 50%; top: 3px; width: 44px; height: 3px; margin-left: -22px; border-radius: 2px; background: var(--line); }
+.tray-grip:hover::after, .tray-grip.on::after { background: var(--muted); }
+.tray-grip.hidden { display: none; }
 
 /* ---------- Browser-Version ---------- */
 #geo { position: fixed; inset: 0; background: var(--bg); z-index: 45; display: flex; flex-direction: column; }
