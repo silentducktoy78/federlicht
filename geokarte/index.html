@@ -75,6 +75,11 @@ dialog h3{margin:0 0 12px;font-weight:600}
 .choice label:has(input:checked){border-color:var(--ink);background:var(--soft)}
 .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .unplaced li{font-size:14px}
+#overlayOpts{margin-top:8px}
+#overlayOpts:empty{display:none}
+.ovl{display:flex;gap:6px;align-items:flex-start;font:13px var(--sans);margin-top:4px;cursor:pointer}
+.ovl input{margin-top:2px}
+.ovl small{display:block;color:#666;font-size:11px;line-height:1.35}
 .scalebar{position:absolute;left:12px;bottom:12px;z-index:1000;background:#fffe;border:1px solid var(--line);font:12px var(--sans);padding:3px 8px;border-radius:3px;display:none}
 </style>
 </head>
@@ -88,6 +93,7 @@ dialog h3{margin:0 0 12px;font-weight:600}
         <button class="btn" id="newMap" title="Neue Karte">+ Neu</button>
       </div>
       <div class="row" id="mapOpts"></div>
+      <div id="overlayOpts"></div>
     </div>
 
     <div class="sec">

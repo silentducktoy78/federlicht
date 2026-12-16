@@ -152,6 +152,42 @@ const BASES = {
   topo: {name:"OpenTopoMap (Gelände)", url:"https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", attr:'Kartendaten &copy; OpenStreetMap-Mitwirkende, SRTM · Darstellung &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)', max:17},
 };
 
+/* Zuschaltbare Fachebenen über echten Karten (WMS) */
+const OVERLAYS = {
+  bergbau_sl: {
+    name: "Bergbau Saarland",
+    note: "Grubenfelder, Abbau, Halden, Absinkweiher, Schachtstandorte (Oberbergamt). Einzelne Stollen sind nicht öffentlich. Ab Zoom 14 nur vergrößert.",
+    url: "https://geoportal.saarland.de/arcgis/services/Internet/Bergbau_Internet/MapServer/WMSServer",
+    layers: [
+      "Bergwerkseigentum_Steinkohle_alles", "Grenzen_bergbaulicher_Einwirkungen",
+      "Abbauflaechen", "Abbaurichtung",
+      "Bergaufsicht_Saar", "Bergaufsicht_Saar_weitere_Betriebsflaechen",
+      "Bergaufsicht_Saar_Berghalden", "Bergaufsicht_Saar_Absinkweiher",
+      "Bergaufsicht_Saar_Wasserhaltung",
+      "Steinkohle", "Besucherbergwerke"
+    ].join(","),
+    attr: 'Bergbau: &copy; <a href="https://geoportal.saarland.de/">GDI-SL</a>, Oberbergamt des Saarlandes (CC BY 4.0)',
+    // Der Dienst zeichnet nur bis etwa 1:47.000 – darüber hinaus werden die Bilder von Zoom 13 vergrößert.
+    maxNativeZoom: 13,
+    opacity: 0.75,
+  },
+};
+let overlayLayers = {};
+function applyOverlays(){
+  const m = curMap();
+  for (const l of Object.values(overlayLayers)) map.removeLayer(l);
+  overlayLayers = {};
+  if (m.type !== "real") return;
+  if (!map.getPane("ovl")){ map.createPane("ovl"); map.getPane("ovl").style.zIndex = 250; } // über der Grundkarte, nicht ausgegraut
+  for (const [id, o] of Object.entries(OVERLAYS)){
+    if (!(m.overlays && m.overlays[id])) continue;
+    overlayLayers[id] = L.tileLayer.wms(o.url, {
+      layers: o.layers, format: "image/png", transparent: true, version: "1.3.0",
+      attribution: o.attr, opacity: o.opacity, maxNativeZoom: o.maxNativeZoom, maxZoom: (BASES[m.base]||BASES.osm).max, pane: "ovl",
+    }).addTo(map);
+  }
+}
+
 function buildMap(){
   if (map){ map.remove(); map = null; }
   const m = curMap();
@@ -167,6 +203,7 @@ function buildMap(){
     baseLayer = L.tileLayer(b.url, {attribution:b.attr, maxZoom:b.max}).addTo(map);
     map.setView(m.center || [49.3,7.0], m.zoom || 10);
     L.control.scale({imperial:false}).addTo(map);
+    applyOverlays();
   } else {
     if (m.image && m.image.src){
       const bounds = [[0,0],[m.image.h, m.image.w]];
@@ -300,7 +337,15 @@ function renderLists(){
       <label style="font:12px var(--sans);display:flex;gap:4px;align-items:center;white-space:nowrap"><input type="checkbox" id="grayChk" ${data.settings.gray?"checked":""}>Graustufen</label>`;
     document.getElementById("baseSel").onchange = e=>{ m.base = e.target.value; save(); buildMap(); };
     document.getElementById("grayChk").onchange = e=>{ data.settings.gray = e.target.checked; save(); document.getElementById("mapwrap").classList.toggle("gray", e.target.checked); };
-  } else {
+  }
+  const oo = document.getElementById("overlayOpts");
+  oo.innerHTML = m.type!=="real" ? "" : Object.entries(OVERLAYS).map(([id,o])=>
+    `<label class="ovl"><input type="checkbox" data-ovl="${id}" ${m.overlays&&m.overlays[id]?"checked":""}><span>${esc(o.name)}<small>${esc(o.note)}</small></span></label>`).join("");
+  oo.querySelectorAll("input[data-ovl]").forEach(cb=>cb.onchange = e=>{
+    m.overlays = Object.assign({}, m.overlays, {[cb.dataset.ovl]: e.target.checked});
+    save(); applyOverlays();
+  });
+  if (m.type!=="real"){
     mo.innerHTML = `<button class="btn ghost small" id="imgBtn">Bild ${m.image?"ersetzen":"laden"}</button>
       <span class="hint" style="margin:0">${m.scale?`1 Einheit = ${fmtKm(m.scale.kmPerUnit)}`:"Maßstab fehlt"}</span>`;
     document.getElementById("imgBtn").onclick = ()=>document.getElementById("fileImage").click();
