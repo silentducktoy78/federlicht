@@ -451,3 +451,24 @@ body:has(#board:not(.hidden)) #demobar, body:has(#geo:not(.hidden)) #demobar { d
 .arc-quote { font-family: var(--font); font-size: 13px; color: var(--text); background: var(--panel2); border-radius: 4px; padding: 6px 8px; display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
 @media (max-width: 900px) { .arc-wrap { flex-direction: column; } .arc-side { width: auto; border-left: 0; border-top: 1px solid var(--line); max-height: 45%; } }
 .arc-side input[type=range] { accent-color: var(--hl-comment-line); }
+
+/* Synonyme */
+#synpop { position: fixed; z-index: 85; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 26px rgba(0,0,0,.3); display: flex; flex-direction: column; font-size: 13px; overflow: hidden; }
+#synpop .syn-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+#synpop .syn-head b { color: var(--strong); font-size: 14px; }
+#synpop .syn-body { padding: 6px 10px 8px; overflow-y: auto; flex: 1; }
+#synpop .syn-filter { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 8px; }
+#synpop .syn-filter button { padding: 2px 8px; border-radius: 10px; border: 1px solid var(--line); font-size: 12px; }
+#synpop .syn-filter button.on { background: var(--panel2); color: var(--strong); border-color: var(--muted); }
+#synpop .syn-grp { margin: 6px 0 10px; }
+#synpop .syn-cat { margin-bottom: 3px; }
+#synpop .syn-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 3px; }
+#synpop .syn-row.rel { opacity: .85; }
+#synpop .syn-chip { background: var(--panel2); border: 1px solid transparent; color: var(--text); border-radius: 4px; padding: 2px 7px; cursor: pointer; font: inherit; }
+#synpop .syn-chip:hover { border-color: var(--muted); color: var(--strong); }
+#synpop .syn-chip.rel { background: transparent; border-color: var(--line); }
+#synpop .syn-chip i { color: var(--muted); font-size: 11px; }
+#synpop .syn-note { margin-bottom: 6px; }
+#synpop .syn-foot { border-top: 1px solid var(--line); padding: 7px 10px; display: flex; flex-direction: column; gap: 4px; }
+#synpop .syn-links { display: flex; gap: 12px; }
+#synpop .syn-links a, #synpop .syn-foot a { color: var(--text); }

@@ -1,6 +1,7 @@
 // Schreibfläche
 import { t } from './i18n.js';
 import { state, emit, saveText, mdToHtml, editorToMd, entity, entityRegex, paraKey, setPassageStatus, saveMeta, newEntity, addComment, commentTags, chapter } from './store.js';
+import { openSynonyms, wordRangeAt } from './synonyms.js';
 import { $, h, showCtx, prependCtx, pickEntity, toast, prompt } from './ui.js';
 import { threadFromText } from './arc.js';
 import { openViewer, openLinkInfo, kindLabel } from './sources.js';
@@ -321,6 +322,12 @@ export function initEditor() {
   e.addEventListener('drop', (ev) => ev.preventDefault());
 
   e.addEventListener('click', (ev) => {
+    if (ev.altKey && !ev.ctrlKey && !ev.metaKey) {
+      // Alt+Klick: Synonyme zum Wort unter dem Mauszeiger
+      const { pos } = hitAt(ev.clientX, ev.clientY); const wr = wordRangeAt(pos);
+      if (wr) { ev.preventDefault(); $('#tip').classList.add('hidden'); openSynonyms(wr, ev.clientX, ev.clientY, { editor: e, onReplace: () => syncFromEditor() }); }
+      return;
+    }
     if (!(ev.ctrlKey || ev.metaKey)) return;
     const { ent, cm, lk } = hitAt(ev.clientX, ev.clientY);
     if (lk && lk.length) { ev.preventDefault(); $('#tip').classList.add('hidden'); openLinkInfo(lk[0].link); }
@@ -339,6 +346,8 @@ export function initEditor() {
     const p = currentPara(); const pIdx = p ? paraIndexOf(p) : -1; const pKey = p ? paraKey(p.textContent) : '';
     const q = pos ? enclosingQ(pos.startContainer) : null;
     const items = [];
+    const synR = wordRangeAt(selText ? sel.getRangeAt(0) : pos);
+    if (synR) { items.push({ label: t('ctxSynonyms') + ' „' + synR.toString().slice(0, 24) + '“  (Alt+Klick)', run: () => openSynonyms(synR, ev.clientX, ev.clientY, { editor: e, onReplace: () => syncFromEditor() }) }); items.push('-'); }
     if (ent) {
       const en = entity(ent.entityId);
       items.push({ label: t('ctxOpen') + en.name, color: en.color, run: () => api.openEntity(en.id) });

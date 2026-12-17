@@ -9,15 +9,6 @@ Gesammelte Wünsche, die umgesetzt werden, wenn Zeit (und Claude-Kontingent) üb
 - Ziele und Motivationen einer Figur getrennt erfassen: **ausgesprochene** (was die Figur sagt bzw. andere wissen) und **verdeckte** (was sie wirklich antreibt, ggf. ihr selbst unbewusst).
 - In der Figurenansicht beide Spalten nebeneinander, damit Widersprüche sichtbar werden.
 
-### Synonyme im Editor (gewünscht 16.12.2026)
-
-- Alt+Klick auf ein Wort (und Eintrag im Rechtsklick-Menü) öffnet ein kleines Fenster mit Synonymen, nach Bedeutungen gruppiert.
-- Umfangreich, auch seltene Wörter; Marken *gehoben* / *umgangssprachlich* aus OpenThesaurus (`level`), Filter danach.
-- Klick ersetzt das Wort (Strg+Z rückgängig), Umschalt+Klick zeigt die Synonyme des Synonyms.
-- Links unten: DWDS, Duden, Wiktionary, OpenThesaurus. Quellenhinweis „OpenThesaurus“ fest im Fenster (Nutzungsbedingung).
-- Quelle: `https://www.openthesaurus.de/synonyme/search?q=…&format=application/json&baseform=true&supersynsets=true&subsynsets=true` – von GitHub Pages aus abrufbar (getestet 16.12.2026), höchstens 60 Abfragen/Minute, daher zwischenspeichern.
-- Grenzen: Synonyme kommen in der Grundform (Endung anpassen); echte Häufigkeit („selten“) liefert OpenThesaurus nicht.
-
 ### Kaffeepause mit Dankeschön-Kaffee (gewünscht 16.12.2026)
 
 - **Kaffeetasse:** kleine, stilisierte Tasse oben links in der oberen Leiste, passend zu den übrigen Strich-Icons.
@@ -51,6 +42,22 @@ Gesammelte Wünsche, die umgesetzt werden, wenn Zeit (und Claude-Kontingent) üb
 Quellen: [Addis Fortune, 16.03.2025: Straßenkaffee 25 Birr](https://addisfortune.news/brews-feel-heat-of-spiraling-prices) · [Wechselkurs EUR/ETB](https://www.exchange-rates.org/converter/eur-etb)
 
 ## Erledigt
+
+### Sicherungen vor jeder Sitzung (gewünscht 17.12.2026, umgesetzt 17.12.2026)
+
+- Beim Öffnen eines Projekts entsteht `Sicherungen/JJJJ-MM-TT_HHMM.json` mit allen Texten (Projekt-JSONs, Kapitel). Bilder und Quellen nicht.
+- Keine neue Sicherung, wenn die letzte jünger als 30 Minuten ist (Neuladen).
+- Aufbewahrung: alles aus 7 Tagen, mindestens die letzten 3.
+- Optionen → Sicherungen: Liste, Herunterladen, Wiederherstellen (vorher automatische Sicherung des aktuellen Stands), „Jetzt sichern“.
+
+### Synonyme im Editor (gewünscht 16.12.2026, umgesetzt 17.12.2026)
+
+- Alt+Klick auf ein Wort (und Eintrag im Rechtsklick-Menü) öffnet ein kleines Fenster mit Synonymen, nach Bedeutungen gruppiert.
+- Umfangreich, auch seltene Wörter; Marken *gehoben* / *umgangssprachlich* aus OpenThesaurus (`level`), Filter danach.
+- Klick ersetzt das Wort (Strg+Z rückgängig), Umschalt+Klick zeigt die Synonyme des Synonyms.
+- Links unten: DWDS, Duden, Wiktionary, OpenThesaurus. Quellenhinweis „OpenThesaurus“ fest im Fenster (Nutzungsbedingung).
+- Quelle: `https://www.openthesaurus.de/synonyme/search?q=…&format=application/json&baseform=true&supersynsets=true&subsynsets=true` – von GitHub Pages aus abrufbar (getestet 16.12.2026), höchstens 60 Abfragen/Minute, daher zwischenspeichern.
+- Grenzen: Synonyme kommen in der Grundform (Endung anpassen); echte Häufigkeit („selten“) liefert OpenThesaurus nicht.
 
 ### Story Arc als Spannungskurve (gewünscht 16.12.2026, umgesetzt 16.12.2026)
 

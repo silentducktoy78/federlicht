@@ -5,6 +5,7 @@ import { ensureProject, loadProject as readProject, kindOf } from './project-io.
 import { localSupported, pickLocalFolder, openLocal, NeedsPermission } from './backend-local.js';
 import * as od from './backend-onedrive.js';
 import { isDemo, openDemo, resetDemo, demoName } from './backend-demo.js';
+import { makeBackup, listBackups, readBackup, restoreBackup } from './backup.js';
 
 const SETTINGS_KEY = 'federlicht-settings';
 let fs = null, dir = null;
@@ -14,7 +15,10 @@ let externalCb = null, sourcesCb = null;
 const queue = new Map();      // rel -> {content, binary}
 const lastWritten = new Map(); // rel -> Text, um eigene Änderungen beim Abgleich zu erkennen
 let running = false, failCount = 0;
+let backupGate = null; // Schreiben wartet, bis die Sicherung zu Sitzungsbeginn fertig ist
+let frozen = false;     // nach dem Wiederherstellen nichts mehr schreiben, bis neu geladen ist
 function enqueue(rel, content, binary = false) {
+  if (frozen) return Promise.resolve();
   queue.set(rel, { content, binary });
   if (!binary) lastWritten.set(rel, content);
   setSaveState();
@@ -23,6 +27,7 @@ function enqueue(rel, content, binary = false) {
 async function pump() {
   if (running) return; running = true;
   try {
+    if (backupGate) await backupGate;
     while (queue.size && fs) {
       const [rel, job] = queue.entries().next().value;
       const target = fs;
@@ -133,6 +138,9 @@ async function loadProject(d) {
     for (const [k, v] of Object.entries({ 'projekt.json': data.project, 'kommentare.json': data.comments, 'quellen.json': data.links })) lastWritten.set(k, JSON.stringify(v, null, 2));
     tags = await snapshot().catch(() => new Map());
     startPolling();
+    const myFs = fs;
+    backupGate = makeBackup(myFs).catch(e => { console.warn('Sicherung', e); toast('Sicherung konnte nicht angelegt werden: ' + (e.message || e)); })
+      .finally(() => { backupGate = null; if (fs === myFs && queue.size) pump(); });
     return data;
   } catch (e) {
     console.error(e); toast('Projekt konnte nicht geöffnet werden: ' + (e.message || e));
@@ -366,7 +374,43 @@ function describeDir(d) {
   return { name: d.split(/[\\/]/).pop(), where: d };
 }
 function optionsExtra() {
-  return [h('div', { class: 'lbl', style: { marginTop: '22px' } }, 'Microsoft-Konto (OneDrive)'), clientIdForm(() => toast('Gespeichert'))];
+  return [backupSection(), h('div', { class: 'lbl', style: { marginTop: '22px' } }, 'Microsoft-Konto (OneDrive)'), clientIdForm(() => toast('Gespeichert'))];
+}
+
+// ---------- Sicherungen (Optionen) ----------
+function backupSection() {
+  const box = h('div', { class: 'backup-list' });
+  const wrap = h('div', {}, h('div', { class: 'lbl', style: { marginTop: '22px' } }, 'Sicherungen'),
+    h('div', { class: 'muted small', style: { marginBottom: '6px', lineHeight: 1.5 } }, 'Bei jedem Öffnen des Projekts entsteht eine Sicherung aller Texte (Kapitel, Projekt, Kommentare, Quellen, Karten) im Ordner „Sicherungen“. Aufbewahrt: alles aus 7 Tagen, mindestens die letzten 3.'),
+    box);
+  const fmt = (b) => new Date(b.time).toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const draw = async () => {
+    box.innerHTML = '';
+    if (!fs || fs.kind === 'demo') { box.append(h('div', { class: 'muted small' }, 'Im Demo-Projekt gibt es keine Sicherungen.')); return; }
+    box.append(h('div', { class: 'muted small' }, 'Lade …'));
+    let list; try { list = await listBackups(fs); } catch (e) { box.innerHTML = ''; box.append(h('div', { class: 'muted small' }, e.message)); return; }
+    box.innerHTML = '';
+    if (!list.length) box.append(h('div', { class: 'muted small' }, 'Noch keine Sicherung vorhanden.'));
+    for (const b of list) box.append(h('div', { class: 'row', style: { alignItems: 'center', gap: '8px', margin: '3px 0' } },
+      h('span', { style: { flex: 1 } }, fmt(b), b.name.includes('vor-wiederherstellen') ? h('span', { class: 'muted small' }, '  (vor Wiederherstellen)') : null, h('span', { class: 'muted small' }, '  ' + Math.max(1, Math.round(b.size / 1024)) + ' KB')),
+      h('button', { class: 'plain small', onclick: async () => { try { const d = await readBackup(fs, b.rel); download(URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })), (fs.name || 'Projekt') + ' Sicherung ' + b.name); } catch (e) { toast(e.message); } } }, 'Herunterladen'),
+      h('button', { class: 'plain small', onclick: () => restore(b, fmt(b)) }, 'Wiederherstellen')));
+    box.append(h('div', { class: 'row', style: { marginTop: '6px' } }, h('button', { class: 'small', onclick: async () => { try { await pump(); const n = await makeBackup(fs, { force: true }); toast(n ? 'Sicherung angelegt' : 'Nichts zu sichern'); draw(); } catch (e) { toast(e.message); } } }, 'Jetzt sichern')));
+  };
+  const restore = async (b, when) => {
+    const { confirmBox } = await import('../ui.js');
+    if (!await confirmBox(`Den Stand vom ${when} wiederherstellen? Alle Kapitel und Projektdaten werden durch diese Sicherung ersetzt. Der aktuelle Stand wird vorher noch gesichert.`, 'Wiederherstellen')) return;
+    try {
+      await pump(); if (queue.size) throw new Error('Es gibt noch ungespeicherte Änderungen – bitte kurz warten und erneut versuchen.');
+      toast('Stelle wieder her …');
+      const n = await restoreBackup(fs, b.rel);
+      frozen = true; queue.clear(); clearInterval(pollTimer);
+      toast(n + ' Dateien wiederhergestellt – Federlicht lädt neu …');
+      setTimeout(() => location.reload(), 900);
+    } catch (e) { toast('Wiederherstellen fehlgeschlagen: ' + (e.message || e)); }
+  };
+  draw();
+  return wrap;
 }
 
 const json = (v) => JSON.stringify(v, null, 2);
