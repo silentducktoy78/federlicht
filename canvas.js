@@ -110,20 +110,51 @@ export class CanvasView {
     return el;
   }
   rectOf(id) { const it = this.byId(id); if (!it) return null; const el = this.els && this.els.get(id); return { x: it.x, y: it.y, w: el ? el.offsetWidth || it.w : it.w, h: el ? el.offsetHeight || it.h : it.h }; }
+  // Bogen: bend = Abstand der Kurvenmitte von der geraden Verbindung (positiv = links in Pfeilrichtung)
+  edgeGeom(a, b, bend) {
+    const ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
+    const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+    const mx = (ax + bx) / 2, my = (ay + by) / 2;
+    return { curved: Math.abs(bend) >= 1, mx, my, nx, ny, cx: mx + 2 * nx * bend, cy: my + 2 * ny * bend };
+  }
   drawEdges(temp = null) {
     [...this.svg.querySelectorAll('g')].forEach(g => g.remove());
     this.world.querySelectorAll('.cv-elabel').forEach(x => x.remove());
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     const clip = (r, tx, ty) => { const cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = tx - cx, dy = ty - cy; if (!dx && !dy) return [cx, cy]; const s = Math.min(Math.abs((r.w / 2) / (dx || 1e-9)), Math.abs((r.h / 2) / (dy || 1e-9))); return [cx + dx * Math.min(s, 1), cy + dy * Math.min(s, 1)]; };
+    // Mehrere Pfeile zwischen denselben Elementen fächern automatisch auf
+    const groups = new Map();
+    for (const e of this.edges()) { const k = [e.from, e.to].sort().join('|'); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
+    const autoBend = (e) => {
+      const grp = groups.get([e.from, e.to].sort().join('|')); const n = grp.length; if (n < 2) return 0;
+      const o = (grp.indexOf(e) - (n - 1) / 2) * 46;
+      return e.from <= e.to ? o : -o; // Normale dreht sich mit der Richtung -> Vorzeichen angleichen
+    };
     for (const e of this.edges()) {
       const a = this.rectOf(e.from), b = this.rectOf(e.to); if (!a || !b) continue;
-      const [x1, y1] = clip(a, b.x + b.w / 2, b.y + b.h / 2), [x2, y2] = clip(b, a.x + a.w / 2, a.y + a.h / 2);
-      const d = `M${x1},${y1} L${x2},${y2}`;
+      const g0 = this.edgeGeom(a, b, e.bend ?? autoBend(e));
+      let d, lx, ly;
+      if (!g0.curved) {
+        const [x1, y1] = clip(a, b.x + b.w / 2, b.y + b.h / 2), [x2, y2] = clip(b, a.x + a.w / 2, a.y + a.h / 2);
+        d = `M${x1},${y1} L${x2},${y2}`; lx = (x1 + x2) / 2; ly = (y1 + y2) / 2;
+      } else {
+        const [x1, y1] = clip(a, g0.cx, g0.cy), [x2, y2] = clip(b, g0.cx, g0.cy);
+        d = `M${x1},${y1} Q${g0.cx},${g0.cy} ${x2},${y2}`;
+        lx = 0.25 * x1 + 0.5 * g0.cx + 0.25 * x2; ly = 0.25 * y1 + 0.5 * g0.cy + 0.25 * y2;
+      }
       const vis = document.createElementNS('http://www.w3.org/2000/svg', 'path'); vis.setAttribute('d', d); vis.setAttribute('class', 'vis' + (this.selEdge === e.id ? ' sel' : '') + (e.dashed ? ' dashed' : ''));
       if (e.arrow !== false) vis.setAttribute('marker-end', 'url(#cvArrow)');
       const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path'); hit.setAttribute('d', d); hit.setAttribute('class', 'hit'); hit.dataset.edge = e.id;
       g.append(vis, hit);
-      if (e.label) this.world.append(h('div', { class: 'cv-elabel' + (this.selEdge === e.id ? ' sel' : ''), 'data-edge': e.id, style: { left: (x1 + x2) / 2 + 'px', top: (y1 + y2) / 2 + 'px' } }, e.label));
+      if (e.label) this.world.append(h('div', { class: 'cv-elabel' + (this.selEdge === e.id ? ' sel' : ''), 'data-edge': e.id, style: { left: lx + 'px', top: ly + 'px' } }, e.label));
+      if (this.selEdge === e.id) {
+        // Anfasser zum Biegen/Verschieben des Pfeils (sitzt neben einem Label, damit beides greifbar bleibt)
+        const hy = e.label ? ly + 18 : ly;
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', lx); c.setAttribute('cy', hy); c.setAttribute('r', 7); c.setAttribute('class', 'cv-bend'); c.dataset.bend = e.id;
+        const tt = document.createElementNS('http://www.w3.org/2000/svg', 'title'); tt.textContent = t('edgeBendHint'); c.append(tt);
+        g.append(c);
+      }
     }
     if (temp) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', `M${temp[0]},${temp[1]} L${temp[2]},${temp[3]}`); p.setAttribute('class', 'vis temp'); g.append(p); }
     this.svg.append(g);
@@ -140,6 +171,7 @@ export class CanvasView {
       const p = this.toWorld(e.clientX, e.clientY);
       if (e.button === 1 || (e.button === 0 && this.spaceDown)) { drag = { mode: 'pan', sx: e.clientX, sy: e.clientY, v: { ...this.view } }; host.setPointerCapture(e.pointerId); return; }
       if (e.button !== 0) return;
+      if (e.target.dataset && e.target.dataset.bend) { const ed = this.edges().find(x => x.id === e.target.dataset.bend); if (ed) { drag = { mode: 'bend', e: ed, moved: false }; host.setPointerCapture(e.pointerId); return; } }
       const itEl = e.target.closest('.cv-item'); const it = itEl && this.byId(itEl.dataset.id);
       const edgeId = (e.target.dataset && e.target.dataset.edge) || (e.target.closest('.cv-elabel') && e.target.closest('.cv-elabel').dataset.edge);
       if (it && (e.target.closest('.cv-conn') || (this.tool === 'connect' && it.type !== 'frame'))) { drag = { mode: 'conn', from: it.id }; host.setPointerCapture(e.pointerId); return; }
@@ -184,6 +216,13 @@ export class CanvasView {
       } else if (drag.mode === 'resize') {
         drag.it.w = Math.max(60, Math.round(drag.w + p.x - drag.sx)); drag.it.h = Math.max(30, Math.round(drag.h + p.y - drag.sy));
         const el = this.els.get(drag.it.id); el.style.width = drag.it.w + 'px'; el.style.height = drag.it.h + 'px'; this.drawEdges();
+      } else if (drag.mode === 'bend') {
+        const a = this.rectOf(drag.e.from), b = this.rectOf(drag.e.to); if (!a || !b) return;
+        if (!drag.moved) { this.snap(); drag.moved = true; }
+        const g0 = this.edgeGeom(a, b, 0);
+        let bend = Math.round((p.x - g0.mx) * g0.nx + (p.y - g0.my) * g0.ny);
+        if (Math.abs(bend) < 8) bend = 0; // rastet als Gerade ein
+        drag.e.bend = bend; this.drawEdges();
       } else if (drag.mode === 'conn') {
         const r = this.rectOf(drag.from); this.drawEdges([r.x + r.w / 2, r.y + r.h / 2, p.x, p.y]);
       } else if (drag.mode === 'marquee') {
@@ -198,6 +237,7 @@ export class CanvasView {
       if (d.mode === 'pan') this.saveView();
       else if (d.mode === 'move') { if (d.moved) this.changed(); }
       else if (d.mode === 'resize') this.changed();
+      else if (d.mode === 'bend') { if (d.moved) this.changed(); }
       else if (d.mode === 'vmove') {
         d.el.style.transform = ''; d.el.classList.remove('dragging');
         if (d.moved && this.o.onDropVirtual) { const tgt = this.targetAt(e.clientX, e.clientY, d.it.id); this.o.onDropVirtual(d.it, p, tgt); }
@@ -331,7 +371,9 @@ export class CanvasView {
       { label: t('edgeCustom'), run: () => this.editEdge(id) },
       { label: e.arrow === false ? t('arrowOn') : t('arrowOff'), run: () => { this.snap(); e.arrow = e.arrow === false; this.changed(); } },
       { label: e.dashed ? t('solid') : t('dashed'), run: () => { this.snap(); e.dashed = !e.dashed; this.changed(); } },
-      { label: t('reverse'), run: () => { this.snap(); [e.from, e.to] = [e.to, e.from]; this.changed(); } },
+      { label: t('reverse'), run: () => { this.snap(); [e.from, e.to] = [e.to, e.from]; if (e.bend) e.bend = -e.bend; this.changed(); } },
+      { label: t('edgeStraight'), run: () => { this.snap(); e.bend = 0; this.changed(); } },
+      { label: t('edgeAutoBend'), run: () => { this.snap(); delete e.bend; this.changed(); } },
       '-', { label: t('delete'), run: () => this.removeSelection() }]);
   }
 }

@@ -224,6 +224,7 @@ body:not(.light) #artBg { mix-blend-mode: luminosity; }
 .cv-edges { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 2; }
 .cv-edges path.vis { stroke: color-mix(in srgb, var(--muted) 70%, var(--text)); stroke-width: 2; fill: none; } .cv-edges path.vis.dashed { stroke-dasharray: 6 5; }
 .cv-edges path.vis.sel { stroke: var(--strong); stroke-width: 2.2; } .cv-edges path.vis.temp { stroke-dasharray: 4 4; stroke: var(--strong); }
+.cv-edges circle.cv-bend { fill: var(--panel); stroke: var(--strong); stroke-width: 2; pointer-events: all; cursor: move; }
 .cv-edges path.hit { stroke: transparent; stroke-width: 14; fill: none; pointer-events: stroke; cursor: pointer; }
 .cv-elabel { position: absolute; transform: translate(-50%, -50%); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; font-size: 12px; color: var(--text); white-space: nowrap; z-index: 3; cursor: pointer; }
 .cv-elabel.sel { border-color: var(--strong); }
