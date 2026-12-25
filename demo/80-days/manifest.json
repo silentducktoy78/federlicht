@@ -1,6 +1,6 @@
 {
  "name": "Around the World in Eighty Days",
- "version": "2026-12-24d",
+ "version": "2026-12-25a",
  "files": [
   "README.md",
   "geokarten.json",
@@ -51,9 +51,12 @@
   "sitzungen.json"
  ],
  "shared": {
+  "quellen/Figuren/Andrew Stuart/Konzeptart/Andrew Stuart.webp": "80-tage/quellen/Figuren/Andrew Stuart/Konzeptart/Andrew Stuart.webp",
   "quellen/Figuren/Aouda/Konzeptart/Aouda.webp": "80-tage/quellen/Figuren/Aouda/Konzeptart/Aouda.webp",
+  "quellen/Figuren/Captain Speedy/Konzeptart/Captain Speedy.webp": "80-tage/quellen/Figuren/Kapitän Speedy/Konzeptart/Kapitän Speedy.webp",
   "quellen/Figuren/Colonel Stamp Proctor/Konzeptart/Colonel Stamp Proctor.webp": "80-tage/quellen/Figuren/Oberst Stamp Proctor/Konzeptart/Oberst Stamp Proctor.webp",
   "quellen/Figuren/Fix/Konzeptart/Fix.webp": "80-tage/quellen/Figuren/Fix/Konzeptart/Fix.webp",
+  "quellen/Figuren/John Bunsby/Konzeptart/John Bunsby.webp": "80-tage/quellen/Figuren/John Bunsby/Konzeptart/John Bunsby.webp",
   "quellen/Figuren/Kiouni/Konzeptart/Kiouni in the jungle.webp": "80-tage/quellen/Figuren/Kiouni/Konzeptart/Kiouni im Dschungel.webp",
   "quellen/Figuren/Passepartout/Konzeptart/Passepartout.webp": "80-tage/quellen/Figuren/Passepartout/Konzeptart/Passepartout.webp",
   "quellen/Figuren/Phileas Fogg/Konzeptart/Phileas Fogg.webp": "80-tage/quellen/Figuren/Phileas Fogg/Konzeptart/Phileas Fogg.webp",

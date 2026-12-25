@@ -1,6 +1,6 @@
 {
  "name": "Reise um die Erde in 80 Tagen",
- "version": "2026-12-24d",
+ "version": "2026-12-25a",
  "files": [
   "LIESMICH.md",
   "geokarten.json",
@@ -47,8 +47,11 @@
   "papierkorb.json",
   "projekt.json",
   "quellen.json",
+  "quellen/Figuren/Andrew Stuart/Konzeptart/Andrew Stuart.webp",
   "quellen/Figuren/Aouda/Konzeptart/Aouda.webp",
   "quellen/Figuren/Fix/Konzeptart/Fix.webp",
+  "quellen/Figuren/John Bunsby/Konzeptart/John Bunsby.webp",
+  "quellen/Figuren/Kapitän Speedy/Konzeptart/Kapitän Speedy.webp",
   "quellen/Figuren/Kiouni/Konzeptart/Kiouni im Dschungel.webp",
   "quellen/Figuren/Oberst Stamp Proctor/Konzeptart/Oberst Stamp Proctor.webp",
   "quellen/Figuren/Passepartout/Konzeptart/Passepartout.webp",
