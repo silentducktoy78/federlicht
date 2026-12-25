@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
-<title>Federlicht – ein ruhiger Ort zum Schreiben</title>
-<meta name="description" content="Federlicht ist eine ablenkungsarme Schreib-App für Romane im Browser: Kapitel, Figuren, Orte, Story Arc, Boards und Karten. Deine Texte bleiben deine Dateien, im eigenen Ordner oder im OneDrive.">
+<title>Federlicht – kostenlose Schreib-App für Romane im Browser</title>
+<meta name="description" content="Kostenlose Schreib-App für Romane: Kapitel, Figuren, Story Arc, Zeitleiste und Karten. Ohne Anmeldung, ohne eingebaute KI, deine Texte bleiben deine Dateien.">
+<link rel="canonical" href="https://federlicht.eu/">
 <meta property="og:title" content="Federlicht – ein ruhiger Ort zum Schreiben">
 <meta property="og:description" content="Ablenkungsarme Schreib-App für Romane, im Browser. Mit Demo-Projekt: Jules Vernes „Reise um die Erde in 80 Tagen“.">
 <meta property="og:image" content="https://federlicht.eu/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://federlicht.eu/">
+<meta property="og:site_name" content="Federlicht">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="de" href="https://federlicht.eu/">
 <link rel="alternate" hreflang="en" href="https://federlicht.eu/en/">
 <link rel="alternate" hreflang="es" href="https://federlicht.eu/es/">
@@ -20,6 +27,40 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "Federlicht",
+   "url": "https://federlicht.eu/"
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Federlicht",
+   "url": "https://federlicht.eu/",
+   "description": "Kostenlose Schreib-App für Romane: Kapitel, Figuren, Story Arc, Zeitleiste und Karten. Ohne Anmeldung, ohne eingebaute KI, deine Texte bleiben deine Dateien.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "image": "https://federlicht.eu/img/og.jpg",
+   "inLanguage": [
+    "de",
+    "en",
+    "es",
+    "it",
+    "fr"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <nav class="langs" aria-label="Sprache"><span aria-current="page">Deutsch</span> <a href="en/" hreflang="en" lang="en">English</a> <a href="es/" hreflang="es" lang="es">Español</a> <a href="it/" hreflang="it" lang="it">Italiano</a> <a href="fr/" hreflang="fr" lang="fr">Français</a></nav>
@@ -28,7 +69,7 @@
   <img class="art" src="img/feder-binaer.webp" width="1774" height="887"
        alt="Kohlezeichnung einer Schreibfeder, deren Spitze sich in Reihen aus Einsen und Nullen auflöst">
   <div class="intro">
-    <p class="kicker">SCHREIB-APP · IM BROWSER</p>
+    <p class="kicker">SCHREIB-APP FÜR ROMANE · IM BROWSER</p>
     <h1>Federlicht</h1>
     <p class="pron"><a href="#name" aria-label="Aussprache und Herkunft des Namens"><span class="ipa">[ˈfeːdɐˌlɪçt]</span></a></p>
     <p class="tagline">Ein ruhiger Ort zum Schreiben.</p>
@@ -37,7 +78,7 @@
       <a class="btn primary" href="app.html?demo&amp;lang=de">Demo mit Rundgang</a>
       <a class="btn" href="app.html">Federlicht öffnen</a>
     </div>
-    <p class="note">Ohne Anmeldung, ohne Installation. Die Demo ist Jules Vernes „Reise um die Erde in 80 Tagen“.</p>
+    <p class="note">Kostenlos, ohne Anmeldung, ohne Installation, ohne eingebaute KI. Die Demo ist Jules Vernes „Reise um die Erde in 80 Tagen“.</p>
   </div>
 </header>
 
@@ -46,17 +87,17 @@
 <section>
   <h2>Was Federlicht kann</h2>
   <div class="features">
-    <div class="feature"><span class="bits">001</span><b>Schreiben ohne Ablenkung</b>
+    <div class="feature"><span class="bits">001</span><h3>Schreiben ohne Ablenkung</h3>
       <p>Ruhige Schreibfläche im Stil eines E-Book-Readers. Vollbild, Fokus- und Schreibmaschinenmodus, hell oder dunkel, Vorlesen und Diktat. Und eine Kaffeetasse für die Pause.</p></div>
-    <div class="feature"><span class="bits">010</span><b>Figuren mit Tiefe</b>
+    <div class="feature"><span class="bits">010</span><h3>Figuren mit Tiefe</h3>
       <p>Wünsche, Ängste, Stimme und Herkunft jeder Figur, dazu Orte, Gegenstände und Tags. Federlicht erkennt die Namen im Text und zeigt, wer in der Szene ist.</p></div>
-    <div class="feature"><span class="bits">011</span><b>Story Arc und Boards</b>
+    <div class="feature"><span class="bits">011</span><h3>Story Arc und Boards</h3>
       <p>Spannungskurve zum Ziehen, Fäden von der Vorbereitung zur Einlösung, eine Zeitleiste mit Vorgeschichte. Und freie Boards für Beziehungen, Ideen und Bilder.</p></div>
-    <div class="feature"><span class="bits">100</span><b>Karten</b>
+    <div class="feature"><span class="bits">100</span><h3>Karten</h3>
       <p>Echte Karten oder eigene Fantasy-Karten. Orte markieren, Wege einzeichnen, Strecken messen und Reisezeiten schätzen, je nach Fortbewegung und Gelände.</p></div>
-    <div class="feature"><span class="bits">101</span><b>Notizen, Glossar, Quellen</b>
-      <p>Anmerkungen und Aufgaben direkt am Text, ein Glossar mit Worterklärungen, Belege aus PDFs und Bildern. Auch Claude kann mitlesen und kommentieren.</p></div>
-    <div class="feature"><span class="bits">110</span><b>Deine Dateien</b>
+    <div class="feature"><span class="bits">101</span><h3>Notizen, Glossar, Quellen</h3>
+      <p>Anmerkungen und Aufgaben direkt am Text, ein Glossar mit Worterklärungen, Belege aus PDFs und Bildern. Wenn du möchtest, kann auch Claude mitlesen und kommentieren.</p></div>
+    <div class="feature"><span class="bits">110</span><h3>Deine Dateien</h3>
       <p>Alles liegt als Markdown und JSON in einem Ordner, auf dem Rechner oder im OneDrive und SharePoint. Export als Word-Datei, Papierkorb für alles Gelöschte.</p></div>
   </div>
 </section>

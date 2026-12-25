@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /demo/
+Disallow: /*.md$
+
+Sitemap: https://federlicht.eu/sitemap.xml

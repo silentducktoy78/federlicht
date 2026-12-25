@@ -32,6 +32,7 @@ Reines HTML/JavaScript ohne Build-Schritt. `index.html` ist die Startseite, `app
 | `tour.js` | Geführter Rundgang |
 | `splash.js` | Startbild mit Schriftzug beim Aufruf mit geöffnetem Projekt |
 | `pause.js` | Pausenscreen: Feder mit Nullen und Wasserwellen (WebGL), hält die Schreibsitzung an |
+| `robots.txt`, `sitemap.xml` | Für Suchmaschinen; neue Seiten in `sitemap.xml` eintragen. App, Anmeldung und Karte tragen `noindex`, gefunden werden soll die Startseite |
 | `app.webmanifest` | Macht Federlicht als App installierbar (Startbildschirm, ohne Adressleiste); Symbole `img/app-*.png` |
 | `demo/80-tage/` | Demo-Projekt „Reise um die Erde in 80 Tagen“ (gemeinfrei, Kap. 1–3 im Volltext) |
 | `demo/80-days/`, `80-dias/`, `80-giorni/`, `80-jours/` | Dasselbe Demo-Projekt auf Englisch, Spanisch, Italienisch, Französisch; die Bilder kommen aus `80-tage/` (`shared` im Manifest) |
