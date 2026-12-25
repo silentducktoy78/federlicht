@@ -1,7 +1,7 @@
 # Technische Einrichtung der Microsoft-Anmeldung
 
 Nur nötig, wenn du Federlicht **selbst hostest** oder eine **eigene App-Registrierung** verwenden willst, etwa in einer Firma.
-Wer einfach mit Federlicht schreiben möchte, braucht das nicht: [Federlicht mit OneDrive verbinden](https://silentducktoy78.github.io/federlicht/anleitung.html).
+Wer einfach mit Federlicht schreiben möchte, braucht das nicht: [Federlicht mit OneDrive verbinden](https://federlicht.eu/anleitung.html).
 
 ## 1. App registrieren
 
@@ -16,7 +16,7 @@ Wer einfach mit Federlicht schreiben möchte, braucht das nicht: [Federlicht mit
      (so können sich private Konten **und** Firmen- oder Schulkonten anmelden).
    - **Umleitungs-URI:** Plattform **Single-Page-Webanwendung (SPA)**, Adresse
      `https://<deine-adresse>/auth-redirect.html`, also die Adresse deiner Fassung von Federlicht
-     (für die gehostete Fassung `https://silentducktoy78.github.io/federlicht/auth-redirect.html`)
+     (für die gehostete Fassung `https://federlicht.eu/auth-redirect.html`)
 4. **Registrieren** klicken.
 5. Auf der Übersichtsseite die **Anwendungs-ID (Client-ID)** kopieren.
 
