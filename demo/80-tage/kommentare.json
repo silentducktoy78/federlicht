@@ -1,0 +1,134 @@
+[
+ {
+  "id": "c-demo-1",
+  "chapterId": "k-01",
+  "quote": "Phileas Fogg war Mitglied des Reformclubs, nichts weiter.",
+  "text": "Starker Einzeiler nach der langen Aufzählung: erst alles, was Fogg nicht ist, dann der trockene Schluss. #stil",
+  "tags": [
+   "stil"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": []
+ },
+ {
+  "id": "c-demo-2",
+  "chapterId": "k-01",
+  "quote": "vierundachtzig anstatt sechsundachtzig Grad Fahrenheit",
+  "text": "Ein einziges konkretes Detail zeigt Foggs Pedanterie besser als jede Behauptung. Für eigene Figuren merken. #figur",
+  "tags": [
+   "figur"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": [
+   "c-fogg",
+   "c-forster"
+  ]
+ },
+ {
+  "id": "c-demo-3",
+  "chapterId": "k-02",
+  "quote": "Eine wahre Maschine!",
+  "text": "Schöne Ironie: Passepartout sucht Ruhe und bekommt die rasanteste Reise seines Lebens. #spannung",
+  "tags": [
+   "spannung"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": [
+   "c-passepartout"
+  ]
+ },
+ {
+  "id": "c-demo-4",
+  "chapterId": "k-03",
+  "quote": "In achtzig Tagen nur",
+  "text": "Wendepunkt: Hier wird aus Plauderei eine Wette. Ab hier tickt die Uhr. #struktur",
+  "tags": [
+   "struktur"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": []
+ },
+ {
+  "id": "c-demo-5",
+  "chapterId": "k-03",
+  "quote": "Es giebt nichts Unvorhergesehenes",
+  "text": "Das Motto des Romans. Alles Weitere ist der Gegenbeweis. #thema #todo Leitmotiv im Story-Arc markieren",
+  "tags": [
+   "thema",
+   "todo"
+  ],
+  "author": "claude",
+  "done": true,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": [],
+  "doneAt": "2026-12-22T08:00:00Z"
+ },
+ {
+  "id": "c-demo-6",
+  "chapterId": "k-37",
+  "quote": "",
+  "text": "Die Auflösung über die Datumsgrenze früh vorbereiten, siehe Board „Der gewonnene Tag“. #todo",
+  "tags": [
+   "todo"
+  ],
+  "author": "demo",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": [
+   "i-uhr"
+  ]
+ },
+ {
+  "id": "c-demo-7",
+  "chapterId": null,
+  "quote": "",
+  "text": "Freie Notiz ohne Kapitel: Was wäre, wenn Fix die Reise erzählt? Ein ganzer Roman aus der Sicht des Verfolgers. #idee",
+  "tags": [
+   "idee"
+  ],
+  "entityIds": [
+   "c-fix"
+  ],
+  "author": "ich",
+  "done": false,
+  "created": "2026-12-22T08:00:00Z"
+ },
+ {
+  "id": "c-demo-8",
+  "chapterId": "k-01",
+  "quote": "eine große silberne Uhr",
+  "text": "Da ist sie zum ersten Mal, ganz nebenbei: die Uhr, an der am Ende alles hängt. #leitmotiv",
+  "tags": [
+   "leitmotiv"
+  ],
+  "entityIds": [
+   "i-uhr"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-22T08:00:00Z"
+ },
+ {
+  "id": "c-demo-9",
+  "chapterId": "k-13",
+  "quote": "",
+  "text": "Aouda sagt in diesem Kapitel kein Wort. Absicht? #frage",
+  "tags": [
+   "frage"
+  ],
+  "entityIds": [
+   "c-aouda"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-22T08:00:00Z"
+ }
+]

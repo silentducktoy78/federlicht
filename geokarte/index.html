@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federlicht – Kartenmodul</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{
+  --ink:#111; --paper:#fbfaf7; --mid:#6b6b6b; --line:#d9d6cf; --soft:#efede8; --accent:#111; --field:#fff; --onink:#fff;
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans: "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--serif)}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:grid;grid-template-columns:330px 1fr;height:100vh}
+#app.collapsed{grid-template-columns:0 1fr}
+#side{border-right:1px solid var(--line);overflow:auto;background:var(--paper);display:flex;flex-direction:column}
+#app.collapsed #side{display:none}
+.sec{padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec h2{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin:0 0 10px}
+.row{display:flex;gap:6px;align-items:center}
+.row+.row{margin-top:6px}
+select,input[type=text],input[type=number],textarea{border:1px solid var(--line);background:var(--field);border-radius:3px;padding:5px 7px;width:100%}
+textarea{min-height:60px;resize:vertical}
+.btn{border:1px solid var(--ink);background:var(--field);border-radius:3px;padding:5px 9px;cursor:pointer;white-space:nowrap;font-family:var(--sans);font-size:13px}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);color:var(--onink)}
+.btn.ghost{border-color:var(--line)}
+.btn.small{padding:2px 7px;font-size:12px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tool{border:1px solid var(--line);background:var(--field);border-radius:3px;padding:7px 4px;cursor:pointer;font:13px var(--sans);text-align:center}
+.tool kbd{display:block;font:10px var(--sans);color:var(--mid);margin-top:2px}
+.tool.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.tool.on kbd{color:#bbb}
+.tool[disabled]{opacity:.35;cursor:not-allowed}
+.hint{font:12px/1.45 var(--sans);color:var(--mid);margin-top:8px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;align-items:center;gap:8px;padding:5px 4px;border-radius:3px;cursor:pointer;font-size:15px}
+ul.list li:hover{background:var(--soft)}
+ul.list li.sel{background:var(--ink);color:var(--onink)}
+ul.list li .meta{margin-left:auto;font:12px var(--sans);color:var(--mid)}
+ul.list li.sel .meta{color:#ccc}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid #0003}
+.empty{font:13px var(--sans);color:var(--mid);font-style:italic}
+label.f{display:block;font:12px var(--sans);color:var(--mid);margin:8px 0 3px}
+.estimate{background:var(--soft);border-radius:4px;padding:8px 10px;margin-top:8px;font-size:15px}
+.estimate b{font-size:18px}
+.estimate .warn{font:12px var(--sans);color:#8a3b00;margin-top:4px}
+table.cmp{width:100%;border-collapse:collapse;font:12px var(--sans);margin-top:6px}
+table.cmp td{padding:2px 0;border-bottom:1px dotted var(--line)}
+table.cmp td:last-child{text-align:right;white-space:nowrap}
+table.cmp tr.cur td{font-weight:700}
+#mapwrap{position:relative}
+#map{position:absolute;inset:0;background:#e9e7e2}
+.gray .leaflet-tile-pane{filter:grayscale(1) contrast(1.05)}
+#toggle{position:absolute;top:10px;left:10px;z-index:1000}
+#status{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:1000;background:var(--ink);color:var(--onink);font:13px var(--sans);padding:7px 12px;border-radius:4px;display:none;max-width:80%;text-align:center}
+#measurebox{position:absolute;right:12px;top:12px;z-index:1000;background:var(--field);border:1px solid var(--ink);border-radius:4px;padding:10px 12px;min-width:240px;display:none;font-size:14px}
+#measurebox .big{font-size:22px}
+.pin{background:none;border:none}
+.pin .p{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 0 0 1px #000a,0 2px 4px #0005;margin:2px}
+.pin.sel .p{box-shadow:0 0 0 3px #000,0 2px 4px #0005}
+.leaflet-tooltip.lbl{background:var(--field)d;border:1px solid #0002;box-shadow:none;font:13px var(--serif);padding:1px 5px}
+.leaflet-tooltip.lbl:before{display:none}
+.vtx{width:9px;height:9px;background:#fff;border:2px solid #000;border-radius:50%}
+dialog{border:1px solid var(--ink);border-radius:6px;padding:20px;max-width:460px;width:92%;background:var(--paper)}
+dialog::backdrop{background:#0006}
+dialog h3{margin:0 0 12px;font-weight:600}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.choice label{border:1px solid var(--line);border-radius:4px;padding:10px;cursor:pointer;font-size:14px}
+.choice input{margin-right:6px}
+.choice label:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.unplaced li{font-size:14px}
+/* Leaflet blendet Kacheln aufhellend (plus-lighter) – bei Zusatzebenen würde das die Grundkarte durchscheinen lassen */
+.leaflet-container [class*="leaflet-ovl-"] img.leaflet-tile{mix-blend-mode:normal}
+#overlayOpts{margin-top:8px}
+#overlayOpts:empty{display:none}
+.ovl{display:flex;gap:6px;align-items:flex-start;font:13px var(--sans);margin-top:4px;cursor:pointer}
+.ovl input{margin-top:2px}
+.ovl small{display:block;color:#666;font-size:11px;line-height:1.35}
+.ovl-grp{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#666;margin:10px 0 2px}
+.ovl-op{display:flex;gap:8px;align-items:center;font:11px var(--sans);color:#666;margin:2px 0 4px 22px}
+.ovl-op input{flex:1;accent-color:#111}
+#dlgCatalog{max-width:760px;color:var(--ink)}
+.cat-cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;max-height:52vh;overflow:auto;padding-right:4px}
+.cat-cols .ovl{justify-content:space-between}
+.cat-cols .ovl span{flex:1}
+.cat-add{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cat-add #catAdd{grid-column:2;justify-self:end}
+.align-h{background:#fff;border:2px solid #111;border-radius:50%;box-shadow:0 0 0 2px #fff8;cursor:move}
+@media (max-width:640px){.cat-cols,.cat-add{grid-template-columns:1fr}.cat-add #catAdd{grid-column:1}}
+.legend{background:var(--field)e;border:1px solid var(--line);border-radius:4px;font:12px var(--sans);max-width:260px;max-height:55vh;overflow:auto}
+.legend.open{padding:8px 10px}
+.legend .lg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.legend .lg-grp{font-weight:600;margin:6px 0 2px}
+.legend .lg-row{display:flex;gap:8px;align-items:center;padding:2px 0;line-height:1.25}
+.legend .lg-row img{width:18px;height:18px;flex:none;object-fit:contain}
+.legend button{border:none;background:none;cursor:pointer;font:12px var(--sans);color:var(--ink)}
+.legend .lg-open{padding:5px 10px}
+.legend .lg-x{padding:0 2px}
+.scalebar{position:absolute;left:12px;bottom:12px;z-index:1000;background:var(--field)e;border:1px solid var(--line);font:12px var(--sans);padding:3px 8px;border-radius:3px;display:none}
+/* Dunkle Darstellung passend zu Federlicht (nur Bedienleiste; die Karte selbst bleibt unverändert) */
+body.dark{--ink:#d9d6cc;--paper:#21211f;--mid:#8a877e;--line:#34332f;--soft:#2c2c29;--field:#282825;--onink:#1c1c1a;
+  --serif:'Literata',Georgia,serif;--sans:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif}
+body.dark ul.list li.sel .meta,body.dark .tool.on kbd{color:#55534c}
+body.dark .ovl small,body.dark .ovl-grp,body.dark .ovl-op{color:var(--mid)}
+body.dark .estimate .warn{color:#d9a07a}
+body.dark #map{background:#2a2a27}
+body.dark .dot{border-color:#8a877e}
+body.dark select,body.dark input[type=text],body.dark input[type=number]{font:13px var(--sans)}
+body.dark input[type=checkbox],body.dark input[type=range]{accent-color:#d9d6cc}
+#loading{position:absolute;inset:0;z-index:1001;display:flex;align-items:center;justify-content:center;font:14px var(--sans);color:var(--mid);background:var(--paper)}
+#loading[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="sec">
+      <h2>Karte</h2>
+      <div class="row">
+        <select id="mapSel" aria-label="Karte wählen"></select>
+        <button class="btn" id="newMap" title="Neue Karte">+ Neu</button>
+      </div>
+      <div class="row" id="mapOpts"></div>
+      <div id="overlayOpts"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Werkzeuge</h2>
+      <div class="tools" id="tools">
+        <button class="tool" data-tool="select">Auswählen<kbd>V</kbd></button>
+        <button class="tool" data-tool="place">Ort setzen<kbd>O</kbd></button>
+        <button class="tool" data-tool="link">Verknüpfen<kbd>K</kbd></button>
+        <button class="tool" data-tool="route">Weg zeichnen<kbd>W</kbd></button>
+        <button class="tool" data-tool="measure">Messen<kbd>M</kbd></button>
+        <button class="tool" data-tool="scale">Maßstab<kbd>S</kbd></button>
+      </div>
+      <div class="hint" id="toolHint"></div>
+    </div>
+
+    <div class="sec" id="detail" hidden></div>
+
+    <div class="sec">
+      <h2>Orte</h2>
+      <ul class="list" id="placeList"></ul>
+      <div id="unplacedWrap" hidden>
+        <label class="f">Aus dem Projekt, noch ohne Position – anklicken, dann auf die Karte klicken:</label>
+        <ul class="list unplaced" id="unplacedList"></ul>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Wege</h2>
+      <ul class="list" id="routeList"></ul>
+    </div>
+
+    <div class="sec">
+      <h2>Verknüpfungen</h2>
+      <ul class="list" id="linkList"></ul>
+    </div>
+
+    <div class="sec">
+      <h2>Reiseschätzung</h2>
+      <label class="f">Reisestunden pro Tag (für die Umrechnung in Tage)</label>
+      <input type="number" id="hoursPerDay" min="1" max="24" step="0.5">
+    </div>
+
+    <div class="sec">
+      <h2>Daten</h2>
+      <div class="row">
+        <button class="btn ghost" id="loadProject" title="Orte aus projekt.json übernehmen">Orte aus Projekt</button>
+        <button class="btn ghost" id="exportJson">Export</button>
+        <button class="btn ghost" id="importJson">Import</button>
+      </div>
+      <div class="hint" id="saveHint"></div>
+    </div>
+  </aside>
+
+  <main id="mapwrap">
+    <button class="btn" id="toggle" title="Seitenleiste ein/aus (F2)">☰</button>
+    <div id="map"></div>
+    <div id="loading">Karte wird geladen …</div>
+    <div id="measurebox"></div>
+    <div id="status"></div>
+    <div class="scalebar" id="fantasyScale"></div>
+  </main>
+</div>
+
+<dialog id="dlgNew">
+  <form method="dialog">
+    <h3>Neue Karte</h3>
+    <label class="f">Name</label>
+    <input type="text" id="newName" value="Neue Karte" required>
+    <div class="choice">
+      <label><input type="radio" name="kind" value="real" checked>Echte Welt<br><span class="hint">OpenStreetMap als Grundkarte</span></label>
+      <label><input type="radio" name="kind" value="fantasy">Fantasy-Karte<br><span class="hint">eigene Bilddatei (PNG, JPG, SVG)</span></label>
+    </div>
+    <div id="fantasyFile" hidden>
+      <label class="f">Kartenbild</label>
+      <input type="file" id="newImage" accept="image/*">
+    </div>
+    <div class="foot">
+      <button class="btn ghost" value="cancel" formnovalidate>Abbrechen</button>
+      <button class="btn primary" value="ok">Anlegen</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgScale">
+  <form method="dialog">
+    <h3>Maßstab festlegen</h3>
+    <p class="hint" style="margin-top:0">Wie weit liegen die beiden Punkte in der Welt deiner Geschichte auseinander?</p>
+    <div class="row">
+      <input type="number" id="scaleKm" min="0.001" step="any" required>
+      <select id="scaleUnit" style="width:auto"><option value="1">km</option><option value="0.001">m</option><option value="1.609344">Meilen</option><option value="4.444">Wegstunden (≈4,4 km)</option></select>
+    </div>
+    <div class="foot">
+      <button class="btn ghost" value="cancel" formnovalidate>Abbrechen</button>
+      <button class="btn primary" value="ok">Übernehmen</button>
+    </div>
+  </form>
+</dialog>
+
+<input type="file" id="fileProject" accept=".json,application/json" hidden>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<input type="file" id="fileImage" accept="image/*" hidden>
+
+<script src="leaflet/leaflet.js"></script>
+<script src="bridge.js"></script>
+</body>
+</html>

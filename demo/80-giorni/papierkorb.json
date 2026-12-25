@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "t-aden",
+   "kind": "chapter",
+   "title": "Scalo ad Aden (tagliato)",
+   "prevId": "k-09",
+   "chapters": [
+    {
+     "id": "k-aden",
+     "title": "Scalo ad Aden (tagliato)",
+     "parent": null,
+     "summary": "Rifornimento di carbone, caldo, una partita a whist. Rallenta il ritmo.",
+     "locationId": "l-see",
+     "chrono": 9.5,
+     "chronoLabel": "14 ott. 1872",
+     "present": [
+      "c-fogg",
+      "c-passepartout"
+     ],
+     "appearing": [],
+     "todos": [],
+     "tension": 2,
+     "strands": [
+      "s-reise"
+     ]
+    }
+   ],
+   "texts": {
+    "k-aden": "*Questa scena non è di Jules Verne. Sta nel cestino come esempio: ripristinala e tornerà dopo il capitolo 9.*\n\nIl Mongolia fece rifornimento di carbone. Fogg continuò a giocare a whist, Passepartout scese a terra e andò a vedere le cisterne."
+   },
+   "deleted": "2026-12-21T19:30:00Z"
+  },
+  {
+   "id": "t-schirm",
+   "kind": "entity",
+   "type": "item",
+   "title": "L’ombrello di Fogg",
+   "entity": {
+    "id": "i-schirm",
+    "type": "item",
+    "name": "L’ombrello di Fogg",
+    "aliases": [],
+    "tags": [
+     "Bagaglio"
+    ],
+    "description": "Idea scartata: un ombrello che non serve mai. Sta nel cestino come esempio.",
+    "notes": "",
+    "color": "#a88a72"
+   },
+   "order": -1,
+   "deleted": "2026-12-21T19:30:00Z"
+  }
+ ]
+}

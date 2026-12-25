@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+<title>Federlicht mit OneDrive verbinden</title>
+<meta name="description" content="In drei Schritten: bei Microsoft anmelden, einmal zustimmen, Projektordner wählen.">
+<link rel="alternate" hreflang="de" href="https://silentducktoy78.github.io/federlicht/anleitung.html">
+<link rel="alternate" hreflang="en" href="https://silentducktoy78.github.io/federlicht/en/guide.html">
+<link rel="alternate" hreflang="es" href="https://silentducktoy78.github.io/federlicht/es/guia.html">
+<link rel="alternate" hreflang="it" href="https://silentducktoy78.github.io/federlicht/it/guida.html">
+<link rel="alternate" hreflang="x-default" href="https://silentducktoy78.github.io/federlicht/en/guide.html">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="langs" aria-label="Sprache"><span aria-current="page">Deutsch</span> <a href="en/guide.html" hreflang="en" lang="en">English</a> <a href="es/guia.html" hreflang="es" lang="es">Español</a> <a href="it/guida.html" hreflang="it" lang="it">Italiano</a></nav>
+<main class="page">
+  <a class="back" href="./">← Federlicht</a>
+  <h1>Federlicht mit OneDrive verbinden</h1>
+  <p>Du brauchst nur ein Microsoft-Konto mit OneDrive. Einrichten oder eintragen musst du nichts.</p>
+
+  <div class="short">
+    <ol>
+      <li><strong>Anmelden.</strong> Öffne <a href="app.html">Federlicht</a>, wähle <em>Projekt öffnen</em> oder <em>Neues Projekt</em>, dann <em>OneDrive / Microsoft 365</em> und <em>Bei Microsoft anmelden</em>. Es öffnet sich ein kleines Fenster von Microsoft.</li>
+      <li><strong>Zustimmen.</strong> Beim ersten Mal fragt Microsoft, ob Federlicht auf deine Dateien zugreifen darf. Bestätige das. Danach kommt die Frage normalerweise nicht wieder.</li>
+      <li><strong>Ordner wählen.</strong> Wähle den Ordner deines Projekts und klicke auf <em>öffnen</em>. Für ein neues Projekt wählst du den Ordner, in dem es liegen soll, gibst einen Namen ein und klickst auf <em>Hier anlegen</em>. Ordner von anderen findest du unter <em>Mit mir geteilt</em>.</li>
+    </ol>
+  </div>
+
+  <h2 id="microsoft">Was Microsoft dich fragt und warum</h2>
+  <ul>
+    <li><strong>Dateien lesen und ändern.</strong> Federlicht muss deine Kapitel öffnen und speichern können. Die Erlaubnis gilt bei Microsoft für alle Dateien, auf die du Zugriff hast, auch für geteilte, denn sonst ließen sich geteilte Projektordner nicht öffnen. Federlicht zeigt dir daraus die Ordner zur Auswahl an und arbeitet dann nur in dem Projektordner, den du auswählst.</li>
+    <li><strong>Name und E-Mail-Adresse.</strong> Damit zeigt Federlicht dir an, mit welchem Konto du angemeldet bist.</li>
+    <li><strong>Zugriff behalten.</strong> Damit du dich nicht ständig neu anmelden musst.</li>
+    <li><strong>„Nicht verifiziert“.</strong> Dieser Hinweis erscheint, weil Federlicht ein kleines Projekt ist und die Herausgeberprüfung von Microsoft nicht durchlaufen hat.</li>
+  </ul>
+  <p>Deine Texte bleiben in deinem OneDrive. Federlicht hat keinen eigenen Server, und dein Passwort sieht nur Microsoft. Mehr dazu unter <a href="datenschutz.html">Datenschutz und deine Texte</a>.</p>
+
+  <h2 id="hilfe">Wenn etwas nicht klappt</h2>
+  <ul>
+    <li><strong>Es öffnet sich kein Fenster.</strong> Dann blockiert der Browser Pop-ups. Erlaube sie für diese Seite und klicke noch einmal auf Anmelden.</li>
+    <li><strong>„Administratorgenehmigung erforderlich“.</strong> Bei Firmen- und Schulkonten muss oft zuerst die IT-Abteilung zustimmen. Schick ihr am besten den Link zu dieser Seite. Mit einem privaten Microsoft-Konto geht es ohne diesen Schritt.</li>
+    <li><strong>Es geht auch ohne Anmeldung.</strong> In Edge und Chrome am Rechner kannst du mit <em>Ordner auf diesem Rechner</em> arbeiten. Liegt er im synchronisierten OneDrive-Ordner, landet alles automatisch in der Cloud.</li>
+  </ul>
+
+  <h2 id="abmelden">Abmelden und Zugriff entziehen</h2>
+  <p>Abmelden kannst du dich unter <em>Optionen → Microsoft-Konto → Auf diesem Gerät abmelden</em>. Die Erlaubnis selbst nimmst du bei Microsoft zurück: für private Konten unter <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>, für Firmen- und Schulkonten unter <a href="https://myapps.microsoft.com">myapps.microsoft.com</a>.</p>
+  <p>Du möchtest Federlicht selbst hosten oder mit einer eigenen App-Registrierung nutzen? Das steht in der <a href="https://github.com/silentducktoy78/federlicht/blob/main/EINRICHTUNG.md">technischen Einrichtung</a>.</p>
+</main>
+
+<footer>
+  <p><a href="./">Federlicht</a> · <a href="app.html">App öffnen</a> · <a href="https://boraber-sail.org/impressum/">Impressum</a></p>
+</footer>
+</body>
+</html>

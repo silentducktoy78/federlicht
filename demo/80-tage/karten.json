@@ -1,0 +1,363 @@
+[
+ {
+  "id": "map-tag",
+  "name": "Der gewonnene Tag",
+  "items": [
+   {
+    "id": "t-f1",
+    "type": "frame",
+    "x": 0,
+    "y": 90,
+    "w": 1130,
+    "h": 330,
+    "color": "#c9bf8f",
+    "text": "So geht die Rechnung auf",
+    "locked": true
+   },
+   {
+    "id": "t-f2",
+    "type": "frame",
+    "x": 0,
+    "y": 470,
+    "w": 1130,
+    "h": 300,
+    "color": "#a3b4c6",
+    "text": "So bereitet der Roman es vor"
+   },
+   {
+    "id": "t-h",
+    "type": "text",
+    "x": 0,
+    "y": 0,
+    "w": 900,
+    "h": 60,
+    "fs": 34,
+    "text": "Warum Fogg gewinnt, obwohl er glaubt zu verlieren"
+   },
+   {
+    "id": "t-1",
+    "type": "note",
+    "x": 30,
+    "y": 150,
+    "w": 230,
+    "h": 140,
+    "color": "#c9bf8f",
+    "text": "Fogg reist immer nach Osten, der Sonne entgegen."
+   },
+   {
+    "id": "t-2",
+    "type": "note",
+    "x": 315,
+    "y": 150,
+    "w": 230,
+    "h": 140,
+    "color": "#c9bf8f",
+    "text": "Mit jedem Längengrad kommt der Mittag 4 Minuten früher."
+   },
+   {
+    "id": "t-3",
+    "type": "note",
+    "x": 600,
+    "y": 150,
+    "w": 230,
+    "h": 140,
+    "color": "#c9bf8f",
+    "text": "360 Grad × 4 Minuten = 24 Stunden. Einmal herum macht genau einen Tag."
+   },
+   {
+    "id": "t-4",
+    "type": "note",
+    "x": 885,
+    "y": 150,
+    "w": 215,
+    "h": 220,
+    "color": "#a9bfa2",
+    "text": "Unterwegs hat er 80 Tage gezählt.\n\nIn London sind nur 79 vergangen."
+   },
+   {
+    "id": "t-5",
+    "type": "note",
+    "x": 315,
+    "y": 320,
+    "w": 515,
+    "h": 70,
+    "color": "#9a9a92",
+    "text": "Merksatz: Er gewinnt keine Zeit, er zählt sie nur anders."
+   },
+   {
+    "id": "t-uhr",
+    "type": "entity",
+    "ref": "i-uhr",
+    "label": "Passepartouts Taschenuhr",
+    "x": 30,
+    "y": 530,
+    "w": 220,
+    "h": 200
+   },
+   {
+    "id": "t-k8",
+    "type": "chapter",
+    "ref": "k-08",
+    "label": "Passepartout spricht ein wenig mehr, als vielleicht sich gehörte",
+    "x": 310,
+    "y": 545,
+    "w": 208,
+    "h": 168
+   },
+   {
+    "id": "t-k24",
+    "type": "chapter",
+    "ref": "k-24",
+    "label": "Fahrt über den Stillen Ocean",
+    "x": 580,
+    "y": 545,
+    "w": 208,
+    "h": 168
+   },
+   {
+    "id": "t-k37",
+    "type": "chapter",
+    "ref": "k-37",
+    "label": "Beweis, daß Phileas Fogg durch seine Reise um die Erde nichts gewann, außer sein häusliches Glück",
+    "x": 860,
+    "y": 545,
+    "w": 208,
+    "h": 168
+   },
+   {
+    "id": "t-img",
+    "type": "image",
+    "file": "quellen/Gegenstände/Passepartouts Taschenuhr/Konzeptart/Passepartouts Taschenuhr.webp",
+    "x": 1190,
+    "y": 90,
+    "w": 420,
+    "h": 262,
+    "locked": true
+   },
+   {
+    "id": "t-6",
+    "type": "note",
+    "x": 1190,
+    "y": 390,
+    "w": 420,
+    "h": 120,
+    "color": "#c2a3a3",
+    "text": "Offene Frage: Müsste Fogg den Datumswechsel im Pazifik nicht bemerken? In Amerika gelten doch Fahrpläne mit Datum."
+   }
+  ],
+  "edges": [
+   {
+    "id": "te1",
+    "from": "t-1",
+    "to": "t-2",
+    "label": "",
+    "arrow": true
+   },
+   {
+    "id": "te2",
+    "from": "t-2",
+    "to": "t-3",
+    "label": "",
+    "arrow": true
+   },
+   {
+    "id": "te3",
+    "from": "t-3",
+    "to": "t-4",
+    "label": "also",
+    "arrow": true
+   },
+   {
+    "id": "te4",
+    "from": "t-uhr",
+    "to": "t-k8",
+    "label": "zuerst gezeigt",
+    "arrow": true
+   },
+   {
+    "id": "te5",
+    "from": "t-k8",
+    "to": "t-k24",
+    "label": "erinnert",
+    "arrow": true
+   },
+   {
+    "id": "te6",
+    "from": "t-k24",
+    "to": "t-k37",
+    "label": "löst sich auf",
+    "arrow": true
+   },
+   {
+    "id": "te7",
+    "from": "t-6",
+    "to": "t-k37",
+    "label": "prüfen",
+    "arrow": true,
+    "dashed": true
+   }
+  ],
+  "view": null
+ },
+ {
+  "id": "map-mood",
+  "name": "Schauplätze & Stimmung",
+  "items": [
+   {
+    "id": "m-f1",
+    "type": "frame",
+    "x": 0,
+    "y": 80,
+    "w": 1110,
+    "h": 665,
+    "color": "#c4ad94",
+    "text": "Hinweg: von London nach Hongkong"
+   },
+   {
+    "id": "m-f2",
+    "type": "frame",
+    "x": 1160,
+    "y": 80,
+    "w": 760,
+    "h": 665,
+    "color": "#a3b4c6",
+    "text": "Rückweg: Amerika im Winter"
+   },
+   {
+    "id": "m-h",
+    "type": "text",
+    "x": 0,
+    "y": 0,
+    "w": 900,
+    "h": 60,
+    "fs": 34,
+    "text": "Wie soll sich die Reise anfühlen?"
+   },
+   {
+    "id": "m-1",
+    "type": "image",
+    "file": "quellen/Kapitel/01 Phileas Fogg und Passepartout nehmen sich einand/Konzeptart/Aufbruch bei Nacht.webp",
+    "x": 30,
+    "y": 130,
+    "w": 330,
+    "h": 206
+   },
+   {
+    "id": "m-2",
+    "type": "image",
+    "file": "quellen/Orte/Suez/Konzeptart/Hafen von Suez.webp",
+    "x": 390,
+    "y": 130,
+    "w": 330,
+    "h": 206
+   },
+   {
+    "id": "m-3",
+    "type": "image",
+    "file": "quellen/Orte/Auf See/Konzeptart/Der Dampfer Mongolia.webp",
+    "x": 750,
+    "y": 130,
+    "w": 330,
+    "h": 206
+   },
+   {
+    "id": "m-4",
+    "type": "image",
+    "file": "quellen/Figuren/Kiouni/Konzeptart/Kiouni im Dschungel.webp",
+    "x": 30,
+    "y": 440,
+    "w": 420,
+    "h": 262
+   },
+   {
+    "id": "m-5",
+    "type": "image",
+    "file": "quellen/Orte/Hongkong/Konzeptart/Dschunken vor Hongkong.webp",
+    "x": 660,
+    "y": 440,
+    "w": 420,
+    "h": 262
+   },
+   {
+    "id": "m-6",
+    "type": "image",
+    "file": "quellen/Orte/Pacific-Bahn/Konzeptart/Die Brücke bei Medicine Bow.webp",
+    "x": 1190,
+    "y": 130,
+    "w": 440,
+    "h": 275
+   },
+   {
+    "id": "m-7",
+    "type": "image",
+    "file": "quellen/Orte/Fort Kearney/Konzeptart/Mit dem Segelschlitten nach Omaha.webp",
+    "x": 1450,
+    "y": 440,
+    "w": 440,
+    "h": 275
+   },
+   {
+    "id": "m-n1",
+    "type": "note",
+    "x": 30,
+    "y": 350,
+    "w": 330,
+    "h": 64,
+    "color": "#c4ad94",
+    "text": "Nebel, Gaslicht, Uhrwerk"
+   },
+   {
+    "id": "m-n2",
+    "type": "note",
+    "x": 390,
+    "y": 350,
+    "w": 330,
+    "h": 64,
+    "color": "#c4ad94",
+    "text": "Hitze, Staub, Warten"
+   },
+   {
+    "id": "m-n3",
+    "type": "note",
+    "x": 750,
+    "y": 350,
+    "w": 330,
+    "h": 64,
+    "color": "#c4ad94",
+    "text": "Weite und Langeweile"
+   },
+   {
+    "id": "m-n4",
+    "type": "note",
+    "x": 475,
+    "y": 470,
+    "w": 160,
+    "h": 200,
+    "color": "#a9bfa2",
+    "text": "Hier wird aus dem Fahrplan ein Abenteuer."
+   },
+   {
+    "id": "m-n5",
+    "type": "note",
+    "x": 1660,
+    "y": 130,
+    "w": 230,
+    "h": 200,
+    "color": "#a3b4c6",
+    "text": "Lärm, Tempo, Kälte. Alles wackelt, nur Fogg nicht."
+   },
+   {
+    "id": "m-n6",
+    "type": "note",
+    "x": 1190,
+    "y": 440,
+    "w": 230,
+    "h": 200,
+    "color": "#a3b4c6",
+    "text": "Stille nach dem Überfall: nur Wind und Kufen."
+   }
+  ],
+  "edges": [],
+  "view": null
+ }
+]

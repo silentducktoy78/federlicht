@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "t-aden",
+   "kind": "chapter",
+   "title": "Escala en Adén (eliminada)",
+   "prevId": "k-09",
+   "chapters": [
+    {
+     "id": "k-aden",
+     "title": "Escala en Adén (eliminada)",
+     "parent": null,
+     "summary": "Carga de carbón, calor, una partida de whist. Frena el ritmo.",
+     "locationId": "l-see",
+     "chrono": 9.5,
+     "chronoLabel": "14 oct. 1872",
+     "present": [
+      "c-fogg",
+      "c-passepartout"
+     ],
+     "appearing": [],
+     "todos": [],
+     "tension": 2,
+     "strands": [
+      "s-reise"
+     ]
+    }
+   ],
+   "texts": {
+    "k-aden": "*Esta escena no es de Julio Verne. Está en la papelera como ejemplo: recupérala y volverá a su sitio, después del capítulo 9.*\n\nEl Mongolia cargó carbón. Fogg siguió jugando al whist; Passepartout bajó a tierra y fue a ver las cisternas."
+   },
+   "deleted": "2026-12-21T19:30:00Z"
+  },
+  {
+   "id": "t-schirm",
+   "kind": "entity",
+   "type": "item",
+   "title": "El paraguas de Fogg",
+   "entity": {
+    "id": "i-schirm",
+    "type": "item",
+    "name": "El paraguas de Fogg",
+    "aliases": [],
+    "tags": [
+     "Equipaje"
+    ],
+    "description": "Idea descartada: un paraguas que nunca hace falta. Está en la papelera como ejemplo.",
+    "notes": "",
+    "color": "#a88a72"
+   },
+   "order": -1,
+   "deleted": "2026-12-21T19:30:00Z"
+  }
+ ]
+}

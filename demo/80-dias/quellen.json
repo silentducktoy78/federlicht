@@ -1,0 +1,93 @@
+[
+ {
+  "id": "q-demo-1",
+  "chapterId": "k-01",
+  "quote": "Saville Row",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Savile Row, calle del barrio londinense de Mayfair, conocida hoy por sus sastres a medida.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-2",
+  "chapterId": "k-01",
+  "quote": "jugar al whist",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Whist: juego de cartas inglés para cuatro personas en dos parejas, precursor del bridge.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-3",
+  "chapterId": "k-01",
+  "quote": "Baring Hermanos",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Barings: banco privado londinense (fundado en 1762), entonces una de las casas de banca más importantes del mundo.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-4",
+  "chapterId": "k-03",
+  "quote": "entre los robos",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Robo (en inglés «rubber»): en el whist, serie de normalmente tres partidas. Nada que ver con el robo del banco.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-5",
+  "chapterId": "k-03",
+  "quote": "vapores",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Vapores: los barcos de línea que llevaban cartas, mercancías y pasajeros con horario fijo.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-6",
+  "chapterId": "k-02",
+  "quote": "madame Tussaud",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Museo de cera de Londres, abierto por Marie Tussaud en 1835.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-7",
+  "chapterId": "k-03",
+  "quote": "De Londres a Suez por el Monte Cenis y Brindisi",
+  "file": "quellen/Kapitel/03 De cómo se empeñó una conversación que podría c/Itinerario de la apuesta.md",
+  "page": null,
+  "sourceQuote": "Londres – Suez, por el Monte Cenis y Brindisi",
+  "rect": null,
+  "kind": "beleg",
+  "note": "Todas las etapas en una hoja, para comparar con el mapa.",
+  "author": "claude",
+  "created": "2026-12-22T08:00:00Z"
+ }
+]

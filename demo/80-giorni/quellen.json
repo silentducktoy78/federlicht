@@ -1,0 +1,93 @@
+[
+ {
+  "id": "q-demo-1",
+  "chapterId": "k-01",
+  "quote": "Saville Row",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Savile Row, via del quartiere londinese di Mayfair, oggi nota per le sue sartorie su misura.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-2",
+  "chapterId": "k-01",
+  "quote": "giocare al whist",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Whist: gioco di carte inglese per quattro persone in due coppie, antenato del bridge.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-3",
+  "chapterId": "k-01",
+  "quote": "Fratelli Baring",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Barings: banca privata londinese (fondata nel 1762), allora una delle case bancarie più importanti del mondo.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-4",
+  "chapterId": "k-03",
+  "quote": "robbre",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Robbre (in inglese «rubber»): nel whist, serie di solito composta da tre partite.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-5",
+  "chapterId": "k-03",
+  "quote": "battello a vapore",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Battello a vapore: sulle grandi linee trasportava lettere, merci e passeggeri secondo un orario fisso.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-6",
+  "chapterId": "k-02",
+  "quote": "signora Tussaud",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Museo delle cere di Londra, aperto da Marie Tussaud nel 1835.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-7",
+  "chapterId": "k-03",
+  "quote": "Da Londra a Suez pel Moncenisio e Brindisi",
+  "file": "quellen/Kapitel/03 S’impegna una conversazione che potrà costar ca/Itinerario della scommessa.md",
+  "page": null,
+  "sourceQuote": "Londra – Suez, per il Moncenisio e Brindisi",
+  "rect": null,
+  "kind": "beleg",
+  "note": "Tutte le tappe su un foglio, da confrontare con la mappa.",
+  "author": "claude",
+  "created": "2026-12-22T08:00:00Z"
+ }
+]

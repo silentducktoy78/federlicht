@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "id": "g-whist",
+   "term": "Whist",
+   "variants": [],
+   "category": "Gesellschaft",
+   "language": "Englisch",
+   "period": "19. Jahrhundert",
+   "equivalent": "",
+   "short": "Englisches Kartenspiel für vier Personen in zwei Partnerschaften, Vorläufer des Bridge.",
+   "definition": "Englisches Stichspiel für vier Personen, die paarweise gegeneinander spielen. Im 19. Jahrhundert das typische Spiel der Londoner Clubs; Phileas Fogg spielt es täglich im Reform Club.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Whist",
+     "url": "https://de.wikipedia.org/wiki/Whist"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-gentleman",
+   "term": "Gentleman",
+   "variants": [
+    "Gentlemen"
+   ],
+   "category": "Gesellschaft",
+   "language": "Englisch",
+   "period": "19. Jahrhundert",
+   "equivalent": "Herr von Stand",
+   "short": "Englischer Herr von Stand und tadellosem Benehmen.",
+   "definition": "Ursprünglich ein Mann von Stand ohne Adelstitel; im viktorianischen England ein Ideal von Haltung, Ehrenwort und Selbstbeherrschung, das Fogg verkörpert.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Gentleman",
+     "url": "https://de.wikipedia.org/wiki/Gentleman"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-pfund",
+   "term": "Pfund Sterling",
+   "variants": [
+    "Pfund"
+   ],
+   "category": "Geld",
+   "language": "",
+   "period": "19. Jahrhundert",
+   "equivalent": "£",
+   "short": "Britische Währung; Foggs Wette lautet auf 20.000 Pfund.",
+   "definition": "Die Währung Großbritanniens. Foggs Wetteinsatz von 20.000 Pfund war um 1872 ein Vermögen.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Pfund Sterling",
+     "url": "https://de.wikipedia.org/wiki/Pfund_Sterling"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-comtoir",
+   "term": "Comtoir",
+   "variants": [],
+   "category": "Handel",
+   "language": "Französisch",
+   "period": "19. Jahrhundert",
+   "equivalent": "Kontor",
+   "short": "Schreibstube oder Büro eines Kaufmanns.",
+   "definition": "Ältere, französische Schreibweise von Kontor: der Raum, in dem ein Handelshaus seine Bücher führt und Geschäfte abschließt.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Kontor",
+     "url": "https://de.wikipedia.org/wiki/Kontor"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-fahrenheit",
+   "term": "Grad Fahrenheit",
+   "variants": [
+    "Fahrenheit"
+   ],
+   "category": "Maße",
+   "language": "",
+   "period": "19. Jahrhundert",
+   "equivalent": "86 °F = 30 °C",
+   "short": "Temperaturskala; 86 Grad Fahrenheit sind 30 Grad Celsius.",
+   "definition": "In Großbritannien damals übliche Temperaturskala. Forster brachte das Rasierwasser mit 84 °F (knapp 29 °C) statt 86 °F (30 °C) und verlor dafür seine Stelle.",
+   "refs": [
+    "c-forster"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Grad Fahrenheit",
+     "url": "https://de.wikipedia.org/wiki/Grad_Fahrenheit"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-detectiv",
+   "term": "Detectiv",
+   "variants": [
+    "Detectivs"
+   ],
+   "category": "Polizei",
+   "language": "Englisch",
+   "period": "19. Jahrhundert",
+   "equivalent": "Detektiv",
+   "short": "Kriminalbeamter in Zivil.",
+   "definition": "Ältere Schreibweise von Detektiv, aus dem englischen „detective“. Im Roman sind es Polizeiagenten, die nach dem Bankraub in die großen Häfen geschickt werden.",
+   "refs": [
+    "c-fix"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Detektiv",
+     "url": "https://de.wikipedia.org/wiki/Detektiv"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "id": "g-whist",
+   "term": "Whist",
+   "variants": [],
+   "category": "Sociedad",
+   "language": "Inglés",
+   "period": "Siglo XIX",
+   "equivalent": "",
+   "short": "Juego de cartas inglés para cuatro personas en dos parejas, precursor del bridge.",
+   "definition": "Juego de bazas inglés para cuatro personas, que juegan por parejas. En el siglo XIX, el juego típico de los clubes de Londres; Phileas Fogg lo juega a diario en el Reform Club.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Whist",
+     "url": "https://es.wikipedia.org/wiki/Whist"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-gentleman",
+   "term": "Gentleman",
+   "variants": [
+    "gentlemen"
+   ],
+   "category": "Sociedad",
+   "language": "Inglés",
+   "period": "Siglo XIX",
+   "equivalent": "caballero",
+   "short": "Inglés de buena posición y modales impecables.",
+   "definition": "En origen, un hombre de buena posición sin título nobiliario; en la Inglaterra victoriana, un ideal de compostura, honor y dominio de sí mismo que Fogg encarna.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Gentleman",
+     "url": "https://es.wikipedia.org/wiki/Gentleman"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-pfund",
+   "term": "Libra esterlina",
+   "variants": [
+    "libras"
+   ],
+   "category": "Dinero",
+   "language": "",
+   "period": "Siglo XIX",
+   "equivalent": "£",
+   "short": "Moneda británica; la apuesta de Fogg es de 20.000 libras.",
+   "definition": "La moneda de Gran Bretaña. Las 20.000 libras que apuesta Fogg eran una fortuna hacia 1872.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Libra esterlina",
+     "url": "https://es.wikipedia.org/wiki/Libra_esterlina"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-comtoir",
+   "term": "Despacho",
+   "variants": [
+    "despachos"
+   ],
+   "category": "Comercio",
+   "language": "",
+   "period": "Siglo XIX",
+   "equivalent": "oficina",
+   "short": "Oficina de un comerciante.",
+   "definition": "Aquí, la oficina donde una casa de comercio lleva sus libros y cierra sus negocios.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "DLE: despacho",
+     "url": "https://dle.rae.es/despacho"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-fahrenheit",
+   "term": "grados Fahrenheit",
+   "variants": [
+    "Fahrenheit"
+   ],
+   "category": "Medidas",
+   "language": "",
+   "period": "Siglo XIX",
+   "equivalent": "86 °F = 30 °C",
+   "short": "Escala de temperatura; 86 grados Fahrenheit son 30 grados Celsius.",
+   "definition": "Escala de temperatura habitual entonces en Gran Bretaña. Forster llevó el agua de afeitar a 84 °F (casi 29 °C) en lugar de 86 °F (30 °C) y por eso perdió su puesto.",
+   "refs": [
+    "c-forster"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Grado Fahrenheit",
+     "url": "https://es.wikipedia.org/wiki/Grado_Fahrenheit"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-detectiv",
+   "term": "Detective",
+   "variants": [
+    "detectives"
+   ],
+   "category": "Policía",
+   "language": "Inglés",
+   "period": "Siglo XIX",
+   "equivalent": "agente de paisano",
+   "short": "Investigador de la policía vestido de paisano.",
+   "definition": "Del inglés «to detect», «descubrir», palabra todavía bastante nueva en 1872. En la novela son agentes de policía enviados a los grandes puertos tras el robo al banco.",
+   "refs": [
+    "c-fix"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Detective",
+     "url": "https://es.wikipedia.org/wiki/Detective"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  }
+ ]
+}

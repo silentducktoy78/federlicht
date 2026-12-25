@@ -1,0 +1,759 @@
+{
+ "version": 1,
+ "settings": {
+  "hoursPerDay": 24,
+  "gray": true
+ },
+ "activeMap": "m-route",
+ "maps": [
+  {
+   "id": "m-route",
+   "name": "La ruta alrededor del mundo",
+   "type": "real",
+   "base": "osm",
+   "center": [
+    30,
+    40
+   ],
+   "zoom": 2,
+   "places": [
+    {
+     "id": "p-london",
+     "ref": "l-london",
+     "name": "Londres",
+     "lat": 51.5074,
+     "lng": -0.134,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-suez",
+     "ref": "l-suez",
+     "name": "Suez",
+     "lat": 29.9668,
+     "lng": 32.5498,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-bombay",
+     "ref": "l-bombay",
+     "name": "Bombay",
+     "lat": 18.94,
+     "lng": 72.835,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-dschungel",
+     "ref": "l-dschungel",
+     "name": "Selva india",
+     "lat": 23.95,
+     "lng": 78.75,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-allahabad",
+     "ref": "l-allahabad",
+     "name": "Allahabad",
+     "lat": 25.4358,
+     "lng": 81.8463,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-calcutta",
+     "ref": "l-calcutta",
+     "name": "Calcuta",
+     "lat": 22.5726,
+     "lng": 88.3639,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-singapur",
+     "ref": "l-singapur",
+     "name": "Singapur",
+     "lat": 1.2903,
+     "lng": 103.852,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-hongkong",
+     "ref": "l-hongkong",
+     "name": "Hong Kong",
+     "lat": 22.2855,
+     "lng": 114.1577,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-yokohama",
+     "ref": "l-yokohama",
+     "name": "Yokohama",
+     "lat": 35.4437,
+     "lng": 139.638,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-sanfrancisco",
+     "ref": "l-sanfrancisco",
+     "name": "San Francisco",
+     "lat": 37.788,
+     "lng": -122.4074,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-praerie",
+     "ref": "l-praerie",
+     "name": "Ferrocarril del Pacífico",
+     "lat": 41.6,
+     "lng": -106.2,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-kearney",
+     "ref": "l-kearney",
+     "name": "Fort Kearney",
+     "lat": 40.6436,
+     "lng": -99.004,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-newyork",
+     "ref": "l-newyork",
+     "name": "Nueva York",
+     "lat": 40.7033,
+     "lng": -74.017,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-liverpool",
+     "ref": "l-liverpool",
+     "name": "Liverpool",
+     "lat": 53.4084,
+     "lng": -2.9916,
+     "color": "#111111",
+     "note": ""
+    },
+    {
+     "id": "p-paris",
+     "ref": "",
+     "name": "París",
+     "lat": 48.8566,
+     "lng": 2.3522,
+     "color": "#6b6b6b",
+     "note": ""
+    },
+    {
+     "id": "p-brindisi",
+     "ref": "",
+     "name": "Brindisi",
+     "lat": 40.6386,
+     "lng": 17.945,
+     "color": "#6b6b6b",
+     "note": ""
+    },
+    {
+     "id": "p-aden",
+     "ref": "",
+     "name": "Adén",
+     "lat": 12.7855,
+     "lng": 45.0187,
+     "color": "#6b6b6b",
+     "note": ""
+    },
+    {
+     "id": "p-rangoon",
+     "ref": "",
+     "name": "Rangún",
+     "lat": 16.7726,
+     "lng": 96.1607,
+     "color": "#6b6b6b",
+     "note": ""
+    },
+    {
+     "id": "p-shanghai",
+     "ref": "",
+     "name": "Shanghái",
+     "lat": 31.2304,
+     "lng": 121.491,
+     "color": "#6b6b6b",
+     "note": ""
+    },
+    {
+     "id": "p-omaha",
+     "ref": "",
+     "name": "Omaha",
+     "lat": 41.2565,
+     "lng": -95.9345,
+     "color": "#6b6b6b",
+     "note": ""
+    },
+    {
+     "id": "p-queenstown",
+     "ref": "",
+     "name": "Queenstown (Cobh)",
+     "lat": 51.8503,
+     "lng": -8.2943,
+     "color": "#6b6b6b",
+     "note": ""
+    },
+    {
+     "id": "p-kholby",
+     "ref": "",
+     "name": "Kholby",
+     "lat": 22.75,
+     "lng": 77.73,
+     "color": "#6b6b6b",
+     "note": ""
+    },
+    {
+     "id": "p-dover",
+     "ref": "",
+     "name": "Dover",
+     "lat": 51.1279,
+     "lng": 1.3134,
+     "color": "#6b6b6b",
+     "note": ""
+    }
+   ],
+   "links": [],
+   "routes": [
+    {
+     "id": "w-01",
+     "name": "Londres – Dover – París – Brindisi",
+     "points": [
+      [
+       51.507,
+       -0.124
+      ],
+      [
+       51.128,
+       1.313
+      ],
+      [
+       50.95,
+       1.85
+      ],
+      [
+       48.857,
+       2.352
+      ],
+      [
+       45.75,
+       4.85
+      ],
+      [
+       45.07,
+       7.69
+      ],
+      [
+       44.49,
+       11.34
+      ],
+      [
+       41.12,
+       16.87
+      ],
+      [
+       40.639,
+       17.945
+      ]
+     ],
+     "mode": "dampfzug",
+     "terrain": "schiene",
+     "color": "#8a3b00",
+     "note": "Por el Mont Cenis a Brindisi (el canal de la Mancha en barco, aquí simplificado)."
+    },
+    {
+     "id": "w-02",
+     "name": "Brindisi – Suez",
+     "points": [
+      [
+       40.639,
+       17.945
+      ],
+      [
+       37.5,
+       20.5
+      ],
+      [
+       34.0,
+       26.0
+      ],
+      [
+       31.6,
+       31.0
+      ],
+      [
+       31.26,
+       32.3
+      ],
+      [
+       29.97,
+       32.55
+      ]
+     ],
+     "mode": "dampfer",
+     "terrain": "wasser",
+     "color": "#1f4e79",
+     "note": ""
+    },
+    {
+     "id": "w-03",
+     "name": "Suez – Adén – Bombay (Mongolia)",
+     "points": [
+      [
+       29.97,
+       32.55
+      ],
+      [
+       27.5,
+       34.0
+      ],
+      [
+       20.0,
+       38.8
+      ],
+      [
+       14.0,
+       42.5
+      ],
+      [
+       12.79,
+       45.02
+      ],
+      [
+       13.5,
+       52.0
+      ],
+      [
+       16.5,
+       62.0
+      ],
+      [
+       18.94,
+       72.83
+      ]
+     ],
+     "mode": "dampfer",
+     "terrain": "wasser",
+     "color": "#1f4e79",
+     "note": ""
+    },
+    {
+     "id": "w-04",
+     "name": "Bombay – Kholby (tren)",
+     "points": [
+      [
+       18.94,
+       72.83
+      ],
+      [
+       19.99,
+       73.79
+      ],
+      [
+       21.0,
+       75.56
+      ],
+      [
+       22.75,
+       77.73
+      ]
+     ],
+     "mode": "dampfzug",
+     "terrain": "schiene",
+     "color": "#8a3b00",
+     "note": ""
+    },
+    {
+     "id": "w-05",
+     "name": "Kholby – Allahabad (Kiouni)",
+     "points": [
+      [
+       22.75,
+       77.73
+      ],
+      [
+       23.6,
+       78.4
+      ],
+      [
+       24.6,
+       79.8
+      ],
+      [
+       25.4358,
+       81.8463
+      ]
+     ],
+     "mode": "elefant",
+     "terrain": "quer",
+     "color": "#2f5d50",
+     "note": "A lomos del elefante por la selva, rescate de Aouda cerca de Pillaji."
+    },
+    {
+     "id": "w-06",
+     "name": "Allahabad – Benarés – Calcuta",
+     "points": [
+      [
+       25.44,
+       81.85
+      ],
+      [
+       25.32,
+       82.97
+      ],
+      [
+       25.6,
+       85.14
+      ],
+      [
+       24.0,
+       87.3
+      ],
+      [
+       22.57,
+       88.36
+      ]
+     ],
+     "mode": "dampfzug",
+     "terrain": "schiene",
+     "color": "#8a3b00",
+     "note": ""
+    },
+    {
+     "id": "w-07",
+     "name": "Calcuta – Singapur – Hong Kong",
+     "points": [
+      [
+       22.57,
+       88.36
+      ],
+      [
+       21.5,
+       88.0
+      ],
+      [
+       16.5,
+       94.0
+      ],
+      [
+       12.0,
+       97.5
+      ],
+      [
+       6.0,
+       98.0
+      ],
+      [
+       3.5,
+       100.5
+      ],
+      [
+       1.29,
+       103.85
+      ],
+      [
+       6.0,
+       107.0
+      ],
+      [
+       12.5,
+       110.5
+      ],
+      [
+       18.0,
+       113.0
+      ],
+      [
+       22.29,
+       114.16
+      ]
+     ],
+     "mode": "dampfer",
+     "terrain": "wasser",
+     "color": "#1f4e79",
+     "note": ""
+    },
+    {
+     "id": "w-08",
+     "name": "Hong Kong – Shanghái (Tankadere)",
+     "points": [
+      [
+       22.29,
+       114.16
+      ],
+      [
+       23.5,
+       117.5
+      ],
+      [
+       26.0,
+       120.5
+      ],
+      [
+       29.0,
+       122.6
+      ],
+      [
+       31.23,
+       121.49
+      ]
+     ],
+     "mode": "segel",
+     "terrain": "wasser",
+     "color": "#5a4a8a",
+     "note": "Barco piloto en pleno tifón. 800 millas a vela."
+    },
+    {
+     "id": "w-09",
+     "name": "Shanghái – Yokohama",
+     "points": [
+      [
+       31.23,
+       121.49
+      ],
+      [
+       31.0,
+       125.5
+      ],
+      [
+       32.5,
+       130.0
+      ],
+      [
+       33.5,
+       135.5
+      ],
+      [
+       35.44,
+       139.64
+      ]
+     ],
+     "mode": "dampfer",
+     "terrain": "wasser",
+     "color": "#1f4e79",
+     "note": ""
+    },
+    {
+     "id": "w-10",
+     "name": "Yokohama – San Francisco (General Grant)",
+     "points": [
+      [
+       35.44,
+       139.64
+      ],
+      [
+       38.0,
+       155.0
+      ],
+      [
+       40.0,
+       175.0
+      ],
+      [
+       40.0,
+       195.0
+      ],
+      [
+       39.0,
+       215.0
+      ],
+      [
+       37.79,
+       237.59
+      ]
+     ],
+     "mode": "dampfer",
+     "terrain": "wasser",
+     "color": "#1f4e79",
+     "note": "Por la línea de cambio de fecha: aquí Fogg gana el día sin darse cuenta."
+    },
+    {
+     "id": "w-11",
+     "name": "San Francisco – Fort Kearney (ferrocarril del Pacífico)",
+     "points": [
+      [
+       37.79,
+       -122.41
+      ],
+      [
+       38.58,
+       -121.49
+      ],
+      [
+       39.53,
+       -119.81
+      ],
+      [
+       40.97,
+       -117.73
+      ],
+      [
+       41.22,
+       -111.97
+      ],
+      [
+       40.76,
+       -111.89
+      ],
+      [
+       41.79,
+       -107.23
+      ],
+      [
+       41.14,
+       -104.82
+      ],
+      [
+       40.64,
+       -99.0
+      ]
+     ],
+     "mode": "dampfzug",
+     "terrain": "schiene",
+     "color": "#8a3b00",
+     "note": ""
+    },
+    {
+     "id": "w-12",
+     "name": "Fort Kearney – Omaha (trineo de vela)",
+     "points": [
+      [
+       40.64,
+       -99.0
+      ],
+      [
+       40.92,
+       -98.34
+      ],
+      [
+       41.13,
+       -96.9
+      ],
+      [
+       41.26,
+       -95.93
+      ]
+     ],
+     "mode": "schlitten",
+     "terrain": "feldweg",
+     "color": "#5a4a8a",
+     "note": ""
+    },
+    {
+     "id": "w-13",
+     "name": "Omaha – Chicago – Nueva York",
+     "points": [
+      [
+       41.26,
+       -95.93
+      ],
+      [
+       41.6,
+       -93.6
+      ],
+      [
+       41.88,
+       -87.63
+      ],
+      [
+       41.5,
+       -81.69
+      ],
+      [
+       42.89,
+       -78.88
+      ],
+      [
+       42.65,
+       -73.75
+      ],
+      [
+       40.7,
+       -74.02
+      ]
+     ],
+     "mode": "dampfzug",
+     "terrain": "schiene",
+     "color": "#8a3b00",
+     "note": ""
+    },
+    {
+     "id": "w-14",
+     "name": "Nueva York – Queenstown (Henrietta)",
+     "points": [
+      [
+       40.7,
+       -74.02
+      ],
+      [
+       41.5,
+       -60.0
+      ],
+      [
+       45.0,
+       -45.0
+      ],
+      [
+       49.0,
+       -25.0
+      ],
+      [
+       51.85,
+       -8.29
+      ]
+     ],
+     "mode": "dampfer",
+     "terrain": "wasser",
+     "color": "#1f4e79",
+     "note": "Fogg quema la superestructura del barco."
+    },
+    {
+     "id": "w-15",
+     "name": "Queenstown – Dublín – Liverpool – Londres",
+     "points": [
+      [
+       51.85,
+       -8.29
+      ],
+      [
+       52.66,
+       -7.25
+      ],
+      [
+       53.35,
+       -6.26
+      ],
+      [
+       53.41,
+       -2.99
+      ],
+      [
+       52.48,
+       -1.9
+      ],
+      [
+       51.53,
+       -0.13
+      ]
+     ],
+     "mode": "dampfzug",
+     "terrain": "schiene",
+     "color": "#8a3b00",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

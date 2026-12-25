@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+<title>Connect Federlicht to OneDrive</title>
+<meta name="description" content="Three steps: sign in to Microsoft, give consent once, choose your project folder.">
+<link rel="alternate" hreflang="de" href="https://silentducktoy78.github.io/federlicht/anleitung.html">
+<link rel="alternate" hreflang="en" href="https://silentducktoy78.github.io/federlicht/en/guide.html">
+<link rel="alternate" hreflang="es" href="https://silentducktoy78.github.io/federlicht/es/guia.html">
+<link rel="alternate" hreflang="it" href="https://silentducktoy78.github.io/federlicht/it/guida.html">
+<link rel="alternate" hreflang="x-default" href="https://silentducktoy78.github.io/federlicht/en/guide.html">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="langs" aria-label="Language"><a href="../anleitung.html" hreflang="de" lang="de">Deutsch</a> <span aria-current="page">English</span> <a href="../es/guia.html" hreflang="es" lang="es">Español</a> <a href="../it/guida.html" hreflang="it" lang="it">Italiano</a></nav>
+<main class="page">
+  <a class="back" href="./">← Federlicht</a>
+  <h1>Connect Federlicht to OneDrive</h1>
+  <p>All you need is a Microsoft account with OneDrive. There is nothing to set up or enter.</p>
+
+  <div class="short">
+    <ol>
+      <li><strong>Sign in.</strong> Open <a href="../app.html?lang=en">Federlicht</a>, choose <em>Open project</em> or <em>New project</em>, then <em>OneDrive / Microsoft 365</em> and <em>Sign in to Microsoft</em>. A small Microsoft window opens.</li>
+      <li><strong>Give consent.</strong> The first time, Microsoft asks whether Federlicht may access your files. Accept this. Normally you won’t be asked again.</li>
+      <li><strong>Choose a folder.</strong> Select your project’s folder and click <em>Open</em>. For a new project, select the folder it should go in, enter a name and click <em>Create here</em>. Folders from other people are under <em>Shared with me</em>.</li>
+    </ol>
+  </div>
+
+  <h2 id="microsoft">What Microsoft asks you, and why</h2>
+  <ul>
+    <li><strong>Read and change files.</strong> Federlicht has to open and save your chapters. At Microsoft, this permission covers all files you have access to, including shared ones, because shared project folders could not be opened otherwise. Federlicht uses it to show you your folders to choose from, and then works only in the project folder you select.</li>
+    <li><strong>Name and email address.</strong> Federlicht uses these to show you which account you are signed in with.</li>
+    <li><strong>Maintain access.</strong> So that you don’t have to keep signing in.</li>
+    <li><strong>“Unverified”.</strong> This label appears because Federlicht is a small project and has not gone through Microsoft’s publisher verification.</li>
+  </ul>
+  <p>Your texts stay in your OneDrive. Federlicht has no server of its own, and only Microsoft sees your password. Read more under <a href="privacy.html">Privacy and your texts</a>.</p>
+
+  <h2 id="hilfe">If something doesn’t work</h2>
+  <ul>
+    <li><strong>No window opens.</strong> Your browser is blocking pop-ups. Allow them for this site and click the sign-in button again.</li>
+    <li><strong>“Need admin approval”.</strong> With work and school accounts, the IT department often has to approve first. It helps to send them the link to this page. A personal Microsoft account doesn’t need this step.</li>
+    <li><strong>You can also do without signing in.</strong> In Edge and Chrome on a computer, you can use <em>Folder on this computer</em>. If it is inside your synced OneDrive folder, everything ends up in the cloud automatically.</li>
+  </ul>
+
+  <h2 id="abmelden">Sign out and withdraw access</h2>
+  <p>To sign out, go to <em>Options → Microsoft account → Sign out on this device</em>. You withdraw the permission itself at Microsoft: for personal accounts at <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>, for work and school accounts at <a href="https://myapps.microsoft.com">myapps.microsoft.com</a>.</p>
+  <p>Want to host Federlicht yourself or use your own app registration? See the <a href="https://github.com/silentducktoy78/federlicht/blob/main/SETUP.md">technical setup</a>.</p>
+</main>
+
+<footer>
+  <p><a href="./">Federlicht</a> · <a href="../app.html?lang=en">Open the app</a> · <a href="https://boraber-sail.org/impressum/">Legal notice (in German)</a></p>
+</footer>
+</body>
+</html>

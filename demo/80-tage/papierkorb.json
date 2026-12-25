@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "t-aden",
+   "kind": "chapter",
+   "title": "Zwischenhalt in Aden (gestrichen)",
+   "prevId": "k-09",
+   "chapters": [
+    {
+     "id": "k-aden",
+     "title": "Zwischenhalt in Aden (gestrichen)",
+     "parent": null,
+     "summary": "Kohlen bunkern, Hitze, eine Partie Whist. Bremst das Tempo.",
+     "locationId": "l-see",
+     "chrono": 9.5,
+     "chronoLabel": "14. Okt. 1872",
+     "present": [
+      "c-fogg",
+      "c-passepartout"
+     ],
+     "appearing": [],
+     "todos": [],
+     "tension": 2,
+     "strands": [
+      "s-reise"
+     ]
+    }
+   ],
+   "texts": {
+    "k-aden": "*Diese Szene stammt nicht von Jules Verne. Sie liegt als Beispiel im Papierkorb: Hol sie zurück, und sie steht wieder hinter Kapitel 9.*\n\nDie Mongolia nahm Kohlen ein. Fogg spielte weiter Whist, Passepartout ging an Land und sah sich die Zisternen an."
+   },
+   "deleted": "2026-12-21T19:30:00Z"
+  },
+  {
+   "id": "t-schirm",
+   "kind": "entity",
+   "type": "item",
+   "title": "Foggs Regenschirm",
+   "entity": {
+    "id": "i-schirm",
+    "type": "item",
+    "name": "Foggs Regenschirm",
+    "aliases": [],
+    "tags": [
+     "Reisegepäck"
+    ],
+    "description": "Verworfene Idee: ein Schirm, der nie gebraucht wird. Liegt als Beispiel im Papierkorb.",
+    "notes": "",
+    "color": "#a88a72"
+   },
+   "order": -1,
+   "deleted": "2026-12-21T19:30:00Z"
+  }
+ ]
+}

@@ -1,0 +1,2380 @@
+{
+ "version": 1,
+ "title": "Around the World in Eighty Days",
+ "author": "Jules Verne",
+ "demo": true,
+ "chapters": [
+  {
+   "id": "k-01",
+   "title": "Phileas Fogg and Passepartout accept each other, the one as master, the other as man",
+   "parent": null,
+   "summary": "Portrait of the puzzling, punctual gentleman. Fogg hires Passepartout, to the very minute.",
+   "locationId": "l-london",
+   "chrono": 1,
+   "chronoLabel": "2 Oct 1872",
+   "present": [
+    "c-fogg",
+    "c-passepartout",
+    "c-forster"
+   ],
+   "appearing": [],
+   "todos": [
+    {
+     "text": "Trim the opening? Try halving the list of everything Fogg is not",
+     "done": false
+    }
+   ],
+   "tension": 2,
+   "strands": [
+    "s-reise"
+   ],
+   "folder": "quellen/Kapitel/01 Phileas Fogg and Passepartout accept each other",
+   "pov": "c-fogg"
+  },
+  {
+   "id": "k-02",
+   "title": "Passepartout is convinced that he has at last found his ideal",
+   "parent": null,
+   "summary": "Passepartout explores the house and looks forward to a quiet life with a man who runs like a machine.",
+   "locationId": "l-london",
+   "chrono": 2,
+   "chronoLabel": "2 Oct 1872",
+   "present": [
+    "c-passepartout"
+   ],
+   "appearing": [
+    "c-fogg"
+   ],
+   "todos": [],
+   "tension": 2,
+   "strands": [
+    "s-reise"
+   ],
+   "folder": "quellen/Kapitel/02 Passepartout is convinced that he has at last f",
+   "pov": "c-passepartout"
+  },
+  {
+   "id": "k-03",
+   "title": "A conversation takes place which seems likely to cost Phileas Fogg dear",
+   "parent": null,
+   "summary": "At the Reform Club the talk is of the bank robbery. A dispute about the “smaller” world turns into a wager of 20,000 pounds.",
+   "locationId": "l-london",
+   "chrono": 3,
+   "chronoLabel": "2 Oct 1872",
+   "present": [
+    "c-fogg",
+    "c-stuart",
+    "c-ralph",
+    "c-sullivan",
+    "c-fallentin",
+    "c-flanagan"
+   ],
+   "appearing": [],
+   "todos": [
+    {
+     "text": "Mark the wager as a leitmotif in the story arc",
+     "done": true
+    },
+    {
+     "text": "Check the itinerary from the Daily Telegraph against the map",
+     "done": false
+    }
+   ],
+   "tension": 4,
+   "beat": "Inciting incident",
+   "strands": [
+    "s-reise",
+    "s-wette"
+   ],
+   "folder": "quellen/Kapitel/03 A conversation takes place which seems likely t",
+   "pov": "c-fogg",
+   "goals": [
+    {
+     "entityId": "c-fogg",
+     "which": "open",
+     "effect": "advance",
+     "note": "Small talk turns into a plan."
+    }
+   ]
+  },
+  {
+   "id": "k-04",
+   "title": "Phileas Fogg astounds Passepartout, his servant",
+   "parent": null,
+   "summary": "A hasty departure. At Charing Cross station Fogg says goodbye to his fellow club members.",
+   "locationId": "l-london",
+   "chrono": 4,
+   "chronoLabel": "2 Oct 1872, evening",
+   "present": [
+    "c-fogg",
+    "c-passepartout"
+   ],
+   "appearing": [
+    "i-tasche",
+    "i-bradshaw",
+    "i-gas"
+   ],
+   "todos": [],
+   "tension": 5,
+   "strands": [
+    "s-reise"
+   ],
+   "folder": "quellen/Kapitel/04 Phileas Fogg astounds Passepartout, his servant",
+   "pov": "c-passepartout",
+   "goals": [
+    {
+     "entityId": "c-passepartout",
+     "which": "open",
+     "effect": "thwart",
+     "note": "So much for the quiet life."
+    }
+   ]
+  },
+  {
+   "id": "k-05",
+   "title": "A new species of funds, unknown to the moneyed men, appears on ’Change",
+   "parent": null,
+   "summary": "London bets for or against Fogg. A telegram from Suez makes him look like the bank robber.",
+   "locationId": "l-london",
+   "chrono": 5,
+   "chronoLabel": "October 1872",
+   "present": [],
+   "appearing": [
+    "c-fogg"
+   ],
+   "todos": [],
+   "tension": 3,
+   "strands": [
+    "s-reise",
+    "s-wette"
+   ],
+   "folder": "quellen/Kapitel/05 A new species of funds, unknown to the moneyed"
+  },
+  {
+   "id": "k-06",
+   "title": "Fix, the detective, betrays a very natural impatience",
+   "parent": null,
+   "summary": "In Suez, Detective Fix is waiting for the steamer Mongolia and believes that Fogg is the thief.",
+   "locationId": "l-suez",
+   "chrono": 6,
+   "chronoLabel": "9 Oct 1872",
+   "present": [
+    "c-fix"
+   ],
+   "appearing": [
+    "c-fogg"
+   ],
+   "todos": [],
+   "tension": 4,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/06 Fix, the detective, betrays a very natural impa",
+   "pov": "c-fix",
+   "goals": [
+    {
+     "entityId": "c-fix",
+     "which": "open",
+     "effect": "advance",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "k-07",
+   "title": "The uselessness of passports as aids to detectives is once more demonstrated",
+   "parent": null,
+   "summary": "Fogg has his passport stamped. Without a warrant, Fix cannot hold him.",
+   "locationId": "l-suez",
+   "chrono": 7,
+   "chronoLabel": "9 Oct 1872",
+   "present": [
+    "c-fix",
+    "c-passepartout",
+    "c-fogg"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 5,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/07 The uselessness of passports as aids to detecti",
+   "pov": "c-fix"
+  },
+  {
+   "id": "k-08",
+   "title": "Passepartout talks rather more, perhaps, than is prudent",
+   "parent": null,
+   "summary": "Talkative Passepartout tells Fix about the wager and the hurried departure.",
+   "locationId": "l-suez",
+   "chrono": 8,
+   "chronoLabel": "9 Oct 1872",
+   "present": [
+    "c-passepartout",
+    "c-fix"
+   ],
+   "appearing": [
+    "i-uhr"
+   ],
+   "todos": [],
+   "tension": 5,
+   "strands": [
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/08 Passepartout talks rather more, perhaps, than i",
+   "pov": "c-passepartout",
+   "goals": [
+    {
+     "entityId": "c-fix",
+     "which": "open",
+     "effect": "advance",
+     "note": "Passepartout talks too much."
+    }
+   ]
+  },
+  {
+   "id": "k-09",
+   "title": "The Red Sea and the Indian Ocean prove propitious to the designs of Phileas Fogg",
+   "parent": null,
+   "summary": "A calm crossing on the Mongolia via Aden to Bombay, two days ahead of schedule.",
+   "locationId": "l-see",
+   "chrono": 9,
+   "chronoLabel": "9–20 Oct 1872",
+   "present": [
+    "c-fogg",
+    "c-passepartout",
+    "c-fix"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 3,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/09 The Red Sea and the Indian Ocean prove propitio"
+  },
+  {
+   "id": "k-10",
+   "title": "Passepartout is only too glad to get off with the loss of his shoes",
+   "parent": null,
+   "summary": "Passepartout enters a pagoda with his shoes on, is beaten and only just makes it to the train.",
+   "locationId": "l-bombay",
+   "chrono": 10,
+   "chronoLabel": "20 Oct 1872",
+   "present": [
+    "c-passepartout",
+    "c-fogg",
+    "c-fix"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 6,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/10 Passepartout is only too glad to get off with t",
+   "pov": "c-passepartout",
+   "goals": [
+    {
+     "entityId": "c-passepartout",
+     "which": "hidden",
+     "effect": "thwart",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "k-11",
+   "title": "Phileas Fogg secures a curious means of conveyance at a fabulous price",
+   "parent": null,
+   "summary": "At Kholby the railway line ends without warning. Fogg buys the elephant Kiouni.",
+   "locationId": "l-dschungel",
+   "chrono": 11,
+   "chronoLabel": "22 Oct 1872",
+   "present": [
+    "c-fogg",
+    "c-passepartout",
+    "c-cromarty",
+    "c-kiouni"
+   ],
+   "appearing": [
+    "i-tasche"
+   ],
+   "todos": [],
+   "tension": 5,
+   "strands": [
+    "s-reise"
+   ],
+   "folder": "quellen/Kapitel/11 Phileas Fogg secures a curious means of conveya",
+   "pov": "c-fogg"
+  },
+  {
+   "id": "k-12",
+   "title": "Phileas Fogg and his companions venture across the Indian forests, and what ensued",
+   "parent": null,
+   "summary": "A ride through the jungle. The travellers come upon a procession leading a young woman to be burned as a widow.",
+   "locationId": "l-dschungel",
+   "chrono": 12,
+   "chronoLabel": "22 Oct 1872",
+   "present": [
+    "c-fogg",
+    "c-passepartout",
+    "c-cromarty",
+    "c-kiouni"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 6,
+   "strands": [
+    "s-reise"
+   ],
+   "folder": "quellen/Kapitel/12 Phileas Fogg and his companions venture across"
+  },
+  {
+   "id": "k-13",
+   "title": "Passepartout receives a new proof that fortune favors the brave",
+   "parent": null,
+   "summary": "Passepartout saves Aouda at the last second, disguised as the dead man on the pyre.",
+   "locationId": "l-dschungel",
+   "chrono": 13,
+   "chronoLabel": "23 Oct 1872",
+   "present": [
+    "c-fogg",
+    "c-passepartout",
+    "c-cromarty",
+    "c-aouda",
+    "c-kiouni"
+   ],
+   "appearing": [],
+   "todos": [
+    {
+     "text": "Tell the rescue from Passepartout’s point of view",
+     "done": true
+    },
+    {
+     "text": "Give Kiouni a small scene of his own",
+     "done": false
+    }
+   ],
+   "tension": 8,
+   "beat": "Turning point 1",
+   "strands": [
+    "s-reise",
+    "s-aouda"
+   ],
+   "folder": "quellen/Kapitel/13 Passepartout receives a new proof that fortune",
+   "pov": "c-passepartout",
+   "goals": [
+    {
+     "entityId": "c-fogg",
+     "which": "open",
+     "effect": "thwart",
+     "note": "The head start is gone."
+    },
+    {
+     "entityId": "c-fogg",
+     "which": "hidden",
+     "effect": "advance",
+     "note": "He takes time for a human being."
+    }
+   ]
+  },
+  {
+   "id": "k-14",
+   "title": "Phileas Fogg descends the whole length of the beautiful valley of the Ganges without ever thinking of seeing it",
+   "parent": null,
+   "summary": "Farewell to Kiouni and Sir Francis. By rail through the Ganges valley to Calcutta.",
+   "locationId": "l-allahabad",
+   "chrono": 14,
+   "chronoLabel": "24 Oct 1872",
+   "present": [
+    "c-fogg",
+    "c-passepartout",
+    "c-aouda",
+    "c-cromarty"
+   ],
+   "appearing": [
+    "c-kiouni"
+   ],
+   "todos": [],
+   "tension": 4,
+   "strands": [
+    "s-reise"
+   ],
+   "folder": "quellen/Kapitel/14 Phileas Fogg descends the whole length of the b",
+   "pov": "c-aouda"
+  },
+  {
+   "id": "k-15",
+   "title": "The bag of banknotes disgorges some thousands of pounds more",
+   "parent": null,
+   "summary": "In court over the incident at the pagoda. Fogg pays bail and catches the ship.",
+   "locationId": "l-calcutta",
+   "chrono": 15,
+   "chronoLabel": "25 Oct 1872",
+   "present": [
+    "c-fogg",
+    "c-passepartout",
+    "c-aouda",
+    "c-fix"
+   ],
+   "appearing": [
+    "i-tasche"
+   ],
+   "todos": [],
+   "tension": 6,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/15 The bag of banknotes disgorges some thousands o",
+   "pov": "c-fix"
+  },
+  {
+   "id": "k-16",
+   "title": "Fix does not seem to understand in the least what is said to him",
+   "parent": null,
+   "summary": "On board the Rangoon. Fix seeks out Passepartout and plays innocent.",
+   "locationId": "l-see",
+   "chrono": 16,
+   "chronoLabel": "25–31 Oct 1872",
+   "present": [
+    "c-fix",
+    "c-passepartout",
+    "c-fogg",
+    "c-aouda"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 5,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/16 Fix does not seem to understand in the least wh"
+  },
+  {
+   "id": "k-17",
+   "title": "What happened on the voyage from Singapore to Hong Kong",
+   "parent": null,
+   "summary": "A short stop in Singapore, then a storm and a delay before Hong Kong.",
+   "locationId": "l-singapur",
+   "chrono": 17,
+   "chronoLabel": "31 Oct 1872",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-passepartout",
+    "c-fix"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 6,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/17 What happened on the voyage from Singapore to H",
+   "pov": "c-aouda"
+  },
+  {
+   "id": "k-18",
+   "title": "Phileas Fogg, Passepartout, and Fix go each about his business",
+   "parent": null,
+   "summary": "In Hong Kong Fix learns that the warrant has still not arrived. He has to stop Fogg.",
+   "locationId": "l-hongkong",
+   "chrono": 18,
+   "chronoLabel": "6 Nov 1872",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-passepartout",
+    "c-fix"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 6,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/18 Phileas Fogg, Passepartout, and Fix go each abo",
+   "pov": "c-fix"
+  },
+  {
+   "id": "k-19",
+   "title": "Passepartout takes a too great interest in his master, and what comes of it",
+   "parent": null,
+   "summary": "Fix lets Passepartout in on the secret, but he does not believe it. Fix drugs him in an opium den.",
+   "locationId": "l-hongkong",
+   "chrono": 19,
+   "chronoLabel": "6 Nov 1872",
+   "present": [
+    "c-passepartout",
+    "c-fix"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 7,
+   "strands": [
+    "s-fix",
+    "s-pp"
+   ],
+   "folder": "quellen/Kapitel/19 Passepartout takes a too great interest in his",
+   "pov": "c-passepartout",
+   "goals": [
+    {
+     "entityId": "c-fix",
+     "which": "open",
+     "effect": "advance",
+     "note": ""
+    },
+    {
+     "entityId": "c-passepartout",
+     "which": "hidden",
+     "effect": "thwart",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "k-20",
+   "title": "Fix comes face to face with Phileas Fogg",
+   "parent": null,
+   "summary": "The Carnatic has gone. Fogg charters the pilot boat Tankadere, and Fix travels with him.",
+   "locationId": "l-hongkong",
+   "chrono": 20,
+   "chronoLabel": "7 Nov 1872",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-fix",
+    "c-bunsby"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 7,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/20 Fix comes face to face with Phileas Fogg",
+   "pov": "c-fogg"
+  },
+  {
+   "id": "k-21",
+   "title": "The master of the “Tankadere” runs great risk of losing a reward of two hundred pounds",
+   "parent": null,
+   "summary": "A typhoon drives the Tankadere before it. Just off Shanghai they reach the steamer to Yokohama.",
+   "locationId": "l-see",
+   "chrono": 21,
+   "chronoLabel": "7–11 Nov 1872",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-fix",
+    "c-bunsby"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 8,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/21 The master of the “Tankadere” runs great risk o",
+   "pov": "c-aouda"
+  },
+  {
+   "id": "k-22",
+   "title": "Passepartout finds out that, even at the antipodes, it is convenient to have some money in one’s pocket",
+   "parent": null,
+   "summary": "Passepartout wakes up on the Carnatic, alone and penniless, and lands in Yokohama.",
+   "locationId": "l-yokohama",
+   "chrono": 22,
+   "chronoLabel": "13 Nov 1872",
+   "present": [
+    "c-passepartout"
+   ],
+   "appearing": [
+    "i-uhr"
+   ],
+   "todos": [],
+   "tension": 5,
+   "strands": [
+    "s-pp"
+   ],
+   "folder": "quellen/Kapitel/22 Passepartout finds out that, even at the antipo",
+   "pov": "c-passepartout",
+   "goals": [
+    {
+     "entityId": "c-passepartout",
+     "which": "hidden",
+     "effect": "thwart",
+     "note": "All alone in Yokohama."
+    }
+   ]
+  },
+  {
+   "id": "k-23",
+   "title": "Passepartout’s nose becomes outrageously long",
+   "parent": null,
+   "summary": "As an acrobat with the “Long Noses” he spots his master in the audience.",
+   "locationId": "l-yokohama",
+   "chrono": 23,
+   "chronoLabel": "13–14 Nov 1872",
+   "present": [
+    "c-passepartout",
+    "c-fogg",
+    "c-aouda"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 6,
+   "beat": "Midpoint",
+   "strands": [
+    "s-reise",
+    "s-aouda",
+    "s-pp"
+   ],
+   "folder": "quellen/Kapitel/23 Passepartout’s nose becomes outrageously long",
+   "pov": "c-aouda"
+  },
+  {
+   "id": "k-24",
+   "title": "Mr. Fogg and party cross the Pacific Ocean",
+   "parent": null,
+   "summary": "Across the Pacific on the General Grant. Fix and Passepartout make a fragile peace.",
+   "locationId": "l-see",
+   "chrono": 24,
+   "chronoLabel": "14 Nov–3 Dec 1872",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-passepartout",
+    "c-fix"
+   ],
+   "appearing": [
+    "i-uhr"
+   ],
+   "todos": [
+    {
+     "text": "Date line: only hint at it, do not explain it yet",
+     "done": false
+    }
+   ],
+   "tension": 4,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/24 Mr. Fogg and party cross the Pacific Ocean",
+   "pov": "c-fix"
+  },
+  {
+   "id": "k-25",
+   "title": "A slight glimpse is had of San Francisco",
+   "parent": null,
+   "summary": "Fogg is caught up in an election riot and clashes with Colonel Proctor.",
+   "locationId": "l-sanfrancisco",
+   "chrono": 25,
+   "chronoLabel": "3 Dec 1872",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-passepartout",
+    "c-fix",
+    "c-proctor"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 6,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/25 A slight glimpse is had of San Francisco",
+   "pov": "c-fogg",
+   "goals": [
+    {
+     "entityId": "c-fogg",
+     "which": "open",
+     "effect": "thwart",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "k-26",
+   "title": "Phileas Fogg and party travel by the Pacific Railroad",
+   "parent": null,
+   "summary": "By the Pacific Railroad through the Sierra Nevada; a herd of bison holds up the train.",
+   "locationId": "l-praerie",
+   "chrono": 26,
+   "chronoLabel": "3–5 Dec 1872",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-passepartout",
+    "c-fix"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 6,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/26 Phileas Fogg and party travel by the Pacific Ra"
+  },
+  {
+   "id": "k-27",
+   "title": "Passepartout undergoes, at a speed of twenty miles an hour, a course of Mormon history",
+   "parent": null,
+   "summary": "Passepartout listens to a Mormon preacher and flees his attempts to convert him.",
+   "locationId": "l-praerie",
+   "chrono": 27,
+   "chronoLabel": "5 Dec 1872",
+   "present": [
+    "c-passepartout"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 4,
+   "strands": [
+    "s-pp"
+   ],
+   "folder": "quellen/Kapitel/27 Passepartout undergoes, at a speed of twenty mi",
+   "pov": "c-passepartout"
+  },
+  {
+   "id": "k-28",
+   "title": "Passepartout does not succeed in making anybody listen to reason",
+   "parent": null,
+   "summary": "At Medicine Bow the bridge is rotten. The train races across at full speed and the bridge collapses behind it.",
+   "locationId": "l-praerie",
+   "chrono": 28,
+   "chronoLabel": "6 Dec 1872",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-passepartout",
+    "c-fix"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 8,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/28 Passepartout does not succeed in making anybody",
+   "pov": "c-aouda"
+  },
+  {
+   "id": "k-29",
+   "title": "Certain incidents are narrated which are only to be met with on American railroads",
+   "parent": null,
+   "summary": "Fogg and Proctor are about to fight a duel on the train when the Sioux attack. Passepartout brings the train to a halt.",
+   "locationId": "l-praerie",
+   "chrono": 29,
+   "chronoLabel": "7 Dec 1872",
+   "present": [
+    "c-fogg",
+    "c-proctor",
+    "c-fix",
+    "c-passepartout",
+    "c-aouda"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 9,
+   "beat": "Turning point 2",
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/29 Certain incidents are narrated which are only t",
+   "pov": "c-passepartout"
+  },
+  {
+   "id": "k-30",
+   "title": "Phileas Fogg simply does his duty",
+   "parent": null,
+   "summary": "Passepartout has been carried off. Fogg sacrifices his schedule and brings him back with a troop of soldiers.",
+   "locationId": "l-kearney",
+   "chrono": 30,
+   "chronoLabel": "7–8 Dec 1872",
+   "present": [
+    "c-fogg",
+    "c-passepartout",
+    "c-aouda",
+    "c-fix"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 8,
+   "strands": [
+    "s-reise",
+    "s-fix",
+    "s-pp"
+   ],
+   "folder": "quellen/Kapitel/30 Phileas Fogg simply does his duty",
+   "pov": "c-fogg",
+   "goals": [
+    {
+     "entityId": "c-fogg",
+     "which": "open",
+     "effect": "thwart",
+     "note": ""
+    },
+    {
+     "entityId": "c-fogg",
+     "which": "hidden",
+     "effect": "betray",
+     "note": "A man who only calculates would have travelled on."
+    }
+   ]
+  },
+  {
+   "id": "k-31",
+   "title": "Fix, the detective, considerably furthers the interests of Phileas Fogg",
+   "parent": null,
+   "summary": "By sail sledge across the snowy prairie to Omaha.",
+   "locationId": "l-kearney",
+   "chrono": 31,
+   "chronoLabel": "8–9 Dec 1872",
+   "present": [
+    "c-fix",
+    "c-fogg",
+    "c-aouda",
+    "c-passepartout"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 7,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/31 Fix, the detective, considerably furthers the i",
+   "pov": "c-fix"
+  },
+  {
+   "id": "k-32",
+   "title": "Phileas Fogg engages in a direct struggle with bad fortune",
+   "parent": null,
+   "summary": "The China left 45 minutes ago. Fogg goes aboard the Henrietta.",
+   "locationId": "l-newyork",
+   "chrono": 32,
+   "chronoLabel": "11 Dec 1872",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-passepartout",
+    "c-fix",
+    "c-speedy"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 7,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/32 Phileas Fogg engages in a direct struggle with",
+   "pov": "c-aouda"
+  },
+  {
+   "id": "k-33",
+   "title": "Phileas Fogg shows himself equal to the occasion",
+   "parent": null,
+   "summary": "Fogg buys the ship and, when the coal runs out, burns all the wood on board to reach Queenstown.",
+   "locationId": "l-see",
+   "chrono": 33,
+   "chronoLabel": "12–20 Dec 1872",
+   "present": [
+    "c-fogg",
+    "c-speedy",
+    "c-passepartout",
+    "c-aouda",
+    "c-fix"
+   ],
+   "appearing": [
+    "i-tasche"
+   ],
+   "todos": [],
+   "tension": 8,
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/33 Phileas Fogg shows himself equal to the occasio",
+   "pov": "c-fogg"
+  },
+  {
+   "id": "k-34",
+   "title": "Phileas Fogg at last reaches London",
+   "parent": null,
+   "summary": "In Liverpool Fix arrests Fogg. The real thief was caught long ago. Too late: they reach London only at 8.50 p.m.",
+   "locationId": "l-liverpool",
+   "chrono": 35,
+   "chronoLabel": "21 Dec 1872",
+   "present": [
+    "c-fogg",
+    "c-fix",
+    "c-passepartout",
+    "c-aouda"
+   ],
+   "appearing": [],
+   "todos": [],
+   "tension": 10,
+   "beat": "Low point",
+   "strands": [
+    "s-reise",
+    "s-fix"
+   ],
+   "folder": "quellen/Kapitel/34 Phileas Fogg at last reaches London",
+   "pov": "c-fix",
+   "goals": [
+    {
+     "entityId": "c-fix",
+     "which": "open",
+     "effect": "advance",
+     "note": "He gets what he wanted, and it is wrong."
+    },
+    {
+     "entityId": "c-fogg",
+     "which": "open",
+     "effect": "thwart",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "k-35",
+   "title": "Phileas Fogg does not have to repeat his orders to Passepartout twice",
+   "parent": null,
+   "summary": "Aouda and Fogg want to marry. At the clergyman’s, Passepartout learns that today is only Saturday!",
+   "locationId": "l-london",
+   "chrono": 36,
+   "chronoLabel": "22 Dec 1872 (as they believe)",
+   "present": [
+    "c-passepartout",
+    "c-fogg",
+    "c-aouda"
+   ],
+   "appearing": [
+    "i-gas"
+   ],
+   "todos": [],
+   "tension": 4,
+   "strands": [
+    "s-aouda"
+   ],
+   "folder": "quellen/Kapitel/35 Phileas Fogg does not have to repeat his orders",
+   "pov": "c-passepartout",
+   "goals": [
+    {
+     "entityId": "c-aouda",
+     "which": "hidden",
+     "effect": "advance",
+     "note": "She is the one who proposes."
+    },
+    {
+     "entityId": "c-fogg",
+     "which": "hidden",
+     "effect": "advance",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "k-36",
+   "title": "Phileas Fogg’s name is once more at a premium on ’Change",
+   "parent": null,
+   "summary": "The real thief has been caught, and bets on Fogg rise again. At the Reform Club his opponents are waiting.",
+   "locationId": "l-london",
+   "chrono": 34,
+   "chronoLabel": "17–21 Dec 1872",
+   "present": [
+    "c-stuart",
+    "c-ralph",
+    "c-sullivan",
+    "c-fallentin",
+    "c-flanagan"
+   ],
+   "appearing": [
+    "c-fogg"
+   ],
+   "todos": [],
+   "tension": 6,
+   "strands": [
+    "s-wette"
+   ],
+   "folder": "quellen/Kapitel/36 Phileas Fogg’s name is once more at a premium o"
+  },
+  {
+   "id": "k-37",
+   "title": "It is shown that Phileas Fogg gained nothing by his tour around the world, unless it were happiness",
+   "parent": null,
+   "summary": "Fogg enters the Reform Club on the very second. He has gained a day by crossing the date line but, above all, Aouda.",
+   "locationId": "l-london",
+   "chrono": 37,
+   "chronoLabel": "21 Dec 1872, 8.45 p.m.",
+   "present": [
+    "c-fogg",
+    "c-aouda",
+    "c-passepartout",
+    "c-stuart",
+    "c-ralph",
+    "c-sullivan",
+    "c-fallentin",
+    "c-flanagan"
+   ],
+   "appearing": [
+    "i-uhr"
+   ],
+   "todos": [],
+   "tension": 9,
+   "beat": "Climax",
+   "strands": [
+    "s-reise",
+    "s-aouda",
+    "s-wette"
+   ],
+   "folder": "quellen/Kapitel/37 It is shown that Phileas Fogg gained nothing by",
+   "pov": "c-fogg",
+   "goals": [
+    {
+     "entityId": "c-fogg",
+     "which": "open",
+     "effect": "advance",
+     "note": ""
+    },
+    {
+     "entityId": "c-fogg",
+     "which": "hidden",
+     "effect": "advance",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "c-fogg",
+   "type": "character",
+   "name": "Phileas Fogg",
+   "aliases": [
+    "Fogg",
+    "Mr. Fogg",
+    "Mr Fogg"
+   ],
+   "description": "A wealthy, taciturn gentleman from London, member of the Reform Club. Lives by the clock, calculates everything in advance and never loses his composure. Bets half his fortune that he can circle the earth in eighty days.",
+   "notes": "Arc: from a “machine” to a human being who in the end wins more than the wager.",
+   "color": "#8fa3b8",
+   "folder": "quellen/Figuren/Phileas Fogg",
+   "tags": [
+    "Travelling party",
+    "Reform Club"
+   ],
+   "profile": {
+    "event": "ev-wette",
+    "wantOpen": "To travel around the world in eighty days and win the wager.",
+    "wantHidden": "For once not to be alone, without having to ask for it.",
+    "fear": "That something will happen which cannot be calculated.",
+    "blindSpot": "He mistakes his affection for a sense of duty.",
+    "voiceWords": "“That is foreseen.” Figures, times of day, no exclamations",
+    "voiceSentence": "short",
+    "voiceNotices": "Departure times and deviations from the plan, rarely the landscape",
+    "origin": "l-london",
+    "era": "era-ganz"
+   }
+  },
+  {
+   "id": "c-passepartout",
+   "type": "character",
+   "name": "Passepartout",
+   "aliases": [
+    "Jean Passepartout",
+    "Jean"
+   ],
+   "description": "Fogg’s new French servant, formerly a circus performer, gymnastics teacher and fireman in Paris. Warm-hearted, curious, energetic and often in trouble. All he wanted was a quiet life.",
+   "notes": "The comic figure and the heart of the story. His watch stubbornly keeps London time.",
+   "color": "#b8987a",
+   "folder": "quellen/Figuren/Passepartout",
+   "tags": [
+    "Travelling party"
+   ],
+   "profile": {
+    "event": "ev-zirkus",
+    "wantOpen": "A quiet life with an orderly gentleman.",
+    "wantHidden": "To be needed and to belong.",
+    "fear": "That his master will lose because of him.",
+    "blindSpot": "He trusts anyone who speaks to him kindly.",
+    "voiceWords": "Exclamations, sayings, “monsieur”",
+    "voiceSentence": "mixed",
+    "voiceNotices": "Smells, food, people, anything funny",
+    "origin": null,
+    "era": "era-ganz"
+   }
+  },
+  {
+   "id": "c-fix",
+   "type": "character",
+   "name": "Fix",
+   "aliases": [
+    "Detective Fix",
+    "Agent Fix",
+    "Mr. Fix"
+   ],
+   "description": "A police detective who takes Fogg for the bank robber and follows him halfway around the world, always hoping to arrest him on British soil.",
+   "notes": "An opponent out of duty, not malice.",
+   "color": "#b48a8a",
+   "folder": "quellen/Figuren/Fix",
+   "tags": [
+    "Travelling party",
+    "Opponent"
+   ],
+   "profile": {
+    "event": "ev-bankraub",
+    "wantOpen": "To arrest the bank robber and collect the reward.",
+    "wantHidden": "To be proved right, in his own eyes too.",
+    "fear": "That he has chased the wrong man around the world.",
+    "blindSpot": "He overlooks every clue that clears Fogg.",
+    "voiceWords": "Guesses stated as facts, “evidently”, “no doubt”",
+    "voiceSentence": "medium",
+    "voiceNotices": "Hands, luggage, escape routes",
+    "origin": "l-london",
+    "era": "era-ganz"
+   }
+  },
+  {
+   "id": "c-aouda",
+   "type": "character",
+   "name": "Aouda",
+   "aliases": [
+    "Mrs. Aouda"
+   ],
+   "description": "A young, educated widow from Bundelkhand whom Fogg and Passepartout save from being burned on her husband’s pyre. She then travels on with them.",
+   "notes": "Give her more decisions of her own: in the end she proposes, not Fogg.",
+   "color": "#9d90b3",
+   "folder": "quellen/Figuren/Aouda",
+   "tags": [
+    "Travelling party",
+    "Met on the way"
+   ],
+   "profile": {
+    "event": "ev-rettung",
+    "wantOpen": "To reach safety with her relative in Hong Kong.",
+    "wantHidden": "To decide for herself with whom she stays.",
+    "fear": "To be a burden.",
+    "blindSpot": "She takes Fogg’s silence for indifference.",
+    "voiceWords": "polite, precise, warm",
+    "voiceSentence": "long",
+    "voiceNotices": "what others leave unsaid",
+    "origin": "l-bombay",
+    "era": "era-ganz"
+   }
+  },
+  {
+   "id": "c-cromarty",
+   "type": "character",
+   "name": "Sir Francis Cromarty",
+   "aliases": [
+    "Cromarty",
+    "Sir Francis"
+   ],
+   "description": "Brigadier general of the British army in India, travels with Fogg from Bombay to Allahabad and plays whist with him.",
+   "notes": "",
+   "color": "#8fa88b",
+   "folder": "quellen/Figuren/Sir Francis Cromarty",
+   "tags": [
+    "Met on the way"
+   ],
+   "profile": {
+    "era": "era-asien"
+   }
+  },
+  {
+   "id": "c-stuart",
+   "type": "character",
+   "name": "Andrew Stuart",
+   "aliases": [
+    "Stuart"
+   ],
+   "description": "Engineer, whist partner at the Reform Club. Thinks the journey impossible and sets the wager in motion.",
+   "notes": "",
+   "color": "#8a9fb0",
+   "folder": "quellen/Figuren/Andrew Stuart",
+   "tags": [
+    "Reform Club",
+    "Opponent"
+   ],
+   "profile": {
+    "era": "era-london",
+    "event": "ev-wette",
+    "wantOpen": "To prove that the journey is impossible.",
+    "origin": "l-london"
+   }
+  },
+  {
+   "id": "c-ralph",
+   "type": "character",
+   "name": "Gauthier Ralph",
+   "aliases": [
+    "Ralph"
+   ],
+   "description": "Deputy governor of the Bank of England, member of the Reform Club.",
+   "notes": "",
+   "color": "#8a9fb0",
+   "folder": "quellen/Figuren/Gauthier Ralph",
+   "tags": [
+    "Reform Club"
+   ],
+   "profile": {
+    "era": "era-london"
+   }
+  },
+  {
+   "id": "c-sullivan",
+   "type": "character",
+   "name": "John Sullivan",
+   "aliases": [
+    "Sullivan"
+   ],
+   "description": "Banker, whist partner at the Reform Club.",
+   "notes": "",
+   "color": "#8a9fb0",
+   "folder": "quellen/Figuren/John Sullivan",
+   "tags": [
+    "Reform Club"
+   ],
+   "profile": {
+    "era": "era-london"
+   }
+  },
+  {
+   "id": "c-fallentin",
+   "type": "character",
+   "name": "Samuel Fallentin",
+   "aliases": [
+    "Fallentin"
+   ],
+   "description": "Banker, whist partner at the Reform Club.",
+   "notes": "",
+   "color": "#8a9fb0",
+   "folder": "quellen/Figuren/Samuel Fallentin",
+   "tags": [
+    "Reform Club"
+   ],
+   "profile": {
+    "era": "era-london"
+   }
+  },
+  {
+   "id": "c-flanagan",
+   "type": "character",
+   "name": "Thomas Flanagan",
+   "aliases": [
+    "Flanagan"
+   ],
+   "description": "Brewer, whist partner at the Reform Club.",
+   "notes": "",
+   "color": "#8a9fb0",
+   "folder": "quellen/Figuren/Thomas Flanagan",
+   "tags": [
+    "Reform Club"
+   ],
+   "profile": {
+    "era": "era-london"
+   }
+  },
+  {
+   "id": "c-forster",
+   "type": "character",
+   "name": "James Forster",
+   "aliases": [
+    "Forster"
+   ],
+   "description": "The servant Fogg dismissed: his shaving water was two degrees too cold.",
+   "notes": "",
+   "color": "#b39a9a",
+   "folder": "quellen/Figuren/James Forster",
+   "tags": [],
+   "profile": {
+    "era": "era-london"
+   }
+  },
+  {
+   "id": "c-proctor",
+   "type": "character",
+   "name": "Colonel Stamp Proctor",
+   "aliases": [
+    "Proctor",
+    "Stamp Proctor"
+   ],
+   "description": "A quarrelsome American with whom Fogg clashes in San Francisco and later wants to fight a duel on the train.",
+   "notes": "",
+   "color": "#a58fa0",
+   "folder": "quellen/Figuren/Colonel Stamp Proctor",
+   "tags": [
+    "Opponent",
+    "Met on the way"
+   ],
+   "profile": {
+    "era": "era-amerika",
+    "event": "ev-meeting",
+    "wantOpen": "Satisfaction.",
+    "origin": "l-sanfrancisco"
+   }
+  },
+  {
+   "id": "c-bunsby",
+   "type": "character",
+   "name": "John Bunsby",
+   "aliases": [
+    "Bunsby"
+   ],
+   "description": "Captain of the pilot boat Tankadere, which takes Fogg from Hong Kong to Shanghai.",
+   "notes": "",
+   "color": "#7fa7a3",
+   "folder": "quellen/Figuren/John Bunsby",
+   "tags": [
+    "Met on the way",
+    "Captain"
+   ],
+   "profile": {
+    "era": "era-asien"
+   }
+  },
+  {
+   "id": "c-speedy",
+   "type": "character",
+   "name": "Captain Speedy",
+   "aliases": [
+    "Speedy",
+    "Andrew Speedy"
+   ],
+   "description": "Grim captain of the Henrietta, which Fogg simply takes over in New York.",
+   "notes": "",
+   "color": "#7fa7a3",
+   "folder": "quellen/Figuren/Captain Speedy",
+   "tags": [
+    "Met on the way",
+    "Captain"
+   ],
+   "profile": {
+    "era": "era-amerika"
+   }
+  },
+  {
+   "id": "c-kiouni",
+   "type": "character",
+   "name": "Kiouni",
+   "aliases": [
+    "elephant",
+    "the elephant"
+   ],
+   "description": "The elephant Fogg buys in Kholby for 2,000 pounds when the railway line suddenly ends.",
+   "notes": "",
+   "color": "#b5a76e",
+   "folder": "quellen/Figuren/Kiouni",
+   "tags": [
+    "Met on the way"
+   ],
+   "profile": {
+    "era": "era-asien"
+   }
+  },
+  {
+   "id": "i-uhr",
+   "type": "item",
+   "name": "Passepartout’s watch",
+   "aliases": [
+    "silver watch",
+    "family watch"
+   ],
+   "description": "A large silver family watch that Passepartout never resets. It shows London time for the whole journey.",
+   "notes": "Shown early (ch. 8), so that the resolution in ch. 37 is fair.",
+   "color": "#a88a72",
+   "folder": "quellen/Gegenstände/Passepartout’s watch",
+   "tags": [
+    "Leitmotif",
+    "Luggage"
+   ]
+  },
+  {
+   "id": "i-tasche",
+   "type": "item",
+   "name": "Bag with banknotes",
+   "aliases": [
+    "travelling bag",
+    "bag of banknotes",
+    "carpet bag"
+   ],
+   "description": "Fogg’s travelling bag with 20,000 pounds in banknotes, from which he pays generously along the way.",
+   "notes": "",
+   "color": "#a88a72",
+   "folder": "quellen/Gegenstände/Bag with banknotes",
+   "tags": [
+    "Leitmotif",
+    "Luggage"
+   ]
+  },
+  {
+   "id": "i-bradshaw",
+   "type": "item",
+   "name": "Bradshaw",
+   "aliases": [
+    "railway guide"
+   ],
+   "description": "Fogg’s guide with timetables, which he uses to calculate his connections.",
+   "notes": "",
+   "color": "#a88a72",
+   "folder": "quellen/Gegenstände/Bradshaw",
+   "tags": [
+    "Luggage"
+   ]
+  },
+  {
+   "id": "i-gas",
+   "type": "item",
+   "name": "Gas flame",
+   "aliases": [
+    "gas burner"
+   ],
+   "description": "Passepartout forgot to turn off the gas in his room. It burns for eighty days at his expense.",
+   "notes": "",
+   "color": "#a88a72",
+   "folder": "quellen/Gegenstände/Gas flame",
+   "tags": [
+    "Leitmotif"
+   ]
+  },
+  {
+   "id": "l-london",
+   "type": "location",
+   "name": "London",
+   "aliases": [
+    "Saville Row",
+    "Reform Club",
+    "Pall Mall"
+   ],
+   "description": "Start and finish: Fogg’s house in Saville Row and the Reform Club in Pall Mall.",
+   "notes": "",
+   "color": "#8fa3b8",
+   "folder": "quellen/Orte/London",
+   "tags": [
+    "British soil"
+   ]
+  },
+  {
+   "id": "l-suez",
+   "type": "location",
+   "name": "Suez",
+   "aliases": [],
+   "description": "Port on the Suez Canal, where Fix waits for the steamer Mongolia.",
+   "notes": "",
+   "color": "#7fa7a3",
+   "folder": "quellen/Orte/Suez",
+   "tags": [
+    "Port"
+   ]
+  },
+  {
+   "id": "l-see",
+   "type": "location",
+   "name": "At sea",
+   "aliases": [
+    "Mongolia",
+    "Rangoon",
+    "Carnatic",
+    "General Grant",
+    "Henrietta"
+   ],
+   "description": "All the sea passages: Red Sea, Indian Ocean, Bay of Bengal, Pacific, Atlantic.",
+   "notes": "",
+   "color": "#9aab7d",
+   "folder": "quellen/Orte/At sea",
+   "tags": []
+  },
+  {
+   "id": "l-bombay",
+   "type": "location",
+   "name": "Bombay",
+   "aliases": [],
+   "description": "Arrival in India. Passepartout enters a pagoda with his shoes on.",
+   "notes": "",
+   "color": "#b48a8a",
+   "folder": "quellen/Orte/Bombay",
+   "tags": [
+    "Port",
+    "British soil",
+    "Asia"
+   ]
+  },
+  {
+   "id": "l-dschungel",
+   "type": "location",
+   "name": "Indian jungle",
+   "aliases": [
+    "Kholby",
+    "Pillaji",
+    "Bundelkhand"
+   ],
+   "description": "The railway ends here, at Kholby; they go on by elephant past Pillaji.",
+   "notes": "",
+   "color": "#8a9fb0",
+   "folder": "quellen/Orte/Indian jungle",
+   "tags": [
+    "Asia"
+   ]
+  },
+  {
+   "id": "l-allahabad",
+   "type": "location",
+   "name": "Allahabad",
+   "aliases": [
+    "Benares"
+   ],
+   "description": "Back on the railway; farewell to Kiouni.",
+   "notes": "",
+   "color": "#b8987a",
+   "folder": "quellen/Orte/Allahabad",
+   "tags": [
+    "British soil",
+    "Asia"
+   ]
+  },
+  {
+   "id": "l-calcutta",
+   "type": "location",
+   "name": "Calcutta",
+   "aliases": [],
+   "description": "Court hearing about the pagoda; Fogg pays a high bail.",
+   "notes": "",
+   "color": "#b5a76e",
+   "folder": "quellen/Orte/Calcutta",
+   "tags": [
+    "Port",
+    "British soil",
+    "Asia"
+   ]
+  },
+  {
+   "id": "l-singapur",
+   "type": "location",
+   "name": "Singapore",
+   "aliases": [],
+   "description": "Coaling station on the way to Hong Kong.",
+   "notes": "",
+   "color": "#b39a9a",
+   "folder": "quellen/Orte/Singapore",
+   "tags": [
+    "Port",
+    "British soil",
+    "Asia"
+   ]
+  },
+  {
+   "id": "l-hongkong",
+   "type": "location",
+   "name": "Hong Kong",
+   "aliases": [],
+   "description": "Passepartout is drugged in an opium den; the Carnatic leaves without Fogg.",
+   "notes": "The last British soil before Liverpool: Fix has to act here. Hence the opium den.",
+   "color": "#9d90b3",
+   "folder": "quellen/Orte/Hong Kong",
+   "tags": [
+    "Port",
+    "British soil",
+    "Asia"
+   ]
+  },
+  {
+   "id": "l-yokohama",
+   "type": "location",
+   "name": "Yokohama",
+   "aliases": [],
+   "description": "Passepartout alone and penniless; he performs with the “Long Noses”.",
+   "notes": "",
+   "color": "#a58fa0",
+   "folder": "quellen/Orte/Yokohama",
+   "tags": [
+    "Port",
+    "Asia"
+   ]
+  },
+  {
+   "id": "l-sanfrancisco",
+   "type": "location",
+   "name": "San Francisco",
+   "aliases": [],
+   "description": "Arrival in America, uproar at a political meeting.",
+   "notes": "",
+   "color": "#8fa88b",
+   "folder": "quellen/Orte/San Francisco",
+   "tags": [
+    "Port",
+    "America"
+   ]
+  },
+  {
+   "id": "l-praerie",
+   "type": "location",
+   "name": "Pacific Railroad",
+   "aliases": [
+    "Salt Lake City",
+    "Medicine Bow",
+    "prairie"
+   ],
+   "description": "The journey across the West: Mormons, shaky bridges, a duel on the train.",
+   "notes": "",
+   "color": "#a88a72",
+   "folder": "quellen/Orte/Pacific Railroad",
+   "tags": [
+    "America"
+   ]
+  },
+  {
+   "id": "l-kearney",
+   "type": "location",
+   "name": "Fort Kearney",
+   "aliases": [],
+   "description": "The Sioux attack, Passepartout is carried off, Fogg brings him back.",
+   "notes": "",
+   "color": "#8fa3b8",
+   "folder": "quellen/Orte/Fort Kearney",
+   "tags": [
+    "America"
+   ]
+  },
+  {
+   "id": "l-newyork",
+   "type": "location",
+   "name": "New York",
+   "aliases": [],
+   "description": "The China has left, Fogg charters the Henrietta.",
+   "notes": "",
+   "color": "#7fa7a3",
+   "folder": "quellen/Orte/New York",
+   "tags": [
+    "Port",
+    "America"
+   ]
+  },
+  {
+   "id": "l-liverpool",
+   "type": "location",
+   "name": "Liverpool",
+   "aliases": [
+    "Queenstown"
+   ],
+   "description": "British soil at last: Fix arrests Fogg.",
+   "notes": "",
+   "color": "#9aab7d",
+   "folder": "quellen/Orte/Liverpool",
+   "tags": [
+    "Port",
+    "British soil"
+   ]
+  }
+ ],
+ "locationsOrder": [
+  "l-london",
+  "l-suez",
+  "l-see",
+  "l-bombay",
+  "l-dschungel",
+  "l-allahabad",
+  "l-calcutta",
+  "l-singapur",
+  "l-hongkong",
+  "l-yokohama",
+  "l-sanfrancisco",
+  "l-praerie",
+  "l-kearney",
+  "l-newyork",
+  "l-liverpool"
+ ],
+ "markers": [],
+ "rejected": [],
+ "confirmed": [],
+ "manualLinks": [],
+ "stats": {},
+ "boardMode": "narrative",
+ "arc": {
+  "strands": [
+   {
+    "id": "s-reise",
+    "name": "The journey",
+    "color": "#b5a76e"
+   },
+   {
+    "id": "s-fix",
+    "name": "Fix in pursuit",
+    "color": "#7fa7a3"
+   },
+   {
+    "id": "s-aouda",
+    "name": "Aouda",
+    "color": "#b48a8a"
+   },
+   {
+    "id": "s-wette",
+    "name": "The wager",
+    "color": "#8fa3b8"
+   },
+   {
+    "id": "s-pp",
+    "name": "Passepartout alone",
+    "color": "#9d90b3"
+   }
+  ],
+  "threads": [
+   {
+    "id": "f-wette",
+    "title": "The wager",
+    "kind": "promise",
+    "from": {
+     "chapterId": "k-03"
+    },
+    "to": {
+     "chapterId": "k-37"
+    },
+    "entityId": null,
+    "note": "20,000 pounds: around the world in eighty days. Paid off on the very second at the Reform Club."
+   },
+   {
+    "id": "f-haftbefehl",
+    "title": "The warrant",
+    "kind": "secret",
+    "from": {
+     "chapterId": "k-06"
+    },
+    "to": {
+     "chapterId": "k-34"
+    },
+    "entityId": "c-fix",
+    "note": "Fix waits for the warrant the whole journey and only serves it in Liverpool."
+   },
+   {
+    "id": "f-plauderei",
+    "title": "Passepartout lets things slip",
+    "kind": "hint",
+    "from": {
+     "chapterId": "k-08"
+    },
+    "to": {
+     "chapterId": "k-19"
+    },
+    "entityId": "c-passepartout",
+    "note": "What Passepartout tells Fix in Suez, Fix uses against him in Hong Kong."
+   },
+   {
+    "id": "f-pagode",
+    "title": "Shoes in the pagoda",
+    "kind": "prop",
+    "from": {
+     "chapterId": "k-10"
+    },
+    "to": {
+     "chapterId": "k-15"
+    },
+    "entityId": null,
+    "note": "The incident in Bombay catches up with the travellers in court in Calcutta."
+   },
+   {
+    "id": "f-aouda",
+    "title": "Rescue → proposal",
+    "kind": "promise",
+    "from": {
+     "chapterId": "k-13"
+    },
+    "to": {
+     "chapterId": "k-35"
+    },
+    "entityId": "c-aouda",
+    "note": "Gratitude turns into love. It is Aouda who proposes."
+   },
+   {
+    "id": "f-uhr",
+    "title": "The day gained",
+    "kind": "secret",
+    "from": {
+     "chapterId": "k-08"
+    },
+    "to": {
+     "chapterId": "k-37"
+    },
+    "entityId": "i-uhr",
+    "note": "Passepartout refuses to reset his watch. Only at the end do we see what that means: if you travel east, you gain a day."
+   },
+   {
+    "id": "f-gas",
+    "title": "The gas flame",
+    "kind": "prop",
+    "from": {
+     "chapterId": "k-04"
+    },
+    "to": {
+     "chapterId": "k-37"
+    },
+    "entityId": "i-gas",
+    "note": "Running gag: eighty days of gas at Passepartout’s expense."
+   },
+   {
+    "id": "f-geld",
+    "title": "Where does Fogg’s fortune come from?",
+    "kind": "secret",
+    "from": {
+     "chapterId": "k-01",
+     "quote": "how he had made his fortune"
+    },
+    "to": null,
+    "entityId": "c-fogg",
+    "note": "A loose thread: the novel never resolves it. You can tell open threads by the question mark."
+   }
+  ],
+  "rules": [
+   {
+    "id": "r-1",
+    "a": "c-fix",
+    "b": "c-passepartout",
+    "before": "k-19",
+    "why": "otherwise Fix cannot let him in on the secret in Hong Kong"
+   },
+   {
+    "id": "r-2",
+    "a": "c-fogg",
+    "b": "c-proctor",
+    "before": "k-29",
+    "why": "otherwise the duel on the train has no reason"
+   },
+   {
+    "id": "r-3",
+    "a": "c-fogg",
+    "b": "c-aouda",
+    "before": "k-35",
+    "why": "so that the proposal rings true"
+   },
+   {
+    "id": "r-4",
+    "a": "c-fix",
+    "b": "c-fogg",
+    "before": "k-34",
+    "why": "so that the arrest in Liverpool hits home"
+   }
+  ]
+ },
+ "cast": {
+  "events": [
+   {
+    "id": "ev-zirkus",
+    "title": "Passepartout roams through France",
+    "when": "before 1867",
+    "year": 1866,
+    "locationId": null,
+    "chapterId": null,
+    "people": [
+     "c-passepartout"
+    ],
+    "note": "Singer, trick rider, gymnastics teacher, fireman in Paris. This backstory pays off in Yokohama and on the train."
+   },
+   {
+    "id": "ev-bankraub",
+    "title": "Bank robbery in London",
+    "when": "29 Sept 1872",
+    "year": 1872,
+    "locationId": "l-london",
+    "chapterId": null,
+    "people": [
+     "c-ralph",
+     "c-fix"
+    ],
+    "note": "A “gentleman” takes a bundle of banknotes from the cashier’s table. Unfortunately the description also fits Fogg."
+   },
+   {
+    "id": "ev-wette",
+    "title": "The wager",
+    "when": "2 Oct 1872",
+    "year": 1872,
+    "locationId": "l-london",
+    "chapterId": "k-03",
+    "people": [
+     "c-fogg",
+     "c-stuart",
+     "c-ralph",
+     "c-sullivan",
+     "c-fallentin",
+     "c-flanagan"
+    ],
+    "note": "20,000 pounds, half of Fogg’s fortune."
+   },
+   {
+    "id": "ev-suez",
+    "title": "Fix discovers Fogg",
+    "when": "9 Oct 1872",
+    "year": 1872,
+    "locationId": "l-suez",
+    "chapterId": "k-06",
+    "people": [
+     "c-fix",
+     "c-fogg",
+     "c-passepartout"
+    ],
+    "note": "From here on, suspicion travels with them."
+   },
+   {
+    "id": "ev-rettung",
+    "title": "Rescue from the pyre",
+    "when": "23 Oct 1872",
+    "year": 1872,
+    "locationId": "l-dschungel",
+    "chapterId": "k-13",
+    "people": [
+     "c-aouda",
+     "c-passepartout",
+     "c-fogg",
+     "c-cromarty",
+     "c-kiouni"
+    ],
+    "note": "For the first time Fogg sacrifices time for a human being."
+   },
+   {
+    "id": "ev-opium",
+    "title": "Opium den in Hong Kong",
+    "when": "6 Nov 1872",
+    "year": 1872,
+    "locationId": "l-hongkong",
+    "chapterId": "k-19",
+    "people": [
+     "c-fix",
+     "c-passepartout"
+    ],
+    "note": ""
+   },
+   {
+    "id": "ev-meeting",
+    "title": "Riot in San Francisco",
+    "when": "3 Dec 1872",
+    "year": 1872,
+    "locationId": "l-sanfrancisco",
+    "chapterId": "k-25",
+    "people": [
+     "c-fogg",
+     "c-proctor",
+     "c-fix"
+    ],
+    "note": "An insult and a promise: they will meet again."
+   },
+   {
+    "id": "ev-ueberfall",
+    "title": "Attack on the train",
+    "when": "7 Dec 1872",
+    "year": 1872,
+    "locationId": "l-praerie",
+    "chapterId": "k-29",
+    "people": [
+     "c-passepartout",
+     "c-fogg",
+     "c-proctor",
+     "c-aouda",
+     "c-fix"
+    ],
+    "note": ""
+   },
+   {
+    "id": "ev-henrietta",
+    "title": "The Henrietta goes up in smoke",
+    "when": "20 Dec 1872",
+    "year": 1872,
+    "locationId": "l-see",
+    "chapterId": "k-33",
+    "people": [
+     "c-fogg",
+     "c-speedy"
+    ],
+    "note": ""
+   },
+   {
+    "id": "ev-haft",
+    "title": "Arrest in Liverpool",
+    "when": "21 Dec 1872",
+    "year": 1872,
+    "locationId": "l-liverpool",
+    "chapterId": "k-34",
+    "people": [
+     "c-fogg",
+     "c-fix"
+    ],
+    "note": "By then the real thief has been in jail for three days."
+   }
+  ],
+  "relations": [
+   {
+    "id": "rel-1",
+    "a": "c-fogg",
+    "b": "c-passepartout",
+    "kind": "ally",
+    "label": "Master and servant",
+    "eventId": "ev-ueberfall",
+    "note": "Begins as a contract timed to the minute and ends in loyalty: Fogg brings him back from captivity."
+   },
+   {
+    "id": "rel-2",
+    "a": "c-fogg",
+    "b": "c-aouda",
+    "kind": "love",
+    "label": "Rescue, later love",
+    "eventId": "ev-rettung",
+    "note": "Fogg is the last to notice."
+   },
+   {
+    "id": "rel-3",
+    "a": "c-fix",
+    "b": "c-fogg",
+    "kind": "conflict",
+    "label": "takes him for the thief",
+    "eventId": "ev-suez",
+    "note": "Fix is wrong, but not evil. That makes him interesting."
+   },
+   {
+    "id": "rel-4",
+    "a": "c-fix",
+    "b": "c-passepartout",
+    "kind": "uncanny",
+    "label": "false friend",
+    "eventId": "ev-opium",
+    "note": "Fix seeks him out, pumps him for information and drugs him."
+   },
+   {
+    "id": "rel-5",
+    "a": "c-passepartout",
+    "b": "c-aouda",
+    "kind": "friend",
+    "label": "her rescuer",
+    "eventId": "ev-rettung",
+    "note": ""
+   },
+   {
+    "id": "rel-6",
+    "a": "c-fogg",
+    "b": "c-stuart",
+    "kind": "conflict",
+    "label": "Rivals in the wager",
+    "eventId": "ev-wette",
+    "note": ""
+   },
+   {
+    "id": "rel-7",
+    "a": "c-fogg",
+    "b": "c-ralph",
+    "kind": "friend",
+    "label": "Whist partners",
+    "eventId": "ev-wette",
+    "note": ""
+   },
+   {
+    "id": "rel-8",
+    "a": "c-fogg",
+    "b": "c-cromarty",
+    "kind": "friend",
+    "label": "Whist on the train",
+    "eventId": "ev-rettung",
+    "note": ""
+   },
+   {
+    "id": "rel-9",
+    "a": "c-passepartout",
+    "b": "c-kiouni",
+    "kind": "friend",
+    "label": "Lumps of sugar",
+    "eventId": null,
+    "note": ""
+   },
+   {
+    "id": "rel-10",
+    "a": "c-fogg",
+    "b": "c-proctor",
+    "kind": "conflict",
+    "label": "Duel",
+    "eventId": "ev-meeting",
+    "note": ""
+   },
+   {
+    "id": "rel-11",
+    "a": "c-fogg",
+    "b": "c-speedy",
+    "kind": "conflict",
+    "label": "buys his ship",
+    "eventId": "ev-henrietta",
+    "note": ""
+   },
+   {
+    "id": "rel-12",
+    "a": "c-fogg",
+    "b": "c-bunsby",
+    "kind": "ally",
+    "label": "Reward on arrival",
+    "eventId": null,
+    "note": ""
+   },
+   {
+    "id": "rel-13",
+    "a": "c-forster",
+    "b": "c-passepartout",
+    "kind": "other",
+    "label": "Predecessor",
+    "eventId": null,
+    "note": ""
+   }
+  ],
+  "layout": {},
+  "eras": [
+   {
+    "id": "era-ganz",
+    "name": "Whole journey",
+    "color": "#c9a46a"
+   },
+   {
+    "id": "era-london",
+    "name": "London stage",
+    "color": "#7fa7c9"
+   },
+   {
+    "id": "era-asien",
+    "name": "Asia stage",
+    "color": "#7fc0a8"
+   },
+   {
+    "id": "era-amerika",
+    "name": "America stage",
+    "color": "#d98f7a"
+   }
+  ],
+  "board": {
+   "items": [
+    {
+     "id": "fr-club",
+     "type": "frame",
+     "x": 0,
+     "y": 60,
+     "w": 230,
+     "h": 590,
+     "text": "Reform Club, London",
+     "color": "#a3b4c6",
+     "locked": true
+    },
+    {
+     "id": "fi-stuart",
+     "type": "figure",
+     "ref": "c-stuart",
+     "x": 30,
+     "y": 110,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-ralph",
+     "type": "figure",
+     "ref": "c-ralph",
+     "x": 30,
+     "y": 215,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-sullivan",
+     "type": "figure",
+     "ref": "c-sullivan",
+     "x": 30,
+     "y": 320,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-fallentin",
+     "type": "figure",
+     "ref": "c-fallentin",
+     "x": 30,
+     "y": 425,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-flanagan",
+     "type": "figure",
+     "ref": "c-flanagan",
+     "x": 30,
+     "y": 530,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-fogg",
+     "type": "figure",
+     "ref": "c-fogg",
+     "x": 520,
+     "y": 250,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-aouda",
+     "type": "figure",
+     "ref": "c-aouda",
+     "x": 760,
+     "y": 70,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-passepartout",
+     "type": "figure",
+     "ref": "c-passepartout",
+     "x": 760,
+     "y": 440,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-fix",
+     "type": "figure",
+     "ref": "c-fix",
+     "x": 430,
+     "y": 600,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-forster",
+     "type": "figure",
+     "ref": "c-forster",
+     "x": 760,
+     "y": 680,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-kiouni",
+     "type": "figure",
+     "ref": "c-kiouni",
+     "x": 1330,
+     "y": 480,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-cromarty",
+     "type": "figure",
+     "ref": "c-cromarty",
+     "x": 560,
+     "y": -60,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-bunsby",
+     "type": "figure",
+     "ref": "c-bunsby",
+     "x": 1330,
+     "y": -10,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-proctor",
+     "type": "figure",
+     "ref": "c-proctor",
+     "x": 1330,
+     "y": 150,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "fi-speedy",
+     "type": "figure",
+     "ref": "c-speedy",
+     "x": 1330,
+     "y": 310,
+     "w": 172,
+     "h": 78
+    },
+    {
+     "id": "nt-fogg",
+     "type": "note",
+     "x": 300,
+     "y": -40,
+     "w": 190,
+     "h": 130,
+     "color": "#c9bf8f",
+     "text": "Fogg is at the centre, but the heart is Passepartout: almost all friendships run through him."
+    }
+   ],
+   "edges": [],
+   "view": null
+  }
+ },
+ "storyBoard": {
+  "narrative": {
+   "items": [
+    {
+     "id": "sn-1",
+     "type": "note",
+     "x": 1456,
+     "y": 16,
+     "w": 300,
+     "h": 130,
+     "color": "#c9bf8f",
+     "text": "Here we leave London. The story only returns in chapter 35."
+    },
+    {
+     "id": "sn-2",
+     "type": "note",
+     "x": 2176,
+     "y": 266,
+     "w": 230,
+     "h": 110,
+     "color": "#a3b4c6",
+     "text": "At sea a lot of time passes in few chapters. Good for the pace."
+    }
+   ],
+   "edges": [],
+   "view": null
+  },
+  "chrono": {
+   "items": [],
+   "edges": [],
+   "view": null
+  },
+  "edges": [
+   {
+    "id": "se-1",
+    "from": "ch:k-10",
+    "to": "ch:k-15",
+    "label": "leads to",
+    "arrow": true
+   },
+   {
+    "id": "se-2",
+    "from": "ch:k-03",
+    "to": "ch:k-05",
+    "label": "triggers",
+    "arrow": true,
+    "bend": 60
+   }
+  ],
+  "locked": [
+   "ch:k-03"
+  ]
+ },
+ "boardView": "figures"
+}

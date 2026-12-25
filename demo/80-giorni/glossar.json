@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "id": "g-whist",
+   "term": "Whist",
+   "variants": [],
+   "category": "Società",
+   "language": "Inglese",
+   "period": "XIX secolo",
+   "equivalent": "",
+   "short": "Gioco di carte inglese per quattro persone in due coppie, antenato del bridge.",
+   "definition": "Gioco di prese inglese per quattro persone, che giocano a coppie. Nel XIX secolo è il gioco tipico dei club di Londra; Phileas Fogg vi gioca ogni giorno al Reform Club.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Whist",
+     "url": "https://it.wikipedia.org/wiki/Whist"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-gentleman",
+   "term": "Gentleman",
+   "variants": [
+    "gentlemen"
+   ],
+   "category": "Società",
+   "language": "Inglese",
+   "period": "XIX secolo",
+   "equivalent": "gentiluomo",
+   "short": "Inglese di rango e dai modi impeccabili.",
+   "definition": "In origine un uomo di rango senza titolo nobiliare; nell’Inghilterra vittoriana un ideale di contegno, onore e padronanza di sé che Fogg incarna.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Gentleman",
+     "url": "https://it.wikipedia.org/wiki/Gentleman"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-pfund",
+   "term": "Lira sterlina",
+   "variants": [
+    "sterline"
+   ],
+   "category": "Denaro",
+   "language": "",
+   "period": "XIX secolo",
+   "equivalent": "£",
+   "short": "Valuta britannica; la scommessa di Fogg è di 20.000 sterline.",
+   "definition": "La valuta della Gran Bretagna. Le 20.000 sterline puntate da Fogg erano una fortuna intorno al 1872.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Sterlina britannica",
+     "url": "https://it.wikipedia.org/wiki/Sterlina_britannica"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-comtoir",
+   "term": "Oriuolo",
+   "variants": [],
+   "category": "Parole antiche",
+   "language": "",
+   "period": "XIX secolo",
+   "equivalent": "orologio",
+   "short": "Forma antica di «orologio».",
+   "definition": "Parola d’uso letterario, oggi sostituita da «orologio». In questa traduzione d’epoca è l’enorme orologio d’argento che Passepartout tira fuori dal taschino.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Treccani: oriolo",
+     "url": "https://www.treccani.it/vocabolario/oriolo1/"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-fahrenheit",
+   "term": "gradi Fahrenheit",
+   "variants": [
+    "Fahrenheit"
+   ],
+   "category": "Misure",
+   "language": "",
+   "period": "XIX secolo",
+   "equivalent": "86 °F = 30 °C",
+   "short": "Scala di temperatura; 86 gradi Fahrenheit sono 30 gradi Celsius.",
+   "definition": "Scala di temperatura allora in uso in Gran Bretagna. Forster portò l’acqua per la barba a 84 °F (quasi 29 °C) invece che a 86 °F (30 °C) e per questo perse il posto.",
+   "refs": [
+    "c-forster"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Grado Fahrenheit",
+     "url": "https://it.wikipedia.org/wiki/Grado_Fahrenheit"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-detectiv",
+   "term": "Detective",
+   "variants": [
+    "detectives"
+   ],
+   "category": "Polizia",
+   "language": "Inglese",
+   "period": "XIX secolo",
+   "equivalent": "agente in borghese",
+   "short": "Investigatore della polizia in abiti civili.",
+   "definition": "Dall’inglese «to detect», «scoprire», parola ancora piuttosto nuova nel 1872. Nel romanzo sono agenti di polizia inviati nei grandi porti dopo il furto alla banca.",
+   "refs": [
+    "c-fix"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Detective",
+     "url": "https://it.wikipedia.org/wiki/Detective"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  }
+ ]
+}

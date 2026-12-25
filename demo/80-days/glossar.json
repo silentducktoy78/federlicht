@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "id": "g-whist",
+   "term": "Whist",
+   "variants": [],
+   "category": "Society",
+   "language": "English",
+   "period": "19th century",
+   "equivalent": "",
+   "short": "English card game for four people in two partnerships, forerunner of bridge.",
+   "definition": "English trick-taking game for four people who play in pairs. The typical game of London clubs in the 19th century; Phileas Fogg plays it daily at the Reform Club.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Whist",
+     "url": "https://en.wikipedia.org/wiki/Whist"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-gentleman",
+   "term": "Gentleman",
+   "variants": [
+    "gentlemen"
+   ],
+   "category": "Society",
+   "language": "English",
+   "period": "19th century",
+   "equivalent": "",
+   "short": "An Englishman of standing and impeccable manners.",
+   "definition": "Originally a man of standing without a title; in Victorian England an ideal of composure, honour and self-control, which Fogg embodies.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Gentleman",
+     "url": "https://en.wikipedia.org/wiki/Gentleman"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-pfund",
+   "term": "Pound sterling",
+   "variants": [
+    "pounds"
+   ],
+   "category": "Money",
+   "language": "",
+   "period": "19th century",
+   "equivalent": "£",
+   "short": "British currency; Fogg’s wager is for 20,000 pounds.",
+   "definition": "The currency of Great Britain. Fogg’s stake of 20,000 pounds was a fortune around 1872.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Pound sterling",
+     "url": "https://en.wikipedia.org/wiki/Pound_sterling"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-comtoir",
+   "term": "Counting-room",
+   "variants": [],
+   "category": "Trade",
+   "language": "",
+   "period": "19th century",
+   "equivalent": "office",
+   "short": "A merchant’s office.",
+   "definition": "An old word for the room or building where a trading house keeps its books and does its business.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipedia: Counting house",
+     "url": "https://en.wikipedia.org/wiki/Counting_house"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-fahrenheit",
+   "term": "degrees Fahrenheit",
+   "variants": [
+    "Fahrenheit"
+   ],
+   "category": "Measures",
+   "language": "",
+   "period": "19th century",
+   "equivalent": "86 °F = 30 °C",
+   "short": "Temperature scale; 86 degrees Fahrenheit are 30 degrees Celsius.",
+   "definition": "Temperature scale in common use in Britain at the time. Forster brought the shaving water at 84 °F (just under 29 °C) instead of 86 °F (30 °C) and lost his position for it.",
+   "refs": [
+    "c-forster"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Fahrenheit",
+     "url": "https://en.wikipedia.org/wiki/Fahrenheit"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-detectiv",
+   "term": "Detective",
+   "variants": [
+    "detectives"
+   ],
+   "category": "Police",
+   "language": "English",
+   "period": "19th century",
+   "equivalent": "",
+   "short": "Police investigator in plain clothes.",
+   "definition": "From “to detect”, still a fairly new word in 1872. In the novel they are police agents sent to the major ports after the bank robbery.",
+   "refs": [
+    "c-fix"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Detective",
+     "url": "https://en.wikipedia.org/wiki/Detective"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  }
+ ]
+}

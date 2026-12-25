@@ -1,0 +1,93 @@
+[
+ {
+  "id": "q-demo-1",
+  "chapterId": "k-01",
+  "quote": "Saville Row",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Savile Row, a street in London’s Mayfair, known today for its tailors.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-2",
+  "chapterId": "k-01",
+  "quote": "playing whist",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Whist: English card game for four people in two partnerships, a forerunner of bridge.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-3",
+  "chapterId": "k-01",
+  "quote": "the Barings",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Barings: private bank in London (founded in 1762), then one of the most important banking houses in the world.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-4",
+  "chapterId": "k-03",
+  "quote": "rubbers",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Rubber: in whist, a series of usually three games.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-5",
+  "chapterId": "k-03",
+  "quote": "steamboats",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Here: mail steamers on regular lines, carrying letters, freight and passengers.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-6",
+  "chapterId": "k-02",
+  "quote": "Madame Tussaud",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Wax museum in London, opened by Marie Tussaud in 1835.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-7",
+  "chapterId": "k-03",
+  "quote": "From London to Suez viâ Mont Cenis and Brindisi",
+  "file": "quellen/Kapitel/03 A conversation takes place which seems likely t/Itinerary of the wager.md",
+  "page": null,
+  "sourceQuote": "London – Suez, via Mont Cenis and Brindisi",
+  "rect": null,
+  "kind": "beleg",
+  "note": "All stages on one sheet, to compare with the map.",
+  "author": "claude",
+  "created": "2026-12-22T08:00:00Z"
+ }
+]

@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "t-aden",
+   "kind": "chapter",
+   "title": "A stop in Aden (cut)",
+   "prevId": "k-09",
+   "chapters": [
+    {
+     "id": "k-aden",
+     "title": "A stop in Aden (cut)",
+     "parent": null,
+     "summary": "Taking on coal, heat, a game of whist. Slows the pace.",
+     "locationId": "l-see",
+     "chrono": 9.5,
+     "chronoLabel": "14 Oct 1872",
+     "present": [
+      "c-fogg",
+      "c-passepartout"
+     ],
+     "appearing": [],
+     "todos": [],
+     "tension": 2,
+     "strands": [
+      "s-reise"
+     ]
+    }
+   ],
+   "texts": {
+    "k-aden": "*This scene is not by Jules Verne. It is in the trash as an example: bring it back, and it will stand after chapter 9 again.*\n\nThe Mongolia took on coal. Fogg went on playing whist, Passepartout went ashore and looked at the cisterns."
+   },
+   "deleted": "2026-12-21T19:30:00Z"
+  },
+  {
+   "id": "t-schirm",
+   "kind": "entity",
+   "type": "item",
+   "title": "Fogg’s umbrella",
+   "entity": {
+    "id": "i-schirm",
+    "type": "item",
+    "name": "Fogg’s umbrella",
+    "aliases": [],
+    "tags": [
+     "Luggage"
+    ],
+    "description": "Discarded idea: an umbrella that is never needed. Lies in the trash as an example.",
+    "notes": "",
+    "color": "#a88a72"
+   },
+   "order": -1,
+   "deleted": "2026-12-21T19:30:00Z"
+  }
+ ]
+}
