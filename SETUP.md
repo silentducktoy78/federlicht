@@ -1,7 +1,7 @@
 # Technical setup of the Microsoft sign-in
 
 Only needed if you **host Federlicht yourself** or want to use **your own app registration**, for example in a company.
-If you simply want to write with Federlicht, you don’t need this: [Connect Federlicht to OneDrive](https://silentducktoy78.github.io/federlicht/en/guide.html).
+If you simply want to write with Federlicht, you don’t need this: [Connect Federlicht to OneDrive](https://federlicht.eu/en/guide.html).
 
 ## 1. Register the app
 
@@ -16,7 +16,7 @@ If you simply want to write with Federlicht, you don’t need this: [Connect Fed
      (this lets personal accounts **and** work or school accounts sign in).
    - **Redirect URI:** platform **Single-page application (SPA)**, address
      `https://<your-address>/auth-redirect.html`, i.e. the address of your copy of Federlicht
-     (for the hosted copy `https://silentducktoy78.github.io/federlicht/auth-redirect.html`)
+     (for the hosted copy `https://federlicht.eu/auth-redirect.html`)
 4. Click **Register**.
 5. Copy the **Application (client) ID** from the overview page.
 
