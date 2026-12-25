@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "id": "g-whist",
+   "term": "Whist",
+   "variants": [],
+   "category": "Société",
+   "language": "Anglais",
+   "period": "XIXe siècle",
+   "equivalent": "",
+   "short": "Jeu de cartes anglais pour quatre personnes en deux camps, ancêtre du bridge.",
+   "definition": "Jeu de levées anglais pour quatre personnes qui jouent deux contre deux. Au XIXe siècle, c’est le jeu typique des clubs londoniens ; Phileas Fogg y joue chaque jour au Reform-Club.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipédia : Whist",
+     "url": "https://fr.wikipedia.org/wiki/Whist"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-gentleman",
+   "term": "Gentleman",
+   "variants": [
+    "gentlemen"
+   ],
+   "category": "Société",
+   "language": "Anglais",
+   "period": "XIXe siècle",
+   "equivalent": "gentilhomme",
+   "short": "Anglais de qualité aux manières irréprochables.",
+   "definition": "À l’origine un homme de condition sans titre de noblesse ; dans l’Angleterre victorienne, un idéal de tenue, d’honneur et de maîtrise de soi que Fogg incarne.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipédia : Gentleman",
+     "url": "https://fr.wikipedia.org/wiki/Gentleman"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-pfund",
+   "term": "Livre sterling",
+   "variants": [
+    "livres"
+   ],
+   "category": "Argent",
+   "language": "",
+   "period": "XIXe siècle",
+   "equivalent": "£",
+   "short": "Monnaie britannique ; le pari de Fogg porte sur 20 000 livres.",
+   "definition": "La monnaie de la Grande-Bretagne. L’enjeu de Fogg, 20 000 livres, était une fortune vers 1872.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "Wikipédia : Livre sterling",
+     "url": "https://fr.wikipedia.org/wiki/Livre_sterling"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-20T10:00:00Z"
+  },
+  {
+   "id": "g-comtoir",
+   "term": "Comptoir",
+   "variants": [
+    "comptoirs"
+   ],
+   "category": "Commerce",
+   "language": "",
+   "period": "XIXe siècle",
+   "equivalent": "bureau",
+   "short": "Bureau d’un négociant.",
+   "definition": "Sens ancien du mot : le lieu où une maison de commerce tient ses livres et conclut ses affaires.",
+   "refs": [],
+   "sources": [
+    {
+     "label": "CNRTL : comptoir",
+     "url": "https://www.cnrtl.fr/definition/comptoir"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-fahrenheit",
+   "term": "degrés Fahrenheit",
+   "variants": [
+    "Fahrenheit"
+   ],
+   "category": "Mesures",
+   "language": "",
+   "period": "XIXe siècle",
+   "equivalent": "86 °F = 30 °C",
+   "short": "Échelle de température ; 86 degrés Fahrenheit font 30 degrés Celsius.",
+   "definition": "Échelle de température alors en usage en Grande-Bretagne. Forster a apporté l’eau pour la barbe à 84 °F (près de 29 °C) au lieu de 86 °F (30 °C), et y a perdu sa place.",
+   "refs": [
+    "c-forster"
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia : Degré Fahrenheit",
+     "url": "https://fr.wikipedia.org/wiki/Degré_Fahrenheit"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  },
+  {
+   "id": "g-detectiv",
+   "term": "Détective",
+   "variants": [
+    "détectives"
+   ],
+   "category": "Police",
+   "language": "Anglais",
+   "period": "XIXe siècle",
+   "equivalent": "policier en civil",
+   "short": "Enquêteur de la police en civil.",
+   "definition": "De l’anglais « to detect », « découvrir », mot encore assez neuf en 1872. Dans le roman, ce sont des agents de police envoyés dans les grands ports après le vol à la Banque.",
+   "refs": [
+    "c-fix"
+   ],
+   "sources": [
+    {
+     "label": "Wikipédia : Détective",
+     "url": "https://fr.wikipedia.org/wiki/Détective"
+    }
+   ],
+   "note": "",
+   "author": "claude",
+   "created": "2026-12-22T08:00:00Z"
+  }
+ ]
+}

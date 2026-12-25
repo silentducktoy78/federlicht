@@ -1,7 +1,7 @@
 // Oberflächentexte: je Sprache eine Datei in lang/, geladen wird nur die gewählte. lang/de.js ist die Vorlage;
 // neue Texte in allen Dateien ergänzen. Fehlt einer, steht der Schlüssel in der Oberfläche.
-export const LANGS = [['de', 'Deutsch'], ['en', 'English'], ['es', 'Español'], ['it', 'Italiano']];
-const LOCALES = { de: 'de-DE', en: 'en-GB', es: 'es-ES', it: 'it-IT' };
+export const LANGS = [['de', 'Deutsch'], ['en', 'English'], ['es', 'Español'], ['it', 'Italiano'], ['fr', 'Français']];
+const LOCALES = { de: 'de-DE', en: 'en-GB', es: 'es-ES', it: 'it-IT', fr: 'fr-FR' };
 const known = (l) => LANGS.some(([k]) => k === l);
 const texts = {};
 let lang = 'de';

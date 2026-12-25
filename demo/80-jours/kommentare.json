@@ -1,0 +1,134 @@
+[
+ {
+  "id": "c-demo-1",
+  "chapterId": "k-01",
+  "quote": "Phileas Fogg était membre du Reform-Club, et voilà tout.",
+  "text": "Une phrase forte après la longue énumération : d’abord tout ce que Fogg n’est pas, puis la chute, sèche. #style",
+  "tags": [
+   "style"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": []
+ },
+ {
+  "id": "c-demo-2",
+  "chapterId": "k-01",
+  "quote": "quatre-vingt-quatre degrés Fahrenheit au lieu de quatre-vingt-six",
+  "text": "Un seul détail concret montre le pointillisme de Fogg mieux que n’importe quelle affirmation. À retenir pour mes propres personnages. #personnage",
+  "tags": [
+   "personnage"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": [
+   "c-fogg",
+   "c-forster"
+  ]
+ },
+ {
+  "id": "c-demo-3",
+  "chapterId": "k-02",
+  "quote": "Une véritable mécanique",
+  "text": "Belle ironie : Passepartout cherche le calme et reçoit le voyage le plus haletant de sa vie. #tension",
+  "tags": [
+   "tension"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": [
+   "c-passepartout"
+  ]
+ },
+ {
+  "id": "c-demo-4",
+  "chapterId": "k-03",
+  "quote": "En quatre-vingts jours",
+  "text": "Tournant : ici, la conversation devient un pari. À partir de maintenant, l’horloge tourne. #structure",
+  "tags": [
+   "structure"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": []
+ },
+ {
+  "id": "c-demo-5",
+  "chapterId": "k-03",
+  "quote": "L’imprévu n’existe pas",
+  "text": "La devise du roman. Tout ce qui suit prouve le contraire. #thème #todo Marquer le leitmotiv dans l’arc narratif",
+  "tags": [
+   "thème",
+   "todo"
+  ],
+  "author": "claude",
+  "done": true,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": [],
+  "doneAt": "2026-12-22T08:00:00Z"
+ },
+ {
+  "id": "c-demo-6",
+  "chapterId": "k-37",
+  "quote": "",
+  "text": "Préparer tôt la solution de la ligne de changement de date, voir le tableau « Le jour gagné ». #todo",
+  "tags": [
+   "todo"
+  ],
+  "author": "demo",
+  "done": false,
+  "created": "2026-12-16T18:00:00Z",
+  "entityIds": [
+   "i-uhr"
+  ]
+ },
+ {
+  "id": "c-demo-7",
+  "chapterId": null,
+  "quote": "",
+  "text": "Note libre sans chapitre : et si Fix racontait le voyage ? Tout un roman du point de vue du poursuivant. #idée",
+  "tags": [
+   "idée"
+  ],
+  "entityIds": [
+   "c-fix"
+  ],
+  "author": "ich",
+  "done": false,
+  "created": "2026-12-22T08:00:00Z"
+ },
+ {
+  "id": "c-demo-8",
+  "chapterId": "k-01",
+  "quote": "une énorme montre d’argent",
+  "text": "La voici pour la première fois, presque en passant : la montre dont tout dépendra à la fin. #leitmotiv",
+  "tags": [
+   "leitmotiv"
+  ],
+  "entityIds": [
+   "i-uhr"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-22T08:00:00Z"
+ },
+ {
+  "id": "c-demo-9",
+  "chapterId": "k-13",
+  "quote": "",
+  "text": "Aouda ne dit pas un mot dans ce chapitre. Est-ce voulu ? #question",
+  "tags": [
+   "question"
+  ],
+  "entityIds": [
+   "c-aouda"
+  ],
+  "author": "claude",
+  "done": false,
+  "created": "2026-12-22T08:00:00Z"
+ }
+]

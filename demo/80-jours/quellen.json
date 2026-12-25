@@ -1,0 +1,93 @@
+[
+ {
+  "id": "q-demo-1",
+  "chapterId": "k-01",
+  "quote": "Saville-row",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Savile Row, rue du quartier londonien de Mayfair, connue aujourd’hui pour ses tailleurs sur mesure.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-2",
+  "chapterId": "k-01",
+  "quote": "jouer au whist",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Whist : jeu de cartes anglais pour quatre personnes en deux camps, ancêtre du bridge.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-3",
+  "chapterId": "k-01",
+  "quote": "Baring frères",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Barings : banque privée londonienne (fondée en 1762), alors l’une des maisons de banque les plus importantes du monde.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-4",
+  "chapterId": "k-03",
+  "quote": "robres",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Robre : au whist, série de trois parties en général.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-5",
+  "chapterId": "k-03",
+  "quote": "paquebot",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Paquebot : navire de ligne qui transportait lettres, marchandises et passagers.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-6",
+  "chapterId": "k-02",
+  "quote": "Mme Tussaud",
+  "file": "",
+  "page": null,
+  "sourceQuote": "",
+  "rect": null,
+  "kind": "wort",
+  "note": "Musée de cire londonien, ouvert par Marie Tussaud en 1835.",
+  "author": "claude",
+  "created": "2026-12-16T18:00:00Z"
+ },
+ {
+  "id": "q-demo-7",
+  "chapterId": "k-03",
+  "quote": "De Londres à Suez par le Mont-Cenis et Brindisi",
+  "file": "quellen/Kapitel/03 S’engage une conversation qui pourra coûter che/Itinéraire du pari.md",
+  "page": null,
+  "sourceQuote": "Londres – Suez, par le Mont-Cenis et Brindisi",
+  "rect": null,
+  "kind": "beleg",
+  "note": "Toutes les étapes sur une feuille, à comparer avec la carte.",
+  "author": "claude",
+  "created": "2026-12-22T08:00:00Z"
+ }
+]

@@ -125,7 +125,7 @@ export function syncFromEditor() {
 function paraTextMap(p) {
   const nodes = []; let text = '';
   const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-  let n; while ((n = walker.nextNode())) { nodes.push({ node: n, start: text.length }); text += n.nodeValue; }
+  let n; while ((n = walker.nextNode())) { nodes.push({ node: n, start: text.length }); text += n.nodeValue.replace(/\u00a0/g, ' '); } // gleiche Länge, damit Zitate und Namen auch bei geschützten Leerzeichen passen
   return { text, nodes };
 }
 function rangeFor(map, start, end) {
@@ -188,9 +188,9 @@ export function updateSpeechHighlights() {
   CSS.highlights.set('speechopen', new Highlight(...open));
 }
 function findQuote(maps, c) {
-  const order = maps.map((_, i) => i);
+  const quote = c.quote.replace(/\u00a0/g, ' '), order = maps.map((_, i) => i);
   if (c.paraIndex != null && maps[c.paraIndex]) { order.splice(c.paraIndex, 1); order.unshift(c.paraIndex); }
-  for (const i of order) { const k = maps[i].text.indexOf(c.quote); if (k >= 0) return rangeFor(maps[i], k, k + c.quote.length); }
+  for (const i of order) { const k = maps[i].text.indexOf(quote); if (k >= 0) return rangeFor(maps[i], k, k + quote.length); }
   return null;
 }
 export function quoteFound(c) { if (!c.quote) return true; const maps = [...ed().children].map(paraTextMap); return !!findQuote(maps, c); }
@@ -270,7 +270,7 @@ async function markSpeech() {
   if (range.collapsed) {
     q = document.createElement('q'); q.dataset.s = ''; q.textContent = quoted('');
     range.insertNode(q);
-    const r = document.createRange(); r.setStart(q.firstChild, 1); r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
+    const r = document.createRange(); r.setStart(q.firstChild, t('q1').length); r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
   } else {
     const frag = range.extractContents();
     frag.querySelectorAll && frag.querySelectorAll('q').forEach(x => x.replaceWith(...x.childNodes));

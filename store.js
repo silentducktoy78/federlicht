@@ -88,10 +88,11 @@ export function mdToHtml(md) {
 }
 
 const mdEsc = (s) => s.replace(/\\/g, '\\\\').replace(/\*/g, '\\*').replace(/</g, '\\<');
+// Geschützte Leerzeichen aus dem Editor werden normale; nur vor ? ! ; : » % € und nach « bleiben sie (französischer Satz)
 function nodeToMd(node) {
   let s = '';
   for (const n of node.childNodes) {
-    if (n.nodeType === 3) { s += mdEsc(n.nodeValue.replace(/\u00a0/g, ' ')); continue; }
+    if (n.nodeType === 3) { s += mdEsc(n.nodeValue.replace(/(«)?\u00a0([?!;:»%€])?/g, (m, a, b) => a || b ? m : ' ')); continue; }
     if (n.nodeType !== 1) continue;
     const tag = n.tagName;
     const inner = nodeToMd(n);
@@ -312,7 +313,7 @@ export function entityRegex(e) {
   reCache.set(key, re);
   return re;
 }
-export function paraKey(text) { return text.trim().slice(0, 60); }
+export function paraKey(text) { return text.replace(/\u00a0/g, ' ').trim().slice(0, 60); }
 
 // Alle Vorkommen (Absätze) eines Elements im Projekt
 export function passagesFor(entityId) {

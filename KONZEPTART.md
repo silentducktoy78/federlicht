@@ -1,12 +1,12 @@
 # Konzeptart der Demo im Knet-Stil (Stand 25.12.2026)
 
 11 Szenenmotive und 9 Figurenporträts (Fogg, Passepartout, Aouda, Fix, Cromarty, Proctor, Stuart, Bunsby, Speedy) sind fertig.
-Die Dateien liegen nur in `demo/80-tage`, die anderen drei Sprachen verweisen darauf (`shared` im Manifest).
+Die Dateien liegen nur in `demo/80-tage`, die anderen vier Sprachen verweisen darauf (`shared` im Manifest).
 
 - London am Abend, Kiouni im Dschungel, Der Dampfer Mongolia: ChatGPT
 - Figurenporträts: Gemini, gleicher Chat; Bildname = Figurenname
 - Die übrigen 8 Szenen: Gemini, Chat „London 1872 Departure“, mit den drei ChatGPT-Bildern als Stilreferenz
-- Zuschnitt 880x550 WebP; `version` bei neuen Bildern in allen vier Manifesten hochsetzen
+- Zuschnitt 880x550 WebP; `version` bei neuen Bildern in allen fünf Manifesten hochsetzen
 
 ## Stil (Prompt)
 Physical stop-motion miniature where everything is chunky modelling clay: thick rounded shapes, fingerprints and tool marks,

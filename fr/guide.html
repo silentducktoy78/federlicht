@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+<title>Connecter Federlicht à OneDrive</title>
+<meta name="description" content="Trois étapes : se connecter à Microsoft, donner son accord une fois, choisir le dossier du projet.">
+<link rel="alternate" hreflang="de" href="https://silentducktoy78.github.io/federlicht/anleitung.html">
+<link rel="alternate" hreflang="en" href="https://silentducktoy78.github.io/federlicht/en/guide.html">
+<link rel="alternate" hreflang="es" href="https://silentducktoy78.github.io/federlicht/es/guia.html">
+<link rel="alternate" hreflang="it" href="https://silentducktoy78.github.io/federlicht/it/guida.html">
+<link rel="alternate" hreflang="fr" href="https://silentducktoy78.github.io/federlicht/fr/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://silentducktoy78.github.io/federlicht/en/guide.html">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="langs" aria-label="Langue"><a href="../anleitung.html" hreflang="de" lang="de">Deutsch</a> <a href="../en/guide.html" hreflang="en" lang="en">English</a> <a href="../es/guia.html" hreflang="es" lang="es">Español</a> <a href="../it/guida.html" hreflang="it" lang="it">Italiano</a> <span aria-current="page">Français</span></nav>
+<main class="page">
+  <a class="back" href="./">← Federlicht</a>
+  <h1>Connecter Federlicht à OneDrive</h1>
+  <p>Il vous suffit d’un compte Microsoft avec OneDrive. Il n’y a rien à configurer ni à saisir.</p>
+
+  <div class="short">
+    <ol>
+      <li><strong>Se connecter.</strong> Ouvrez <a href="../app.html?lang=fr">Federlicht</a>, choisissez <em>Ouvrir un projet</em> ou <em>Nouveau projet</em>, puis <em>OneDrive / Microsoft 365</em> et <em>Se connecter à Microsoft</em>. Une petite fenêtre Microsoft s’ouvre.</li>
+      <li><strong>Donner son accord.</strong> La première fois, Microsoft demande si Federlicht peut accéder à vos fichiers. Acceptez. Normalement, la question ne vous sera plus posée.</li>
+      <li><strong>Choisir un dossier.</strong> Sélectionnez le dossier de votre projet et cliquez sur <em>Ouvrir</em>. Pour un nouveau projet, sélectionnez le dossier qui doit l’accueillir, saisissez un nom et cliquez sur <em>Créer ici</em>. Les dossiers d’autres personnes se trouvent sous <em>Partagés avec moi</em>.</li>
+    </ol>
+  </div>
+
+  <h2 id="microsoft">Ce que Microsoft vous demande, et pourquoi</h2>
+  <ul>
+    <li><strong>Lire et modifier des fichiers.</strong> Federlicht doit pouvoir ouvrir et enregistrer vos chapitres. Chez Microsoft, cette autorisation porte sur tous les fichiers auxquels vous avez accès, y compris les fichiers partagés, sans quoi les dossiers de projet partagés ne pourraient pas être ouverts. Federlicht s’en sert pour vous proposer vos dossiers, puis travaille uniquement dans le dossier de projet que vous avez choisi.</li>
+    <li><strong>Nom et adresse e-mail.</strong> Federlicht s’en sert pour vous montrer avec quel compte vous êtes connecté(e).</li>
+    <li><strong>Conserver l’accès.</strong> Pour que vous n’ayez pas à vous reconnecter sans cesse.</li>
+    <li><strong>« Non vérifié ».</strong> Cette mention apparaît parce que Federlicht est un petit projet qui n’a pas suivi la procédure de vérification des éditeurs de Microsoft.</li>
+  </ul>
+  <p>Vos textes restent dans votre OneDrive. Federlicht n’a pas de serveur à lui, et seul Microsoft voit votre mot de passe. Pour en savoir plus : <a href="confidentialite.html">Confidentialité et vos textes</a>.</p>
+
+  <h2 id="hilfe">Si quelque chose ne fonctionne pas</h2>
+  <ul>
+    <li><strong>Aucune fenêtre ne s’ouvre.</strong> Votre navigateur bloque les fenêtres pop-up. Autorisez-les pour ce site et cliquez de nouveau sur le bouton de connexion.</li>
+    <li><strong>« Approbation de l’administrateur requise ».</strong> Avec un compte professionnel ou scolaire, le service informatique doit souvent donner d’abord son accord. Envoyez-lui le lien vers cette page, cela aide. Un compte Microsoft personnel n’a pas besoin de cette étape.</li>
+    <li><strong>On peut aussi se passer de connexion.</strong> Avec Edge et Chrome sur ordinateur, vous pouvez utiliser <em>Dossier sur cet ordinateur</em>. Si ce dossier se trouve dans votre dossier OneDrive synchronisé, tout arrive automatiquement dans le cloud.</li>
+  </ul>
+
+  <h2 id="abmelden">Se déconnecter et retirer l’accès</h2>
+  <p>Pour vous déconnecter, allez dans <em>Options → Compte Microsoft → Se déconnecter sur cet appareil</em>. L’autorisation elle-même se retire chez Microsoft : pour un compte personnel sur <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>, pour un compte professionnel ou scolaire sur <a href="https://myapps.microsoft.com">myapps.microsoft.com</a>.</p>
+  <p>Vous voulez héberger Federlicht vous-même ou utiliser votre propre inscription d’application ? Voir la <a href="https://github.com/silentducktoy78/federlicht/blob/main/SETUP.md">configuration technique (en anglais)</a>.</p>
+</main>
+
+<footer>
+  <p><a href="./">Federlicht</a> · <a href="../app.html?lang=fr">Ouvrir l’application</a> · <a href="https://boraber-sail.org/impressum/">Mentions légales (en allemand)</a></p>
+</footer>
+</body>
+</html>
