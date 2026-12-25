@@ -40,6 +40,24 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 
 .route { font-family: var(--mono); font-size: 13px; line-height: 2; color: var(--soft); border-left: 1.5px solid var(--ink); padding-left: 18px; }
 .route span { color: var(--ink); }
 
+/* Aussprache unter dem Titel und Abschnitt „Der Name“ */
+.ipa { font-family: 'Segoe UI', 'Noto Sans', 'DejaVu Sans', system-ui, sans-serif; }
+.pron { margin: 0 0 18px; font-size: 15px; color: var(--soft); }
+.pron a { text-decoration: none; }
+.pron a:hover { color: var(--ink); text-decoration: underline; }
+.pron .say { margin-left: 14px; }
+.name { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+.name .word { font-family: var(--serif); font-size: clamp(38px, 5vw, 54px); line-height: 1.1; margin: 18px 0 8px; }
+.name .word span { color: var(--faint); opacity: .6; }
+.name p.ipa { margin: 0 0 6px; color: var(--soft); }
+.name .how { margin: 0; font-size: 15px; color: var(--soft); }
+.name dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 22px 0 0; font-size: 15px; }
+.name dt { font-family: var(--serif); }
+.name dd { margin: 0; color: var(--soft); }
+.why { padding-top: 14px; }
+.why p { margin: 0 0 16px; color: var(--soft); }
+.why .end { font-family: var(--serif); font-style: italic; font-size: 23px; color: var(--ink); margin: 26px 0 0; }
+
 footer { max-width: 980px; margin: 0 auto; padding: 36px 24px 56px; font-size: 13px; color: var(--soft); border-top: 1px solid var(--line); }
 footer p { margin: 6px 0; }
 
@@ -48,7 +66,8 @@ footer p { margin: 6px 0; }
   .art { position: absolute; top: -3vw; right: -6vw; bottom: auto; width: 112vw; }
   .intro { margin: 0; padding: 12px 22px 56px; max-width: none; }
   section { padding: 56px 22px; }
-  .demo { grid-template-columns: 1fr; gap: 28px; }
+  .demo, .name { grid-template-columns: 1fr; gap: 28px; }
+  .why { padding-top: 0; }
   .btn { width: 100%; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
