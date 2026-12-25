@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
-<title>Federlicht – a quiet place to write</title>
-<meta name="description" content="Federlicht is a low-distraction writing app for novels that runs in your browser: chapters, characters, places, story arc, boards and maps. Your texts stay your files, in your own folder or in OneDrive.">
+<title>Federlicht – free novel writing app in your browser</title>
+<meta name="description" content="Write your novel without distraction, free in your browser: chapters, characters, story arc, timeline and maps. No sign-up, no built-in AI, your files stay yours.">
+<link rel="canonical" href="https://federlicht.eu/en/">
 <meta property="og:title" content="Federlicht – a quiet place to write">
 <meta property="og:description" content="A low-distraction writing app for novels, in your browser. With a demo project: Jules Verne’s “Around the World in Eighty Days”.">
 <meta property="og:image" content="https://federlicht.eu/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://federlicht.eu/en/">
+<meta property="og:site_name" content="Federlicht">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="de" href="https://federlicht.eu/">
 <link rel="alternate" hreflang="en" href="https://federlicht.eu/en/">
 <link rel="alternate" hreflang="es" href="https://federlicht.eu/es/">
@@ -20,6 +27,35 @@
 <link rel="manifest" href="../app.en.webmanifest">
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Federlicht",
+   "url": "https://federlicht.eu/en/",
+   "description": "Write your novel without distraction, free in your browser: chapters, characters, story arc, timeline and maps. No sign-up, no built-in AI, your files stay yours.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "image": "https://federlicht.eu/img/og.jpg",
+   "inLanguage": [
+    "de",
+    "en",
+    "es",
+    "it",
+    "fr"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <nav class="langs" aria-label="Language"><a href="../" hreflang="de" lang="de">Deutsch</a> <span aria-current="page">English</span> <a href="../es/" hreflang="es" lang="es">Español</a> <a href="../it/" hreflang="it" lang="it">Italiano</a> <a href="../fr/" hreflang="fr" lang="fr">Français</a></nav>
@@ -28,7 +64,7 @@
   <img class="art" src="../img/feder-binaer.webp" width="1774" height="887"
        alt="Charcoal drawing of a quill whose tip dissolves into rows of ones and zeros">
   <div class="intro">
-    <p class="kicker">WRITING APP · IN YOUR BROWSER</p>
+    <p class="kicker">NOVEL WRITING APP · IN YOUR BROWSER</p>
     <h1>Federlicht</h1>
     <p class="pron"><a href="#name" aria-label="Pronunciation and origin of the name"><span class="ipa">[ˈfeːdɐˌlɪçt]</span><span class="say">FAY-der-likht</span></a></p>
     <p class="tagline">A quiet place to write.</p>
@@ -37,7 +73,7 @@
       <a class="btn primary" href="../app.html?demo&amp;lang=en">Demo with guided tour</a>
       <a class="btn" href="../app.html?lang=en">Open Federlicht</a>
     </div>
-    <p class="note">No sign-up, no installation. The demo is Jules Verne’s “Around the World in Eighty Days”.</p>
+    <p class="note">Free, no sign-up, no installation, no built-in AI. The demo is Jules Verne’s “Around the World in Eighty Days”.</p>
   </div>
 </header>
 
@@ -46,17 +82,17 @@
 <section>
   <h2>What Federlicht can do</h2>
   <div class="features">
-    <div class="feature"><span class="bits">001</span><b>Writing without distraction</b>
+    <div class="feature"><span class="bits">001</span><h3>Writing without distraction</h3>
       <p>A calm writing surface in the style of an e-book reader. Full screen, focus and typewriter mode, light or dark, reading aloud and dictation. And a coffee cup for your break.</p></div>
-    <div class="feature"><span class="bits">010</span><b>Characters with depth</b>
+    <div class="feature"><span class="bits">010</span><h3>Characters with depth</h3>
       <p>The wishes, fears, voice and origin of every character, plus places, items and tags. Federlicht recognises the names in your text and shows who is in the scene.</p></div>
-    <div class="feature"><span class="bits">011</span><b>Story arc and boards</b>
+    <div class="feature"><span class="bits">011</span><h3>Story arc and boards</h3>
       <p>A tension curve you can drag, threads from setup to payoff, a timeline with backstory. And free boards for relations, ideas and images.</p></div>
-    <div class="feature"><span class="bits">100</span><b>Maps</b>
+    <div class="feature"><span class="bits">100</span><h3>Maps</h3>
       <p>Real maps or your own fantasy maps. Mark places, draw routes, measure distances and estimate travel times by means of travel and terrain.</p></div>
-    <div class="feature"><span class="bits">101</span><b>Notes, glossary, sources</b>
+    <div class="feature"><span class="bits">101</span><h3>Notes, glossary, sources</h3>
       <p>Notes and tasks right beside the text, a glossary that explains words, references from PDFs and images. If you like, Claude can read along and comment too.</p></div>
-    <div class="feature"><span class="bits">110</span><b>Your files</b>
+    <div class="feature"><span class="bits">110</span><h3>Your files</h3>
       <p>Everything is stored as Markdown and JSON in one folder, on your computer or in OneDrive and SharePoint. Export as a Word file, and a trash for everything you delete.</p></div>
   </div>
 </section>
