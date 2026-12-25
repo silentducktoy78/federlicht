@@ -1,7 +1,7 @@
-# Konzeptart der Demo im Knet-Stil (Stand 24.12.2026)
+# Konzeptart der Demo im Knet-Stil (Stand 25.12.2026)
 
-11 Szenenmotive und 6 Figurenporträts (Fogg, Passepartout, Aouda, Fix, Cromarty, Proctor) sind fertig.
-Stuart, Bunsby und Speedy folgen. Die Dateien liegen nur in `demo/80-tage`, die anderen drei Sprachen verweisen darauf (`shared` im Manifest).
+11 Szenenmotive und 9 Figurenporträts (Fogg, Passepartout, Aouda, Fix, Cromarty, Proctor, Stuart, Bunsby, Speedy) sind fertig.
+Die Dateien liegen nur in `demo/80-tage`, die anderen drei Sprachen verweisen darauf (`shared` im Manifest).
 
 - London am Abend, Kiouni im Dschungel, Der Dampfer Mongolia: ChatGPT
 - Figurenporträts: Gemini, gleicher Chat; Bildname = Figurenname
