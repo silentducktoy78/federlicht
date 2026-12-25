@@ -353,7 +353,7 @@ export default {
   demoLocal: 'Änderungen bleiben nur in diesem Browser', demoReset: 'Zurücksetzen', demoOwn: 'Eigenes Projekt',
   demoResetQ: 'Alle Änderungen am Demo-Projekt verwerfen und den Ausgangszustand wiederherstellen?', demoResetDone: 'Demo zurückgesetzt',
   demoNewQ: 'Das Demo-Projekt wurde erneuert: mit Bildern, Figurenbeziehungen, eigenen Boards und mehr. Neuen Stand laden? Was du bisher in der Demo geändert hast, geht dabei verloren, mit „Abbrechen“ behältst du es. Deine eigenen Projekte sind nicht betroffen.', demoNewOk: 'Neue Demo laden',
-  demoName_de: 'Demo: Reise um die Erde in 80 Tagen', demoName_en: 'Demo: Around the World in 80 Days', demoName_es: 'Demo: La vuelta al mundo en 80 días', demoName_it: 'Demo: Il giro del mondo in 80 giorni',
+  demoName_de: 'Demo: Reise um die Erde in 80 Tagen', demoName_en: 'Demo: Around the World in 80 Days', demoName_es: 'Demo: La vuelta al mundo en 80 días', demoName_it: 'Demo: Il giro del mondo in 80 giorni', demoName_fr: 'Démo : Le Tour du monde en 80 jours',
   demoWhere: 'Beispielprojekt · Änderungen nur in diesem Browser', onThisPc: 'auf diesem Rechner',
   // Speichern, Öffnen, Anmeldung
   saveRetry: 'Speichern fehlgeschlagen – neuer Versuch läuft ({e})', conflictWord: 'Konflikt',

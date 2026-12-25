@@ -353,7 +353,7 @@ export default {
   demoLocal: 'Le modifiche restano solo in questo browser', demoReset: 'Ripristina', demoOwn: 'Il tuo progetto',
   demoResetQ: 'Scartare tutte le modifiche alla demo e tornare allo stato iniziale?', demoResetDone: 'Demo ripristinata',
   demoNewQ: 'Il progetto dimostrativo è stato rinnovato, con immagini, relazioni tra personaggi, lavagne e altro. Caricare la nuova versione? Ciò che hai modificato nella demo andrà perso; con «Annulla» lo conservi. I tuoi progetti non sono interessati.', demoNewOk: 'Carica la nuova demo',
-  demoName_de: 'Demo: Reise um die Erde in 80 Tagen', demoName_en: 'Demo: Around the World in 80 Days', demoName_es: 'Demo: La vuelta al mundo en 80 días', demoName_it: 'Demo: Il giro del mondo in 80 giorni',
+  demoName_de: 'Demo: Reise um die Erde in 80 Tagen', demoName_en: 'Demo: Around the World in 80 Days', demoName_es: 'Demo: La vuelta al mundo en 80 días', demoName_it: 'Demo: Il giro del mondo in 80 giorni', demoName_fr: 'Démo : Le Tour du monde en 80 jours',
   demoWhere: 'Progetto di esempio · modifiche solo in questo browser', onThisPc: 'su questo computer',
   // Salvare, aprire, accedere
   saveRetry: 'Salvataggio non riuscito: nuovo tentativo in corso ({e})', conflictWord: 'Conflitto',

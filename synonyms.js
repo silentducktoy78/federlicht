@@ -10,6 +10,7 @@ const DICTS = {
   en: [['Merriam-Webster', 'https://www.merriam-webster.com/thesaurus/'], ['Thesaurus.com', 'https://www.thesaurus.com/browse/']],
   es: [['RAE', 'https://dle.rae.es/'], ['WordReference', 'https://www.wordreference.com/sinonimos/']],
   it: [['Treccani', 'https://www.treccani.it/vocabolario/ricerca/'], ['Virgilio', 'https://sapere.virgilio.it/parole/sinonimi-e-contrari/']],
+  fr: [['CNRTL', 'https://www.cnrtl.fr/synonymie/'], ['Larousse', 'https://www.larousse.fr/dictionnaires/francais/']],
 };
 const cache = new Map(); // höchstens 60 Abfragen/Minute erlaubt -> jedes Wort nur einmal holen
 let pop = null, ctx = null; // ctx: { range, editor, onReplace, history: [] }

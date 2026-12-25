@@ -1,0 +1,363 @@
+[
+ {
+  "id": "map-tag",
+  "name": "Le jour gagné",
+  "items": [
+   {
+    "id": "t-f1",
+    "type": "frame",
+    "x": 0,
+    "y": 90,
+    "w": 1130,
+    "h": 330,
+    "color": "#c9bf8f",
+    "text": "Comment le compte tombe juste",
+    "locked": true
+   },
+   {
+    "id": "t-f2",
+    "type": "frame",
+    "x": 0,
+    "y": 470,
+    "w": 1130,
+    "h": 300,
+    "color": "#a3b4c6",
+    "text": "Comment le roman le prépare"
+   },
+   {
+    "id": "t-h",
+    "type": "text",
+    "x": 0,
+    "y": 0,
+    "w": 900,
+    "h": 60,
+    "fs": 34,
+    "text": "Pourquoi Fogg gagne alors qu’il croit perdre"
+   },
+   {
+    "id": "t-1",
+    "type": "note",
+    "x": 30,
+    "y": 150,
+    "w": 230,
+    "h": 140,
+    "color": "#c9bf8f",
+    "text": "Fogg voyage toujours vers l’est, à la rencontre du soleil."
+   },
+   {
+    "id": "t-2",
+    "type": "note",
+    "x": 315,
+    "y": 150,
+    "w": 230,
+    "h": 140,
+    "color": "#c9bf8f",
+    "text": "À chaque degré de longitude, midi arrive 4 minutes plus tôt."
+   },
+   {
+    "id": "t-3",
+    "type": "note",
+    "x": 600,
+    "y": 150,
+    "w": 230,
+    "h": 140,
+    "color": "#c9bf8f",
+    "text": "360 degrés × 4 minutes = 24 heures. Un tour complet fait exactement un jour."
+   },
+   {
+    "id": "t-4",
+    "type": "note",
+    "x": 885,
+    "y": 150,
+    "w": 215,
+    "h": 220,
+    "color": "#a9bfa2",
+    "text": "En route, il a compté 80 jours.\n\nÀ Londres, il n’en est passé que 79."
+   },
+   {
+    "id": "t-5",
+    "type": "note",
+    "x": 315,
+    "y": 320,
+    "w": 515,
+    "h": 70,
+    "color": "#9a9a92",
+    "text": "À retenir : il ne gagne pas de temps, il le compte seulement autrement."
+   },
+   {
+    "id": "t-uhr",
+    "type": "entity",
+    "ref": "i-uhr",
+    "label": "La montre de Passepartout",
+    "x": 30,
+    "y": 530,
+    "w": 220,
+    "h": 200
+   },
+   {
+    "id": "t-k8",
+    "type": "chapter",
+    "ref": "k-08",
+    "label": "Passepartout parle un peu plus peut-être qu’il ne conviendrait",
+    "x": 310,
+    "y": 545,
+    "w": 208,
+    "h": 168
+   },
+   {
+    "id": "t-k24",
+    "type": "chapter",
+    "ref": "k-24",
+    "label": "S’accomplit la traversée de l’océan Pacifique",
+    "x": 580,
+    "y": 545,
+    "w": 208,
+    "h": 168
+   },
+   {
+    "id": "t-k37",
+    "type": "chapter",
+    "ref": "k-37",
+    "label": "Il est prouvé que Phileas Fogg n’a rien gagné à faire ce tour du monde, si ce n’est le bonheur",
+    "x": 860,
+    "y": 545,
+    "w": 208,
+    "h": 168
+   },
+   {
+    "id": "t-img",
+    "type": "image",
+    "file": "quellen/Gegenstände/La montre de Passepartout/Konzeptart/La montre de Passepartout.webp",
+    "x": 1190,
+    "y": 90,
+    "w": 420,
+    "h": 262,
+    "locked": true
+   },
+   {
+    "id": "t-6",
+    "type": "note",
+    "x": 1190,
+    "y": 390,
+    "w": 420,
+    "h": 120,
+    "color": "#c2a3a3",
+    "text": "Question ouverte : Fogg ne devrait-il pas remarquer le changement de date dans le Pacifique ? En Amérique, les horaires portent bien une date."
+   }
+  ],
+  "edges": [
+   {
+    "id": "te1",
+    "from": "t-1",
+    "to": "t-2",
+    "label": "",
+    "arrow": true
+   },
+   {
+    "id": "te2",
+    "from": "t-2",
+    "to": "t-3",
+    "label": "",
+    "arrow": true
+   },
+   {
+    "id": "te3",
+    "from": "t-3",
+    "to": "t-4",
+    "label": "donc",
+    "arrow": true
+   },
+   {
+    "id": "te4",
+    "from": "t-uhr",
+    "to": "t-k8",
+    "label": "montré d’abord",
+    "arrow": true
+   },
+   {
+    "id": "te5",
+    "from": "t-k8",
+    "to": "t-k24",
+    "label": "rappelle",
+    "arrow": true
+   },
+   {
+    "id": "te6",
+    "from": "t-k24",
+    "to": "t-k37",
+    "label": "se dénoue",
+    "arrow": true
+   },
+   {
+    "id": "te7",
+    "from": "t-6",
+    "to": "t-k37",
+    "label": "à vérifier",
+    "arrow": true,
+    "dashed": true
+   }
+  ],
+  "view": null
+ },
+ {
+  "id": "map-mood",
+  "name": "Lieux et ambiance",
+  "items": [
+   {
+    "id": "m-f1",
+    "type": "frame",
+    "x": 0,
+    "y": 80,
+    "w": 1110,
+    "h": 665,
+    "color": "#c4ad94",
+    "text": "Aller : de Londres à Hong-Kong"
+   },
+   {
+    "id": "m-f2",
+    "type": "frame",
+    "x": 1160,
+    "y": 80,
+    "w": 760,
+    "h": 665,
+    "color": "#a3b4c6",
+    "text": "Retour : l’Amérique en hiver"
+   },
+   {
+    "id": "m-h",
+    "type": "text",
+    "x": 0,
+    "y": 0,
+    "w": 900,
+    "h": 60,
+    "fs": 34,
+    "text": "Quelle sensation doit donner le voyage ?"
+   },
+   {
+    "id": "m-1",
+    "type": "image",
+    "file": "quellen/Kapitel/01 Phileas Fogg et Passepartout s’acceptent récipr/Konzeptart/Départ de nuit.webp",
+    "x": 30,
+    "y": 130,
+    "w": 330,
+    "h": 206
+   },
+   {
+    "id": "m-2",
+    "type": "image",
+    "file": "quellen/Orte/Suez/Konzeptart/Le port de Suez.webp",
+    "x": 390,
+    "y": 130,
+    "w": 330,
+    "h": 206
+   },
+   {
+    "id": "m-3",
+    "type": "image",
+    "file": "quellen/Orte/En mer/Konzeptart/Le paquebot Mongolia.webp",
+    "x": 750,
+    "y": 130,
+    "w": 330,
+    "h": 206
+   },
+   {
+    "id": "m-4",
+    "type": "image",
+    "file": "quellen/Figuren/Kiouni/Konzeptart/Kiouni dans la jungle.webp",
+    "x": 30,
+    "y": 440,
+    "w": 420,
+    "h": 262
+   },
+   {
+    "id": "m-5",
+    "type": "image",
+    "file": "quellen/Orte/Hong-Kong/Konzeptart/Jonques devant Hong-Kong.webp",
+    "x": 660,
+    "y": 440,
+    "w": 420,
+    "h": 262
+   },
+   {
+    "id": "m-6",
+    "type": "image",
+    "file": "quellen/Orte/Chemin de fer du Pacifique/Konzeptart/Le pont de Medicine-Bow.webp",
+    "x": 1190,
+    "y": 130,
+    "w": 440,
+    "h": 275
+   },
+   {
+    "id": "m-7",
+    "type": "image",
+    "file": "quellen/Orte/Fort Kearney/Konzeptart/En traîneau à voiles vers Omaha.webp",
+    "x": 1450,
+    "y": 440,
+    "w": 440,
+    "h": 275
+   },
+   {
+    "id": "m-n1",
+    "type": "note",
+    "x": 30,
+    "y": 350,
+    "w": 330,
+    "h": 64,
+    "color": "#c4ad94",
+    "text": "Brouillard, lumière du gaz, rouages"
+   },
+   {
+    "id": "m-n2",
+    "type": "note",
+    "x": 390,
+    "y": 350,
+    "w": 330,
+    "h": 64,
+    "color": "#c4ad94",
+    "text": "Chaleur, poussière, attente"
+   },
+   {
+    "id": "m-n3",
+    "type": "note",
+    "x": 750,
+    "y": 350,
+    "w": 330,
+    "h": 64,
+    "color": "#c4ad94",
+    "text": "Immensité et ennui"
+   },
+   {
+    "id": "m-n4",
+    "type": "note",
+    "x": 475,
+    "y": 470,
+    "w": 160,
+    "h": 200,
+    "color": "#a9bfa2",
+    "text": "Ici, l’horaire devient une aventure."
+   },
+   {
+    "id": "m-n5",
+    "type": "note",
+    "x": 1660,
+    "y": 130,
+    "w": 230,
+    "h": 200,
+    "color": "#a3b4c6",
+    "text": "Bruit, vitesse, froid. Tout tremble, sauf Fogg."
+   },
+   {
+    "id": "m-n6",
+    "type": "note",
+    "x": 1190,
+    "y": 440,
+    "w": 230,
+    "h": 200,
+    "color": "#a3b4c6",
+    "text": "Silence après l’attaque : seulement le vent et les patins."
+   }
+  ],
+  "edges": [],
+  "view": null
+ }
+]

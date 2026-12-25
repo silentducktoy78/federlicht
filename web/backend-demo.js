@@ -8,7 +8,7 @@ const key = (name, rel) => `${PREFIX}${name}:${rel}`;
 
 export const isDemo = (dir) => typeof dir === 'string' && dir.startsWith('demo:');
 // Je Sprache ein eigener Ordner unter demo/
-const DEMOS = { de: '80-tage', en: '80-days', es: '80-dias', it: '80-giorni' };
+const DEMOS = { de: '80-tage', en: '80-days', es: '80-dias', it: '80-giorni', fr: '80-jours' };
 export const demoDir = (lang) => 'demo:' + (DEMOS[lang] || DEMOS.en);
 export const demoLang = (dir) => Object.keys(DEMOS).find(l => DEMOS[l] === demoName(dir)) || 'de';
 export const demoName = (dir) => dir.slice(5).split('/')[0];

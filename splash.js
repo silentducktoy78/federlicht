@@ -12,7 +12,7 @@
   el.id = 'splash'; el.setAttribute('aria-hidden', 'true');
   if (s.theme === 'light') el.className = 'light';
   el.innerHTML = '<div class="sp-in"><img src="img/feder-binaer.webp" width="1774" height="887" alt=""><div class="sp-name">Federlicht</div><div class="sp-tag"></div></div>';
-  el.querySelector('.sp-tag').textContent = { en: 'A quiet place to write.', es: 'Un lugar tranquilo para escribir.', it: 'Un luogo tranquillo per scrivere.' }[s.lang] || 'Ein ruhiger Ort zum Schreiben.';
+  el.querySelector('.sp-tag').textContent = { en: 'A quiet place to write.', es: 'Un lugar tranquilo para escribir.', it: 'Un luogo tranquillo per scrivere.', fr: 'Un lieu calme pour écrire.' }[s.lang] || 'Ein ruhiger Ort zum Schreiben.';
   document.body.prepend(el);
 
   // Die Zeit zählt erst, wenn die Zeichnung geladen und eingeblendet ist (RISE = Dauer von sp-in in styles.css)

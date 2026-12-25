@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "t-aden",
+   "kind": "chapter",
+   "title": "Une escale à Aden (coupé)",
+   "prevId": "k-09",
+   "chapters": [
+    {
+     "id": "k-aden",
+     "title": "Une escale à Aden (coupé)",
+     "parent": null,
+     "summary": "Prendre du charbon, chaleur, une partie de whist. Ralentit le rythme.",
+     "locationId": "l-see",
+     "chrono": 9.5,
+     "chronoLabel": "14 oct. 1872",
+     "present": [
+      "c-fogg",
+      "c-passepartout"
+     ],
+     "appearing": [],
+     "todos": [],
+     "tension": 2,
+     "strands": [
+      "s-reise"
+     ]
+    }
+   ],
+   "texts": {
+    "k-aden": "*Cette scène n’est pas de Jules Verne. Elle se trouve dans la corbeille à titre d’exemple : récupérez-la, et elle reprendra sa place après le chapitre 9.*\n\nLe Mongolia prit du charbon. Fogg continua sa partie de whist, Passepartout descendit à terre et regarda les citernes."
+   },
+   "deleted": "2026-12-21T19:30:00Z"
+  },
+  {
+   "id": "t-schirm",
+   "kind": "entity",
+   "type": "item",
+   "title": "Le parapluie de Fogg",
+   "entity": {
+    "id": "i-schirm",
+    "type": "item",
+    "name": "Le parapluie de Fogg",
+    "aliases": [],
+    "tags": [
+     "Bagages"
+    ],
+    "description": "Idée abandonnée : un parapluie dont personne n’a jamais besoin. Dans la corbeille à titre d’exemple.",
+    "notes": "",
+    "color": "#a88a72"
+   },
+   "order": -1,
+   "deleted": "2026-12-21T19:30:00Z"
+  }
+ ]
+}
