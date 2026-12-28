@@ -58,6 +58,11 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 
 .why p { margin: 0 0 16px; color: var(--soft); }
 .why .end { font-family: var(--serif); font-style: italic; font-size: 23px; color: var(--ink); margin: 26px 0 0; }
 
+/* Schluss: Eigentum an den Texten und Einladung */
+.yours { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.yours p { margin: 0 0 16px; color: var(--soft); }
+.yours .cta { margin-top: 26px; }
+
 footer { max-width: 980px; margin: 0 auto; padding: 36px 24px 56px; font-size: 13px; color: var(--soft); border-top: 1px solid var(--line); }
 footer p { margin: 6px 0; }
 
@@ -66,7 +71,7 @@ footer p { margin: 6px 0; }
   .art { position: absolute; top: -3vw; right: -6vw; bottom: auto; width: 112vw; }
   .intro { margin: 0; padding: 12px 22px 56px; max-width: none; }
   section { padding: 56px 22px; }
-  .demo, .name { grid-template-columns: 1fr; gap: 28px; }
+  .demo, .name, .yours { grid-template-columns: 1fr; gap: 28px; }
   .why { padding-top: 0; }
   .btn { width: 100%; text-align: center; }
 }
